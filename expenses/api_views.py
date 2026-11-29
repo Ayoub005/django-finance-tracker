@@ -71,7 +71,55 @@ class UserProfileAPIView(generics.RetrieveUpdateAPIView):
 
     def get_object(self):
         return self.request.user.profile
-    
+
+
+def build_otp_email_html(username, otp_code, title, subtitle, footer_note):
+    digit_cells = "".join(
+        f'<td align="center" style="padding:0 4px;">'
+        f'<div style="width:42px; height:52px; line-height:52px; background-color:#0f172a; border:1px solid #1e293b; border-bottom:2px solid #06b6d4; border-radius:10px; font-size:24px; font-weight:800; color:#f8fafc; font-family:\'Courier New\', Courier, monospace; text-align:center;">{d}</div>'
+        f'</td>'
+        for d in str(otp_code)
+    )
+    return f"""
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f1f5f9; padding:36px 16px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+      <tr>
+        <td align="center">
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:480px; background-color:#020617; border-radius:20px; overflow:hidden; border:1px solid #1e293b;">
+            <tr>
+              <td style="height:4px; background:linear-gradient(90deg, #06b6d4, #3b82f6);"></td>
+            </tr>
+            <tr>
+              <td style="padding:36px 32px 28px 32px; text-align:center;">
+                <div style="font-size:20px; font-weight:900; letter-spacing:-0.5px; color:#ffffff; margin-bottom:20px;">
+                  Finance<span style="color:#22d3ee;">Tracker</span>
+                </div>
+                <div style="font-size:22px; font-weight:800; color:#f8fafc; margin-bottom:8px;">
+                  {title}
+                </div>
+                <p style="margin:0 0 28px 0; font-size:14px; line-height:1.6; color:#94a3b8;">
+                  Hello <strong style="color:#ffffff;">{username}</strong>, {subtitle}
+                </p>
+                <table cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto 28px auto;">
+                  <tr>{digit_cells}</tr>
+                </table>
+                <div style="display:inline-block; padding:6px 14px; border-radius:999px; background-color:#0f172a; border:1px solid #1e293b; font-size:12px; font-weight:600; color:#22d3ee;">
+                  Expires in 10 minutes
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:20px 32px; background-color:#0b1120; border-top:1px solid #1e293b; text-align:center;">
+                <p style="margin:0; font-size:12px; line-height:1.5; color:#64748b;">
+                  {footer_note}
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+    """
+  
 
 @api_view(["POST"])
 @permission_classes([AllowAny])
@@ -95,40 +143,13 @@ def request_password_reset_otp(request):
         f"This code expires in 10 minutes.\n\n"
         f"If you did not request this, you can safely ignore this email."
     )
-    html_message = f"""
-    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#0b1120; padding:24px 12px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;">
-      <tr>
-        <td align="center">
-          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:440px; background-color:#111827; border:1px solid #1f2937; border-radius:16px; padding:28px 20px;">
-            <tr>
-              <td align="center" style="padding-bottom:12px;">
-                <span style="font-size:20px; font-weight:800; color:#ffffff; letter-spacing:-0.3px;">
-                  Finance<span style="color:#06b6d4;">Tracker</span>
-                </span>
-              </td>
-            </tr>
-            <tr>
-              <td align="center" style="color:#94a3b8; font-size:14px; line-height:1.5; padding-bottom:22px;">
-                Hello <strong style="color:#f8fafc;">{user.username}</strong>, use this code to reset your password:
-              </td>
-            </tr>
-            <tr>
-              <td align="center" style="padding-bottom:22px;">
-                <div style="background-color:#06b6d4; color:#0f172a; font-size:26px; font-weight:800; letter-spacing:6px; padding:14px 16px; border-radius:12px; text-align:center;">
-                  {otp_obj.otp}
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td align="center" style="color:#64748b; font-size:12px; line-height:1.5;">
-                Expires in 10 minutes. Ignore this email if you didn't request it.
-              </td>
-            </tr>
-          </table>
-        </td>
-      </tr>
-    </table>
-    """
+    html_message = build_otp_email_html(
+        user.username,
+        otp_obj.otp,
+        "Password Reset Code",
+        "enter the 6-digit verification code below to reset your password:",
+        "If you didn't request a password reset, you can safely ignore this email."
+    )
 
     try:
         send_mail(
@@ -226,40 +247,13 @@ def register_user_api(request):
 
     subject = "Finance Tracker: Verify Your New Account"
     plain_message = f"Hello {user.username},\n\nYour 6-digit verification code is: {otp_obj.otp}\nExpires in 10 minutes."
-    html_message = f"""
-    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#0b1120; padding:24px 12px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;">
-      <tr>
-        <td align="center">
-          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:440px; background-color:#111827; border:1px solid #1f2937; border-radius:16px; padding:28px 20px;">
-            <tr>
-              <td align="center" style="padding-bottom:12px;">
-                <span style="font-size:20px; font-weight:800; color:#ffffff; letter-spacing:-0.3px;">
-                  Finance<span style="color:#06b6d4;">Tracker</span>
-                </span>
-              </td>
-            </tr>
-            <tr>
-              <td align="center" style="color:#94a3b8; font-size:14px; line-height:1.5; padding-bottom:22px;">
-                Welcome <strong style="color:#f8fafc;">{user.username}</strong>! Enter this 6-digit code to activate your account:
-              </td>
-            </tr>
-            <tr>
-              <td align="center" style="padding-bottom:22px;">
-                <div style="background-color:#06b6d4; color:#0f172a; font-size:26px; font-weight:800; letter-spacing:6px; padding:14px 16px; border-radius:12px; text-align:center;">
-                  {otp_obj.otp}
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td align="center" style="color:#64748b; font-size:12px; line-height:1.5;">
-                Expires in 10 minutes. Ignore this email if you didn't sign up.
-              </td>
-            </tr>
-          </table>
-        </td>
-      </tr>
-    </table>
-    """
+    html_message = build_otp_email_html(
+        user.username,
+        otp_obj.otp,
+        "Verify Your Account",
+        "enter the 6-digit verification code below to activate your Finance Tracker vault:",
+        "If you didn't create a Finance Tracker account, you can safely ignore this email."
+    )
 
     try:
         send_mail(
