@@ -20,7 +20,8 @@ from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
-from .models import EmailVerificationOTP
+from django.contrib.auth.hashers import check_password
+from .models import EmailVerificationOTP, UserPreference
 
 
 class ExpenseViewSet(viewsets.ModelViewSet):
@@ -95,18 +96,38 @@ def request_password_reset_otp(request):
         f"If you did not request this, you can safely ignore this email."
     )
     html_message = f"""
-    <div style="font-family: 'Segoe UI', Arial, sans-serif; background:#0f172a; padding:32px; color:#f8fafc;">
-      <div style="max-width:480px; margin:0 auto; background:#1e293b; border-radius:16px; padding:32px; border:1px solid #334155;">
-        <h2 style="margin:0 0 8px; color:#22d3ee;">Finance Tracker Security</h2>
-        <p style="color:#cbd5e1; font-size:14px;">Hello <strong>{user.username}</strong>, use the code below to reset your password:</p>
-        <div style="text-align:center; margin:28px 0;">
-          <span style="display:inline-block; background:#06b6d4; color:#0f172a; font-size:30px; font-weight:800; letter-spacing:10px; padding:14px 24px 14px 34px; border-radius:12px;">
-            {otp_obj.otp}
-          </span>
-        </div>
-        <p style="color:#94a3b8; font-size:12px; margin:0;">Expires in 10 minutes. If you didn't request this, ignore this email.</p>
-      </div>
-    </div>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#0b1120; padding:24px 12px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;">
+      <tr>
+        <td align="center">
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:440px; background-color:#111827; border:1px solid #1f2937; border-radius:16px; padding:28px 20px;">
+            <tr>
+              <td align="center" style="padding-bottom:12px;">
+                <span style="font-size:20px; font-weight:800; color:#ffffff; letter-spacing:-0.3px;">
+                  Finance<span style="color:#06b6d4;">Tracker</span>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td align="center" style="color:#94a3b8; font-size:14px; line-height:1.5; padding-bottom:22px;">
+                Hello <strong style="color:#f8fafc;">{user.username}</strong>, use this code to reset your password:
+              </td>
+            </tr>
+            <tr>
+              <td align="center" style="padding-bottom:22px;">
+                <div style="background-color:#06b6d4; color:#0f172a; font-size:26px; font-weight:800; letter-spacing:6px; padding:14px 16px; border-radius:12px; text-align:center;">
+                  {otp_obj.otp}
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td align="center" style="color:#64748b; font-size:12px; line-height:1.5;">
+                Expires in 10 minutes. Ignore this email if you didn't request it.
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
     """
 
     try:
@@ -146,10 +167,22 @@ def confirm_password_reset_otp(request):
         otp_obj.delete()
         return Response({"error": "This code has expired. Please request a new one."}, status=status.HTTP_400_BAD_REQUEST)
 
-    try:
-        validate_password(new_password, user=user)
-    except ValidationError as e:
-        return Response({"error": " ".join(e.messages)}, status=status.HTTP_400_BAD_REQUEST)
+    if len(new_password) < 6:
+        return Response({"error": "Password must be at least 6 characters."}, status=status.HTTP_400_BAD_REQUEST)
+
+    pref, _ = UserPreference.objects.get_or_create(user=user)
+    pref_data = pref.data or {}
+    history = pref_data.get("password_history", [])
+
+    if check_password(new_password, user.password) or any(check_password(new_password, h) for h in history[-3:]):
+        return Response({"error": "You cannot reuse any of your last 3 passwords."}, status=status.HTTP_400_BAD_REQUEST)
+
+    # Save current password hash into history (keep last 3)
+    if user.password:
+        history.append(user.password)
+        pref_data["password_history"] = history[-3:]
+        pref.data = pref_data
+        pref.save()
 
     user.set_password(new_password)
     user.save()
