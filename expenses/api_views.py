@@ -74,43 +74,49 @@ class UserProfileAPIView(generics.RetrieveUpdateAPIView):
 
 
 def build_otp_email_html(username, otp_code, title, subtitle, footer_note):
-    digit_cells = "".join(
-        f'<td align="center" style="padding:0 4px;">'
-        f'<div style="width:42px; height:52px; line-height:52px; background-color:#0f172a; border:1px solid #1e293b; border-bottom:2px solid #06b6d4; border-radius:10px; font-size:24px; font-weight:800; color:#f8fafc; font-family:\'Courier New\', Courier, monospace; text-align:center;">{d}</div>'
-        f'</td>'
-        for d in str(otp_code)
-    )
     return f"""
-    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f1f5f9; padding:36px 16px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f8fafc; padding:40px 16px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
       <tr>
         <td align="center">
-          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:480px; background-color:#020617; border-radius:20px; overflow:hidden; border:1px solid #1e293b;">
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px; background-color:#ffffff; border-radius:14px; border:1px solid #e2e8f0; overflow:hidden;">
+            <!-- Subtle Top Brand Accent -->
             <tr>
-              <td style="height:4px; background:linear-gradient(90deg, #06b6d4, #3b82f6);"></td>
+              <td style="height:3px; background:linear-gradient(90deg, #06b6d4, #2563eb);"></td>
             </tr>
+
+            <!-- Main Content (Left-Aligned, Executive) -->
             <tr>
-              <td style="padding:36px 32px 28px 32px; text-align:center;">
-                <div style="font-size:20px; font-weight:900; letter-spacing:-0.5px; color:#ffffff; margin-bottom:20px;">
-                  Finance<span style="color:#22d3ee;">Tracker</span>
+              <td style="padding:36px 40px 32px 40px; text-align:left;">
+                <div style="font-size:17px; font-weight:800; letter-spacing:-0.4px; color:#0f172a; margin-bottom:28px;">
+                  Finance<span style="color:#0891b2;">Tracker</span>
                 </div>
-                <div style="font-size:22px; font-weight:800; color:#f8fafc; margin-bottom:8px;">
+
+                <h1 style="margin:0 0 12px 0; font-size:22px; font-weight:700; letter-spacing:-0.4px; color:#0f172a;">
                   {title}
-                </div>
-                <p style="margin:0 0 28px 0; font-size:14px; line-height:1.6; color:#94a3b8;">
-                  Hello <strong style="color:#ffffff;">{username}</strong>, {subtitle}
+                </h1>
+
+                <p style="margin:0 0 24px 0; font-size:15px; line-height:1.6; color:#475569;">
+                  Hi <strong style="color:#0f172a;">{username}</strong>, {subtitle}
                 </p>
-                <table cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto 28px auto;">
-                  <tr>{digit_cells}</tr>
-                </table>
-                <div style="display:inline-block; padding:6px 14px; border-radius:999px; background-color:#0f172a; border:1px solid #1e293b; font-size:12px; font-weight:600; color:#22d3ee;">
-                  Expires in 10 minutes
+
+                <!-- Clean Copy-Friendly Code Box -->
+                <div style="background-color:#f1f5f9; border:1px solid #e2e8f0; border-radius:10px; padding:18px 24px; text-align:center; margin-bottom:24px;">
+                  <span style="font-family:'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size:32px; font-weight:700; letter-spacing:10px; color:#0f172a; padding-left:10px;">
+                    {otp_code}
+                  </span>
                 </div>
+
+                <p style="margin:0; font-size:13px; line-height:1.6; color:#64748b;">
+                  This code expires in <strong style="color:#334155;">10 minutes</strong>. {footer_note}
+                </p>
               </td>
             </tr>
+
+            <!-- Minimal Footer -->
             <tr>
-              <td style="padding:20px 32px; background-color:#0b1120; border-top:1px solid #1e293b; text-align:center;">
-                <p style="margin:0; font-size:12px; line-height:1.5; color:#64748b;">
-                  {footer_note}
+              <td style="padding:18px 40px; background-color:#f8fafc; border-top:1px solid #e2e8f0; text-align:left;">
+                <p style="margin:0; font-size:12px; color:#94a3b8;">
+                  Finance Tracker Security &middot; Automated message, please do not reply.
                 </p>
               </td>
             </tr>
