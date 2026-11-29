@@ -14,6 +14,7 @@ class EmailVerificationOTP(models.Model):
 
     def generate_otp(self):
         self.otp = str(random.randint(100000, 999999))
+        self.created_at = timezone.now()
         self.save()
 
 class Expense(models.Model):

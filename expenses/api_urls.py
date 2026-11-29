@@ -6,6 +6,8 @@ from .api_views import (
     SocialLedgerViewSet,
     LedgerRepaymentViewSet,
     UserProfileAPIView,
+    request_password_reset_otp,
+    confirm_password_reset_otp,
 )
 
 router = DefaultRouter()
@@ -17,4 +19,6 @@ router.register(r'repayments', LedgerRepaymentViewSet, basename='api-repayments'
 urlpatterns = [
     path('', include(router.urls)),
     path('profile/', UserProfileAPIView.as_view(), name='api-profile'),
+    path('auth/request-otp/', request_password_reset_otp, name='api-request-otp'),
+    path('auth/reset-password/', confirm_password_reset_otp, name='api-reset-password'),
 ]
