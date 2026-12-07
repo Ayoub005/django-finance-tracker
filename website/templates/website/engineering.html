@@ -1,0 +1,223 @@
+{% extends "website/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% translate "Engineering — how Finance Tracker is built" %}{% endblock %}
+{% block description %}{% translate "Architecture, offline-first sync engine, data model, security and testing of Finance Tracker: a Tauri desktop app and a Django REST server." %}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="wrap">
+        <h1>{% translate "How Finance Tracker is built" %}</h1>
+        <p class="lead">{% translate "Two codebases that behave as one product: an offline-first desktop app and a REST server that keeps every device in sync." %}</p>
+        <dl class="metrics">
+            <div><dt>{% translate "lines in the desktop app" %}</dt><dd dir="ltr">11,000</dd></div>
+            <div><dt>{% translate "automated tests" %}</dt><dd dir="ltr">42</dd></div>
+            <div><dt>{% translate "phrases translated into each of 5 languages" %}</dt><dd dir="ltr">378</dd></div>
+            <div><dt>{% translate "REST endpoints" %}</dt><dd dir="ltr">12</dd></div>
+        </dl>
+    </div>
+</section>
+
+<!-- ============ ARCHITECTURE ============ -->
+<section class="eng-section" aria-labelledby="arch-title">
+    <div class="wrap">
+        <div class="section-head">
+            <h2 id="arch-title">{% translate "Architecture" %}</h2>
+            <p>{% translate "The desktop app never needs the server to work. The server is the meeting point that keeps computers in agreement." %}</p>
+        </div>
+
+        <div class="arch-map" dir="ltr">
+            <div class="arch-col">
+                <div class="arch-box arch-box-main">
+                    <h3>{% translate "Desktop app" %}</h3>
+                    <p>{% translate "Windows and macOS" %}</p>
+                    <ul>
+                        <li><strong>Tauri 2</strong> + <strong>Rust</strong> {% translate "native shell" %}</li>
+                        <li>{% translate "HTML, Tailwind and JavaScript interface" %}</li>
+                        <li><strong>SQLite</strong> {% translate "local database" %}</li>
+                        <li>Chart.js, jsPDF, ExcelJS</li>
+                    </ul>
+                </div>
+                <div class="arch-box arch-box-soft">
+                    <h3>{% translate "Live demo" %}</h3>
+                    <p>{% translate "The same interface code, with an in-memory database and a simulated server, running on this website." %}</p>
+                </div>
+            </div>
+
+            <div class="arch-wire" aria-hidden="true">
+                <span>HTTPS · JSON</span>
+                <svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M2 10h96M88 3l10 7-10 7M12 3L2 10l10 7"/></svg>
+                <span>{% translate "Token auth" %}</span>
+            </div>
+
+            <div class="arch-col">
+                <div class="arch-box arch-box-main">
+                    <h3>{% translate "Server" %}</h3>
+                    <p>{% translate "Hosted on Render" %}</p>
+                    <ul>
+                        <li><strong>Django 6</strong> + <strong>Django REST Framework</strong></li>
+                        <li>{% translate "Accounts, sync API, this website" %}</li>
+                        <li><strong>PostgreSQL</strong></li>
+                    </ul>
+                </div>
+                <div class="arch-services">
+                    <div class="arch-box arch-box-soft"><h3>Cloudinary</h3><p>{% translate "Receipt photos" %}</p></div>
+                    <div class="arch-box arch-box-soft"><h3>Brevo</h3><p>{% translate "Email codes" %}</p></div>
+                    <div class="arch-box arch-box-soft"><h3>ExchangeRate API</h3><p>{% translate "Daily rates" %}</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ SYNC ENGINE ============ -->
+<section class="eng-section eng-light" aria-labelledby="sync-title">
+    <div class="wrap">
+        <div class="section-head">
+            <h2 id="sync-title">{% translate "The offline-first sync engine" %}</h2>
+            <p>{% translate "Every change is written to SQLite first and tagged with a sync state. The interface never waits for the network." %}</p>
+        </div>
+
+        <div class="sync-grid">
+            <figure class="state-machine" aria-label="{% translate 'Sync states: a row starts as pending and returns to synced once the server confirms it' %}">
+                <div class="sm-center"><code>synced</code><span>{% translate "matches the server" %}</span></div>
+                <div class="sm-node sm-1"><code>pending_create</code><span>{% translate "added offline" %}</span></div>
+                <div class="sm-node sm-2"><code>pending_delete</code><span>{% translate "moved to recycle bin" %}</span></div>
+                <div class="sm-node sm-3"><code>pending_restore</code><span>{% translate "brought back" %}</span></div>
+                <div class="sm-node sm-4"><code>pending_permanent_delete</code><span>{% translate "deleted forever" %}</span></div>
+                <svg class="sm-lines" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M200 150 L70 60 M200 150 L330 60 M200 150 L70 240 M200 150 L330 240"/>
+                </svg>
+            </figure>
+
+            <ol class="sync-cycle">
+                <li>
+                    <h3>{% translate "Push" %}</h3>
+                    <p>{% translate "Pending rows are sent in order: POST for new rows, PATCH for recycle-bin moves, DELETE for permanent deletes. Each success marks the row synced." %}</p>
+                </li>
+                <li>
+                    <h3>{% translate "Settings" %}</h3>
+                    <p>{% translate "Categories, currencies, budget and recurring bills travel as one JSON document, merged on the server." %}</p>
+                </li>
+                <li>
+                    <h3>{% translate "Pull" %}</h3>
+                    <p>{% blocktranslate trimmed %}The full list is downloaded with <code>?include_deleted=1</code>, so deletes and restores made elsewhere arrive too.{% endblocktranslate %}</p>
+                </li>
+                <li>
+                    <h3>{% translate "Reconcile" %}</h3>
+                    <p>{% translate "Server rows overwrite local rows only when the local row has no unsent change. Rows deleted on the server are removed locally." %}</p>
+                </li>
+            </ol>
+        </div>
+
+        <p class="sync-note">{% translate "Sync runs every 15 seconds, when the window gets focus and when the connection comes back. Rows created offline keep a temporary id; once uploaded they are matched by their server id, so a delete made with the old id still reaches the server." %}</p>
+    </div>
+</section>
+
+<!-- ============ DATA MODEL ============ -->
+<section class="eng-section" aria-labelledby="model-title">
+    <div class="wrap">
+        <div class="section-head">
+            <h2 id="model-title">{% translate "Data model" %}</h2>
+            <p>{% translate "Amounts keep their original currency and a converted value in yuan, so totals can be shown in any currency without losing what was actually paid." %}</p>
+        </div>
+        <div class="model-grid" dir="ltr">
+            <div class="model-box"><h3>User</h3><ul><li>username, email</li><li>password <em>(hashed)</em></li></ul></div>
+            <div class="model-box"><h3>Expense</h3><ul><li>amount, currency</li><li>amount_in_cny</li><li>date, category, project</li><li>payment_method, notes, receipt</li><li>is_deleted</li></ul></div>
+            <div class="model-box"><h3>Contact</h3><ul><li>name</li></ul></div>
+            <div class="model-box"><h3>SocialLedger</h3><ul><li>contact →</li><li>LENT / BORROWED</li><li>amount, date, due_date</li><li>is_settled, is_deleted</li></ul></div>
+            <div class="model-box"><h3>LedgerRepayment</h3><ul><li>ledger →</li><li>amount, date</li></ul></div>
+            <div class="model-box"><h3>UserPreference</h3><ul><li>data <em>(JSON)</em></li><li>updated_at</li></ul></div>
+            <div class="model-box"><h3>EmailVerificationOTP</h3><ul><li>6-digit code</li><li>created_at, attempts</li></ul></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ SECURITY ============ -->
+<section class="eng-section eng-deep" aria-labelledby="security-title">
+    <div class="wrap two-col">
+        <div>
+            <h2 id="security-title">{% translate "Security" %}</h2>
+            <p class="lead">{% translate "A money app is only useful if people trust it." %}</p>
+        </div>
+        <ul class="check-list">
+            <li>{% translate "Token authentication; tokens are revoked when a password changes" %}</li>
+            <li>{% translate "Every API query is scoped to its owner, including links between ledgers and contacts" %}</li>
+            <li>{% translate "Email codes expire after 10 minutes and lock after 5 wrong tries; sign-up and reset are rate-limited" %}</li>
+            <li>{% translate "Django's password validators on every password change" %}</li>
+            <li>{% translate "All user text is escaped before it is shown, in the app and on the website" %}</li>
+            <li>{% translate "Secrets live in environment variables, never in the code" %}</li>
+            <li>{% translate "Fonts and libraries ship with the app; nothing is loaded from third-party sites" %}</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ============ QUALITY ============ -->
+<section class="eng-section" aria-labelledby="quality-title">
+    <div class="wrap">
+        <div class="section-head">
+            <h2 id="quality-title">{% translate "Testing and delivery" %}</h2>
+        </div>
+        <ol class="pipeline">
+            <li>
+                <h3>{% translate "Write" %}</h3>
+                <p>{% translate "Change the desktop app or the server on a branch." %}</p>
+            </li>
+            <li>
+                <h3>{% translate "Test" %}</h3>
+                <p>{% translate "29 Django tests cover the API, permissions, website and translations; 13 database tests run the sync rules against real SQLite." %}</p>
+            </li>
+            <li>
+                <h3>{% translate "Build" %}</h3>
+                <p>{% translate "GitHub Actions builds the Windows installer and both Mac versions on every push to main." %}</p>
+            </li>
+            <li>
+                <h3>{% translate "Release" %}</h3>
+                <p>{% translate "One click publishes a GitHub Release; this website's Download page picks it up automatically." %}</p>
+            </li>
+            <li>
+                <h3>{% translate "Deploy" %}</h3>
+                <p>{% translate "Merging into main redeploys the server on Render, migrating the database on the way." %}</p>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<!-- ============ DECISIONS ============ -->
+<section class="eng-section eng-light" aria-labelledby="decisions-title">
+    <div class="wrap narrow">
+        <h2 id="decisions-title">{% translate "Decisions worth explaining" %}</h2>
+        <div class="decisions">
+            <div>
+                <h3>{% translate "Why a desktop app and not only a website?" %}</h3>
+                <p>{% translate "Spending happens in places with bad connections. A local database makes logging instant and offline, and the server only has to reconcile." %}</p>
+            </div>
+            <div>
+                <h3>{% translate "Why Tauri instead of Electron?" %}</h3>
+                <p>{% translate "Tauri uses the system's own web view and a small Rust core, so the installer is a fraction of an Electron app's size and uses far less memory." %}</p>
+            </div>
+            <div>
+                <h3>{% translate "Why soft deletes?" %}</h3>
+                <p>{% translate "A recycle bin needs deleted rows to survive, and sync needs them to be visible, so devices can learn about a delete instead of guessing." %}</p>
+            </div>
+            <div>
+                <h3>{% translate "Why self-host fonts and libraries?" %}</h3>
+                <p>{% translate "Many users are in mainland China, where common CDNs are blocked. Shipping everything keeps the app and site identical everywhere." %}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="download-band" aria-labelledby="eng-cta-title">
+    <div class="wrap download-band-inner">
+        <div>
+            <h2 id="eng-cta-title">{% translate "See it running" %}</h2>
+            <p>{% translate "The live demo runs the real interface code in your browser." %}</p>
+        </div>
+        <div class="cta-row">
+            <a class="btn btn-primary" href="{% url 'demo' %}">{% translate "Open the live demo" %}</a>
+            <a class="btn btn-ghost" href="https://github.com/Ayoub005" rel="noopener">{% translate "Source on GitHub" %}</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

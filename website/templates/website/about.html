@@ -1,81 +1,46 @@
 {% extends "website/base.html" %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}About Finance Tracker{% endblock %}
-{% block description %}Why Finance Tracker exists, how it is built with Django, Tauri, Rust and SQLite, what's coming next, and how your data is handled.{% endblock %}
+{% block title %}{% translate "About Finance Tracker" %}{% endblock %}
+{% block description %}{% translate "Why Finance Tracker exists, who built it, what's coming next and how your data is handled." %}{% endblock %}
 
 {% block content %}
 <section class="page-hero">
     <div class="wrap narrow">
-        <h1>About Finance Tracker</h1>
-        <p class="lead">A personal project that grew into a full app: one place for spending in several currencies and for the money that moves between friends.</p>
+        <h1>{% translate "About Finance Tracker" %}</h1>
+        <p class="lead">{% translate "A personal project that grew into a full app: one place for spending in several currencies and for the money that moves between friends." %}</p>
     </div>
 </section>
 
 <section class="prose-section">
     <div class="wrap narrow prose">
-        <h2>Why it exists</h2>
-        <p>Living abroad means your money is never in one place. Rent is paid in one currency, family sends money in another, and the flight home is priced in a third. Most budgeting apps assume a single bank and a single currency, and none of them remember that you paid for a friend's train ticket last week.</p>
-        <p>I'm Ayoub, a computer science student, and I built Finance Tracker to solve that for myself and the people around me. It started as a small website and is now a desktop app for Windows and Mac, with its own server keeping every device in sync.</p>
-    </div>
-</section>
-
-<section class="architecture" aria-labelledby="arch-title">
-    <div class="wrap">
-        <div class="section-head">
-            <h2 id="arch-title">How it's built</h2>
-            <p>Two applications that work as one system.</p>
-        </div>
-        <div class="arch-diagram">
-            <div class="arch-node">
-                <h3>Desktop app</h3>
-                <p>What you install on Windows or Mac.</p>
-                <ul class="tech">
-                    <li>Tauri 2 and Rust</li>
-                    <li>HTML, CSS and JavaScript</li>
-                    <li>SQLite on your computer</li>
-                    <li>Chart.js, jsPDF, ExcelJS</li>
-                </ul>
-            </div>
-            <div class="arch-link" aria-hidden="true">
-                <span>HTTPS + token</span>
-                <svg viewBox="0 0 120 24" preserveAspectRatio="none"><path d="M2 12h116M106 4l12 8-12 8M14 4L2 12l12 8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-                <span>Sync in both directions</span>
-            </div>
-            <div class="arch-node">
-                <h3>Server</h3>
-                <p>Accounts, sync and this website.</p>
-                <ul class="tech">
-                    <li>Django and Django REST Framework</li>
-                    <li>PostgreSQL</li>
-                    <li>Cloudinary for receipts</li>
-                    <li>Hosted on Render</li>
-                </ul>
-            </div>
-        </div>
-        <p class="arch-note">Every change is written to the local database first and marked as waiting. A background job sends waiting changes to the server, then pulls the latest copy back, so the app works fully offline and never loses an edit made without a connection.</p>
+        <h2>{% translate "Why it exists" %}</h2>
+        <p>{% translate "Living abroad means your money is never in one place. Rent is paid in one currency, family sends money in another, and the flight home is priced in a third. Most budgeting apps assume a single bank and a single currency, and none of them remember that you paid for a friend's train ticket last week." %}</p>
+        <p>{% translate "I'm Ayoub, a computer science student, and I built Finance Tracker to solve that for myself and the people around me. It started as a small website and is now a desktop app for Windows and Mac, with its own server keeping every device in sync." %}</p>
+        <p><a href="{% url 'engineering' %}">{% translate "Read how it's built" %}</a></p>
     </div>
 </section>
 
 <section class="prose-section">
     <div class="wrap narrow prose">
-        <h2>What's next</h2>
+        <h2>{% translate "What's next" %}</h2>
         <ul class="roadmap">
-            <li><strong>Android and iPhone apps</strong> using the same account, so your phone and computer always match.</li>
-            <li><strong>An AI assistant</strong> that answers questions such as “how much did I spend on food in October?” and spots unusual spending.</li>
-            <li><strong>Reminders</strong> before a Trust Vault agreement is due.</li>
+            <li>{% blocktranslate trimmed %}<strong>Android and iPhone apps</strong> using the same account, so your phone and computer always match.{% endblocktranslate %}</li>
+            <li>{% blocktranslate trimmed %}<strong>An AI assistant</strong> that answers questions such as “how much did I spend on food in October?” and spots unusual spending.{% endblocktranslate %}</li>
+            <li>{% blocktranslate trimmed %}<strong>Reminders</strong> before a Trust Vault agreement is due.{% endblocktranslate %}</li>
         </ul>
     </div>
 </section>
 
 <section class="prose-section" id="privacy">
     <div class="wrap narrow prose">
-        <h2>Your data</h2>
+        <h2>{% translate "Your data" %}</h2>
         <ul>
-            <li>Your expenses and agreements are stored on your own computer and on the Finance Tracker server, linked to your account. They are never sold or shared.</li>
-            <li>No bank login is ever asked for. You enter what you spend yourself.</li>
-            <li>Passwords are stored as salted hashes, and new accounts and password resets are confirmed with a code sent to your email.</li>
-            <li>Signing out of the desktop app removes the local copy from that computer.</li>
+            <li>{% translate "Your expenses and agreements are stored on your own computer and on the Finance Tracker server, linked to your account. They are never sold or shared." %}</li>
+            <li>{% translate "No bank login is ever asked for. You enter what you spend yourself." %}</li>
+            <li>{% translate "Passwords are stored as salted hashes, and new accounts and password resets are confirmed with a code sent to your email." %}</li>
+            <li>{% translate "Signing out of the desktop app removes the local copy from that computer." %}</li>
+            <li>{% translate "The live demo runs only in your browser. Nothing you type there is sent anywhere." %}</li>
         </ul>
     </div>
 </section>
@@ -83,12 +48,12 @@
 <section class="download-band" aria-labelledby="about-download-title">
     <div class="wrap download-band-inner">
         <div>
-            <h2 id="about-download-title">Try it yourself</h2>
-            <p>Free for Windows and Mac.</p>
+            <h2 id="about-download-title">{% translate "Try it yourself" %}</h2>
+            <p>{% translate "Free for Windows and Mac." %}</p>
         </div>
         <div class="cta-row">
-            <a class="btn btn-primary" href="{% url 'download' %}">Download</a>
-            <a class="btn btn-ghost" href="https://github.com/Ayoub005" rel="noopener">View on GitHub</a>
+            <a class="btn btn-primary" href="{% url 'demo' %}">{% translate "Open the live demo" %}</a>
+            <a class="btn btn-ghost" href="{% url 'download' %}">{% translate "Download" %}</a>
         </div>
     </div>
 </section>

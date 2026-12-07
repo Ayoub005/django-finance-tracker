@@ -1,0 +1,46 @@
+{% load static i18n %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% translate "Live demo — Finance Tracker" %}</title>
+    <meta name="description" content="{% translate 'Try Finance Tracker in your browser with example data. No sign-up.' %}">
+    <link rel="icon" type="image/png" href="{% static 'website/img/favicon.png' %}">
+    <link rel="stylesheet" href="{% static 'website/css/site.css' %}">
+</head>
+<body class="page-demo">
+    <header class="demo-bar">
+        <a class="brand" href="{% url 'home' %}">
+            <img src="{% static 'website/img/logo.png' %}" alt="" width="26" height="26">
+            <span>Finance Tracker</span>
+        </a>
+        <p class="demo-note"><span class="live-dot" aria-hidden="true"></span>{% translate "Live demo with example data. Try anything: changes reset when you leave." %}</p>
+        <div class="demo-actions">
+            <a class="btn btn-ghost btn-small" href="{% url 'home' %}">{% translate "Back to site" %}</a>
+            <a class="btn btn-primary btn-small" href="{% url 'download' %}">{% translate "Download the app" %}</a>
+        </div>
+    </header>
+
+    <div class="demo-small-screen" data-demo-small>
+        <h1>{% translate "The demo needs a bigger screen" %}</h1>
+        <p>{% translate "Finance Tracker is a desktop app, so the demo is made for computers and tablets in landscape. You can still open it here, it will just be small." %}</p>
+        <div class="cta-row">
+            <button class="btn btn-primary" type="button" data-demo-open>{% translate "Open it anyway" %}</button>
+            <a class="btn btn-ghost" href="{% url 'home' %}">{% translate "Back to site" %}</a>
+        </div>
+    </div>
+
+    <iframe class="demo-frame" data-demo-frame title="{% translate 'Finance Tracker app, live demo' %}"
+            data-src="{% static 'website/demo/index.html' %}?lang={{ app_lang }}"></iframe>
+
+    <script>
+        (function () {
+            var frame = document.querySelector("[data-demo-frame]");
+            var small = document.querySelector("[data-demo-small]");
+            function open() { frame.src = frame.dataset.src; document.body.classList.add("demo-open"); }
+            if (window.innerWidth >= 900) open();
+            document.querySelector("[data-demo-open]").addEventListener("click", open);
+        })();
+    </script>
+</body>
+</html>

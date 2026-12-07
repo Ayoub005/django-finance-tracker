@@ -67,3 +67,43 @@ class WebsiteTests(TestCase):
         self.assertEqual(get.call_count, 1)
         self.assertEqual(info["version"], "1.2.0")
         self.assertEqual(info["assets"]["FinanceTracker-macOS-Intel.dmg"]["size_mb"], 10.0)
+
+
+@override_settings(**STATIC)
+class LanguageAndPagesTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        patcher = mock.patch.object(views, "latest_release", return_value=None)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_every_page_in_every_language(self):
+        for prefix in ("", "/fr", "/zh-hans", "/ar", "/ary"):
+            for page in ("/", "/about/", "/download/", "/engineering/", "/demo/"):
+                url = f"{prefix}{page}"
+                self.assertEqual(self.client.get(url).status_code, 200, url)
+
+    def test_pages_are_translated(self):
+        self.assertContains(self.client.get("/"), "Know where every yuan, dirham and euro goes.")
+        self.assertContains(self.client.get("/fr/"), "Sachez où part chaque yuan, dirham et euro.")
+        self.assertContains(self.client.get("/ar/"), "اعرف أين يذهب كل يوان ودرهم ويورو.")
+        self.assertContains(self.client.get("/ary/"), "عرف فين كيمشي كل يوان ودرهم وأورو.")
+        self.assertContains(self.client.get("/zh-hans/"), "迪拉姆和欧元的去向")
+
+    def test_arabic_and_darija_are_right_to_left(self):
+        for prefix, direction in (("/ar/", "rtl"), ("/ary/", "rtl"), ("/fr/", "ltr"), ("/", "ltr")):
+            self.assertContains(self.client.get(prefix), f'dir="{direction}"', msg_prefix=prefix)
+
+    def test_language_switcher_links_to_the_same_page(self):
+        html = self.client.get("/engineering/").content.decode()
+        for url in ('href="/fr/engineering/"', 'href="/zh-hans/engineering/"', 'href="/ar/engineering/"', 'href="/ary/engineering/"'):
+            self.assertIn(url, html)
+
+    def test_demo_opens_the_app_in_the_visitors_language(self):
+        self.assertContains(self.client.get("/ary/demo/"), "?lang=dar")
+        self.assertContains(self.client.get("/zh-hans/demo/"), "?lang=zh")
+        self.assertContains(self.client.get("/demo/"), "?lang=en")
+
+    def test_api_is_not_language_prefixed(self):
+        self.assertEqual(self.client.get("/api/health/").status_code, 200)
+        self.assertEqual(self.client.get("/fr/api/health/").status_code, 404)

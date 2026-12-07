@@ -3,9 +3,12 @@
 This repository is the **server** behind the Finance Tracker apps, and the **public
 website** that introduces them.
 
-- **Website** (`website/`): Home, About and Download pages. The Download page links to
-  the newest installers published by the
-  [desktop app repo](https://github.com/Ayoub005/django-finance-tracker-exe)'s GitHub Releases.
+- **Website** (`website/`), in English, French, Chinese, Arabic and Darija:
+  - **Home**: interactive globe, scroll story of the app, live currency converter, FAQ
+  - **Live demo** (`/demo/`): the real desktop app running in the browser with example data
+  - **Engineering**: architecture, sync engine, data model, security, testing
+  - **About** and **Download** (links to the newest installers published by the
+    [desktop app repo](https://github.com/Ayoub005/django-finance-tracker-exe)'s GitHub Releases)
 - **API** (`expenses/`): accounts, sign-up with email codes, and sync for the desktop app
   (and the future Android and iPhone apps).
 - **Admin** (`/admin-control/`): for the site owner.
@@ -20,7 +23,34 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000. Run the tests with `python manage.py test expenses website`.
+Open http://127.0.0.1:8000 (or /fr/, /zh-hans/, /ar/, /ary/). Run the tests with
+`python manage.py test expenses website`.
+
+## Changing website text (translations)
+
+All website text is in the templates, wrapped in `{% translate %}`. After changing text:
+
+```bash
+pip install -r requirements-dev.txt
+python scripts/extract_messages.py      # collects every sentence into locale/messages.json
+# add or update the translation in locale/src/fr.json, zh_Hans.json, ar.json, ary.json
+python scripts/build_translations.py    # checks them and builds the .po/.mo files
+```
+
+The build refuses a translation that drops a link, a bold word or a `%(name)s` placeholder.
+The `.po` files can also be edited with Poedit.
+
+## Updating the live demo
+
+The demo is a copy of the desktop app's interface (`website/static/website/demo/`).
+After changing the desktop app, refresh it with:
+
+```bash
+python scripts/update_demo.py ../django-finance-tracker-exe
+```
+
+It swaps in an in-memory database and a simulated server (`website/demo_overrides/`),
+so the demo never touches real accounts.
 
 ## Deploying on Render
 
@@ -44,5 +74,7 @@ Set every variable from `.env.example` in the Render dashboard, and make sure
 ```
 core/       settings and URL routes
 expenses/   models, API views, serializers, tests
-website/    public pages, styles, screenshots, fonts (self-hosted)
+website/    public pages, styles, screenshots, fonts (self-hosted), live demo
+locale/     translations (source JSON + generated .po/.mo)
+scripts/    extract/build translations, update the live demo
 ```

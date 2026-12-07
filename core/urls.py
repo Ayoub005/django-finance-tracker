@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.conf.urls.static import static
+from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
 from django.urls import include, path
 from rest_framework.authtoken.views import obtain_auth_token
@@ -15,10 +16,14 @@ urlpatterns = [
 
     # ---------- Admin (site owner only) ----------
     path("admin-control/", admin.site.urls),
-
-    # ---------- Public welcome website ----------
-    path("", include("website.urls")),
 ]
+
+# ---------- Public welcome website, in 5 languages ----------
+# English has no prefix (/about/); others do (/fr/about/, /ar/about/ ...).
+urlpatterns += i18n_patterns(
+    path("", include("website.urls")),
+    prefix_default_language=False,
+)
 
 # Local media is only served in development; production uses Cloudinary.
 if settings.DEBUG:

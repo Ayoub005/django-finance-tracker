@@ -1,12 +1,13 @@
 {% extends "website/base.html" %}
-{% block title %}Page not found — Finance Tracker{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Page not found — Finance Tracker" %}{% endblock %}
 {% block content %}
 <section class="not-found">
-    <h1>This page doesn't exist</h1>
-    <p class="lead">The link may be old, or the address has a typo.</p>
+    <h1>{% translate "This page doesn't exist" %}</h1>
+    <p class="lead">{% translate "The link may be old, or the address has a typo." %}</p>
     <div class="cta-row">
-        <a class="btn btn-primary" href="{% url 'home' %}">Go to the home page</a>
-        <a class="btn btn-ghost" href="{% url 'download' %}">Download the app</a>
+        <a class="btn btn-primary" href="{% url 'home' %}">{% translate "Go to the home page" %}</a>
+        <a class="btn btn-ghost" href="{% url 'demo' %}">{% translate "Open the live demo" %}</a>
     </div>
 </section>
 {% endblock %}
