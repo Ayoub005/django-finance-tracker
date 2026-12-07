@@ -299,6 +299,8 @@ p { margin: 0; }
 .platform-icon { color: var(--text); margin-bottom: 4px; }
 .platform-detail, .file-meta { color: var(--muted); font-size: 0.92rem; }
 .file-meta { font-size: 0.82rem; word-break: break-all; }
+.mobile-note { margin: 0 0 18px; padding: 16px 18px; border-radius: var(--radius-control); border: 1px solid var(--cyan); background: rgba(34, 211, 238, 0.08); color: var(--text); }
+.mobile-note[hidden] { display: none; }
 .which-mac { color: var(--muted); margin-top: 22px; font-size: 0.95rem; }
 
 .install-help { padding-block: clamp(48px, 7vw, 72px); border-top: 1px solid var(--line); }

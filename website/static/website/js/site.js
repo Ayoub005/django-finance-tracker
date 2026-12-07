@@ -33,20 +33,39 @@
         const ua = navigator.userAgent || "";
         const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
         if (/Win/i.test(platform) || /Windows/i.test(ua)) return "windows";
+        if (/Android|iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(ua) && !window.matchMedia("(pointer: fine)").matches)) {
+            return "mobile";
+        }
         if (/Mac/i.test(platform) || /Macintosh/i.test(ua)) {
-            // Browsers don't reveal the Mac's chip reliably; Apple chips are the norm since 2020.
-            return "mac-arm";
+            return macChip();
         }
         return null;
+    }
+
+    // Browsers don't say which chip a Mac has, but the graphics chip name gives it
+    // away: Intel Macs report an Intel/AMD GPU. Apple chips are the default since 2020.
+    function macChip() {
+        try {
+            const gl = document.createElement("canvas").getContext("webgl");
+            const ext = gl && gl.getExtension("WEBGL_debug_renderer_info");
+            const gpu = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : "";
+            if (/Intel|AMD|Radeon|NVIDIA/i.test(gpu)) return "mac-intel";
+        } catch (err) {
+            /* fall through */
+        }
+        return "mac-arm";
     }
     const platform = detectPlatform();
 
     const ctaLabel = document.querySelector("[data-os-label]");
     const cta = document.querySelector("[data-os-cta]");
-    if (ctaLabel && cta && platform) {
+    if (ctaLabel && cta && platform && platform !== "mobile") {
         ctaLabel.textContent = platform === "windows" ? "Download for Windows" : "Download for Mac";
-        cta.setAttribute("href", cta.getAttribute("href") + (platform === "windows" ? "#windows" : "#mac-arm"));
+        cta.setAttribute("href", cta.getAttribute("href") + "#" + platform);
     }
+    // On a phone: explain that the app is for computers (phone apps are planned).
+    const mobileNote = document.querySelector("[data-mobile-note]");
+    if (mobileNote && platform === "mobile") mobileNote.hidden = false;
     const recommended = platform && document.querySelector(`[data-platform="${platform}"]`);
     if (recommended) recommended.classList.add("is-recommended");
 
