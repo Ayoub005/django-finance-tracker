@@ -22,7 +22,6 @@ TEST_SETTINGS = dict(
         "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
         "DEFAULT_THROTTLE_RATES": {"auth": "1000/hour"},
     },
-    CRON_SECRET="test-cron-secret",
 )
 
 FIXED_RATES = {"CNY": 1.0, "USD": 7.0, "EUR": 8.0, "MAD": 0.7, "SGD": 5.0}
@@ -33,7 +32,7 @@ class no_network_rates:
     def __init__(self):
         self.patchers = [
             mock.patch(target, return_value=dict(FIXED_RATES))
-            for target in ("expenses.rates.get_live_exchange_rates", "expenses.views.get_live_exchange_rates")
+            for target in ("expenses.rates.get_live_exchange_rates",)
         ]
 
     def start(self):
@@ -194,45 +193,11 @@ class OtpTests(TestCase):
 
 
 @override_settings(**TEST_SETTINGS)
-class WebsiteTests(TestCase):
-    def setUp(self):
-        self.rates = no_network_rates()
-        self.rates.start()
-        self.addCleanup(self.rates.stop)
-        self.user = User.objects.create_user("frank", "frank@example.com", "Frank-pass-123")
-        self.client.force_login(self.user)
+class ProfileApiTests(ApiTestCase):
+    def test_profile_only_exposes_app_fields(self):
+        body = self.client.get("/api/profile/").json()
+        self.assertEqual(set(body), {"username", "email", "image"})
+        self.assertEqual(body["username"], "alice")
 
-    def test_delete_requires_post(self):
-        exp = Expense.objects.create(user=self.user, amount=5, category="Food")
-        self.assertEqual(self.client.get(f"/delete/{exp.id}/").status_code, 405)
-        exp.refresh_from_db()
-        self.assertFalse(exp.is_deleted)
-        self.client.post(f"/delete/{exp.id}/")
-        exp.refresh_from_db()
-        self.assertTrue(exp.is_deleted)
-
-    def test_reminder_toggle_is_saved(self):
-        res = self.client.post("/api/update-preferences/", {
-            "currency": "EUR", "timezone": "Europe/Paris",
-            "monthly_reports": False, "trust_vault_reminders": True,
-        }, content_type="application/json")
-        self.assertTrue(res.json()["success"])
-        self.user.profile.refresh_from_db()
-        self.assertTrue(self.user.profile.trust_vault_reminders)
-        self.assertFalse(self.user.profile.monthly_reports)
-        self.assertEqual(self.user.profile.default_currency, "EUR")
-
-    def test_settings_page_shows_saved_timezone(self):
-        self.user.profile.timezone = "Europe/Paris"
-        self.user.profile.save()
-        res = self.client.get("/settings/")
-        self.assertEqual(res.context["current_tz"], "Europe/Paris")
-
-    def test_dashboard_renders(self):
-        Expense.objects.create(user=self.user, amount=5, currency="USD", category="Food",
-                               date=timezone.now().date())
-        self.assertEqual(self.client.get("/dashboard/").status_code, 200)
-
-    def test_cron_endpoint_needs_secret(self):
-        self.assertEqual(self.client.get("/api/trigger-reminders/?cron_key=wrong").status_code, 401)
-        self.assertEqual(self.client.get("/api/trigger-reminders/?cron_key=test-cron-secret").status_code, 200)
+    def test_health_check_is_public(self):
+        self.assertEqual(APIClient().get("/api/health/").json(), {"status": "ok"})

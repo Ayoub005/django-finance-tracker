@@ -99,14 +99,7 @@ class UserProfileSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = UserProfile
-        fields = [
-            'username', 'email', 'image', 'default_currency',
-            'timezone', 'monthly_reports', 'trust_vault_reminders',
-            'phone_number', 'occupation', 'website', 'bio'
-        ]
-
-    def validate_default_currency(self, value):
-        value = (value or "CNY").strip().upper()
-        if not re.fullmatch(r"[A-Z]{3}", value):
-            raise serializers.ValidationError("Currency must be a 3-letter ISO code.")
-        return value
+        # Only what the apps use. (Old website-only fields such as phone, bio,
+        # timezone and reminder toggles still exist in the database so no data
+        # is lost, but they are no longer exposed.)
+        fields = ['username', 'email', 'image']

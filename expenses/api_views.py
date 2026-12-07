@@ -20,6 +20,7 @@ from .models import (
     LedgerRepayment,
     SocialLedger,
     UserPreference,
+    UserProfile,
 )
 from .serializers import (
     ContactSerializer,
@@ -28,6 +29,13 @@ from .serializers import (
     SocialLedgerSerializer,
     UserProfileSerializer,
 )
+
+
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def health_check(request):
+    """Lets the apps (and Render) check that the server is up."""
+    return Response({"status": "ok"})
 
 
 class AuthRateThrottle(AnonRateThrottle):
@@ -101,12 +109,13 @@ class LedgerRepaymentViewSet(viewsets.ModelViewSet):
         return LedgerRepayment.objects.filter(ledger__user=self.request.user)
 
 
-class UserProfileAPIView(generics.RetrieveUpdateAPIView):
+class UserProfileAPIView(generics.RetrieveAPIView):
     serializer_class = UserProfileSerializer
     permission_classes = [IsAuthenticated]
 
     def get_object(self):
-        return self.request.user.profile
+        profile, _created = UserProfile.objects.get_or_create(user=self.request.user)
+        return profile
 
 
 def _password_errors(password, user=None):

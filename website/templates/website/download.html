@@ -1,0 +1,80 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block title %}Download Finance Tracker for Windows and Mac{% endblock %}
+{% block description %}Download Finance Tracker, the free multi-currency expense tracker, for Windows 10/11 and macOS (Apple chip and Intel).{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="wrap narrow">
+        <h1>Download Finance Tracker</h1>
+        <p class="lead">
+            {% if release %}Version {{ release.version }}{% if release.published %}, released {{ release.published }}{% endif %}. Free, for Windows and Mac.
+            {% else %}The first public version is being prepared. Check back soon.{% endif %}
+        </p>
+    </div>
+</section>
+
+<section class="downloads">
+    <div class="wrap download-grid">
+        {% for p in platforms %}
+        <article class="download-option" id="{{ p.id }}" data-platform="{{ p.id }}">
+            <div class="platform-icon" aria-hidden="true">
+                {% if p.id == 'windows' %}
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M3 5.5l7.5-1v7H3v-6zm0 13l7.5 1v-7H3v6zm8.5 1.1L21 21v-8.5h-9.5v7.1zm0-15.2v7.1H21V3l-9.5 1.4z"/></svg>
+                {% else %}
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.9-.9-3.1-.8-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.7 2.4 2.9 2.4 1.2 0 1.6-.8 3-.8s1.8.8 3.1.8c1.3 0 2.1-1.2 2.8-2.4.9-1.3 1.3-2.6 1.3-2.7 0 0-2.4-.9-2.4-4.1zM14.1 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>
+                {% endif %}
+            </div>
+            <h2>{{ p.name }}</h2>
+            <p class="platform-detail">{{ p.detail }}</p>
+            {% if p.url %}
+                <a class="btn btn-primary" href="{{ p.url }}" download>{{ p.button }}</a>
+                <p class="file-meta">{{ p.asset }}{% if p.size_mb %}, {{ p.size_mb }} MB{% endif %}</p>
+            {% else %}
+                <span class="btn btn-disabled" aria-disabled="true">Coming soon</span>
+                <p class="file-meta">Not available yet</p>
+            {% endif %}
+        </article>
+        {% endfor %}
+    </div>
+    <div class="wrap narrow">
+        <p class="which-mac" id="mac">Not sure which Mac you have? Open the Apple menu (top-left corner) and choose <strong>About This Mac</strong>. If it says <em>Chip: Apple M…</em>, pick “Apple chip”. If it says <em>Processor: Intel</em>, pick “Intel”.</p>
+    </div>
+</section>
+
+<section class="install-help" aria-labelledby="install-title">
+    <div class="wrap narrow">
+        <h2 id="install-title">Installing for the first time</h2>
+        <p>Finance Tracker is a new, independent app, so Windows and macOS don't recognise it yet and ask you to confirm once. This is expected.</p>
+
+        <div class="install-steps">
+            <div>
+                <h3>On Windows</h3>
+                <ol>
+                    <li>Open <strong>FinanceTracker-Windows-Setup.exe</strong> from your Downloads folder.</li>
+                    <li>If a blue “Windows protected your PC” box appears, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+                    <li>Follow the installer, then open Finance Tracker from the Start menu.</li>
+                </ol>
+            </div>
+            <div>
+                <h3>On Mac</h3>
+                <ol>
+                    <li>Open the downloaded <strong>.dmg</strong> file and drag Finance Tracker into <strong>Applications</strong>.</li>
+                    <li>Open it once. If macOS says it can't check the app, click <strong>Done</strong>.</li>
+                    <li>Go to <strong>System Settings → Privacy &amp; Security</strong>, scroll down and click <strong>Open Anyway</strong>.</li>
+                </ol>
+            </div>
+        </div>
+
+        <p class="fine">Every installer is built automatically from the public source code on GitHub. {% if release and release.page %}<a href="{{ release.page }}">See this release on GitHub</a>.{% else %}<a href="{{ releases_url }}">See all releases on GitHub</a>.{% endif %}</p>
+    </div>
+</section>
+
+<section class="install-help coming" aria-labelledby="mobile-title">
+    <div class="wrap narrow">
+        <h2 id="mobile-title">Phone apps</h2>
+        <p>Android and iPhone versions are planned. They will use the same account, so everything you log on your computer will be on your phone too.</p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Finance Tracker — spending, debts and budgets across currencies{% endblock %}</title>
+    <meta name="description" content="{% block description %}Finance Tracker is a free desktop app for Windows and Mac. Log expenses in any currency, keep track of money you lend and borrow, and see where your money goes — online or offline.{% endblock %}">
+    <meta name="theme-color" content="#081633">
+    <meta property="og:title" content="Finance Tracker">
+    <meta property="og:description" content="Log expenses in any currency, track money between friends, and see where your money goes.">
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'website/img/dashboard.webp' %}">
+    <link rel="icon" type="image/png" href="{% static 'website/img/favicon.png' %}">
+    <link rel="preload" href="{% static 'website/fonts/schibsted-grotesk.woff2' %}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{% static 'website/fonts/instrument-sans.woff2' %}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{% static 'website/css/site.css' %}">
+</head>
+<body class="page-{{ page }}">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+        <nav class="nav wrap" aria-label="Main">
+            <a class="brand" href="{% url 'home' %}">
+                <img src="{% static 'website/img/logo.png' %}" alt="" width="34" height="34">
+                <span>Finance Tracker</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-nav-toggle>
+                <span class="sr-only">Menu</span>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="{% url 'home' %}#features">Features</a></li>
+                <li><a href="{% url 'home' %}#how-it-works">How it works</a></li>
+                <li><a href="{% url 'about' %}" {% if page == 'about' %}aria-current="page"{% endif %}>About</a></li>
+                <li><a class="btn btn-primary btn-small" href="{% url 'download' %}" {% if page == 'download' %}aria-current="page"{% endif %}>Download</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="{% url 'home' %}">
+                    <img src="{% static 'website/img/logo.png' %}" alt="" width="30" height="30">
+                    <span>Finance Tracker</span>
+                </a>
+                <p>Spending, debts and budgets across currencies. Free for Windows and Mac.</p>
+            </div>
+            <div>
+                <h2 class="footer-title">Product</h2>
+                <ul>
+                    <li><a href="{% url 'home' %}#features">Features</a></li>
+                    <li><a href="{% url 'home' %}#how-it-works">How it works</a></li>
+                    <li><a href="{% url 'download' %}">Download</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="footer-title">Project</h2>
+                <ul>
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a href="{% url 'about' %}#privacy">Your data</a></li>
+                    <li><a href="https://github.com/Ayoub005" rel="noopener">GitHub</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="wrap footer-bottom">
+            <p>© {% now "Y" %} Finance Tracker. Built by Ayoub.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'website/js/site.js' %}" defer></script>
+</body>
+</html>

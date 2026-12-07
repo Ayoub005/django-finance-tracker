@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'expenses',
+    'website',
     'cloudinary_storage',
     'cloudinary',
     'anymail',
@@ -117,7 +118,7 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
     {
-        'NAME': 'expenses.views.PreventPasswordReuseValidator',
+        'NAME': 'expenses.validators.PreventPasswordReuseValidator',
     },
 ]
 
@@ -180,9 +181,8 @@ EMAIL_BACKEND = "anymail.backends.brevo.EmailBackend"
 
 DEFAULT_FROM_EMAIL = f"Finance Tracker <{env('EMAIL_USER', default='no-reply@example.com')}>"
 
-LOGIN_URL = '/login/'
-LOGIN_REDIRECT_URL = '/dashboard/'
-LOGOUT_REDIRECT_URL = '/login/'
+# The website is a public welcome site; signing in happens in the apps.
+LOGIN_URL = '/admin-control/login/'
 
 # Custom Authentication Backends
 AUTHENTICATION_BACKENDS = [
@@ -196,8 +196,8 @@ AUTHENTICATION_BACKENDS = [
 CORS_ALLOW_ALL_ORIGINS = True
 CORS_URLS_REGEX = r'^/api/.*$'
 
-# Secret for /api/trigger-reminders/?cron_key=... (set CRON_SECRET on Render).
-CRON_SECRET = env('CRON_SECRET', default='')
+# Where the website's Download page looks for the latest desktop installers.
+DESKTOP_RELEASES_REPO = env('DESKTOP_RELEASES_REPO', default='Ayoub005/django-finance-tracker-exe')
 
 LOGGING = {
     'version': 1,
