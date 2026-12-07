@@ -2670,7 +2670,7 @@ window.closeReceiptModal = function () {
   }, 300);
 };
 
-window.exportCSV = function () {
+window.exportCSV = async function () {
   document.getElementById("exportDropdownMenu")?.classList.add("hidden");
   document.getElementById("dashExportDropdownMenu")?.classList.add("hidden");
 
@@ -2701,12 +2701,7 @@ window.exportCSV = function () {
 
   const csv = "\uFEFF" + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
+  if (!(await saveExportFile(blob, filename))) return;
 
   closeExportModal();
   showToast(`Exported ${filename}`, "success");
@@ -2951,7 +2946,7 @@ document.getElementById("forceSyncNowBtn")?.addEventListener("click", async () =
   btn.textContent = t("sync_now");
 });
 
-window.exportJSON = function () {
+window.exportJSON = async function () {
   document.getElementById("exportDropdownMenu")?.classList.add("hidden");
   document.getElementById("dashExportDropdownMenu")?.classList.add("hidden");
 
@@ -2969,10 +2964,7 @@ window.exportJSON = function () {
   };
 
   const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  a.click();
+  if (!(await saveExportFile(blob, filename))) return;
 
   showToast(`Exported ${filename}`, "success");
 };
@@ -3435,6 +3427,36 @@ function updateSidebarBadges() {
   document.getElementById("win-max-btn")?.addEventListener("click", () => appWindow.toggleMaximize());
   document.getElementById("win-close-btn")?.addEventListener("click", () => appWindow.close());
 })();
+
+// Saves an export file. Android's web view can't download files by itself, so in
+// the Android app we ask where to save (system "Save as" screen) and write it there.
+// Everywhere else (desktop, browser demo) the normal download is used.
+// Returns false if the user cancelled.
+async function saveExportFile(blob, filename) {
+  const tauri = window.__TAURI__;
+  const isAndroidApp = /Android/i.test(navigator.userAgent) && tauri?.dialog?.save && tauri?.fs?.writeFile;
+  if (isAndroidApp) {
+    try {
+      const target = await tauri.dialog.save({ defaultPath: filename });
+      if (!target) return false;
+      await tauri.fs.writeFile(target, new Uint8Array(await blob.arrayBuffer()));
+      return true;
+    } catch (err) {
+      console.error("Export save failed:", err);
+      showToast("Could not save the file", "error");
+      return false;
+    }
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return true;
+}
 
 function showToast(message, type = "info", action = null) {
   let container = document.getElementById("toast-container");
@@ -4201,7 +4223,7 @@ function drawPdfBrandLogo(doc, x, y) {
 
 
 // 1. EXECUTIVE PDF STATEMENT
-window.exportPDF = function () {
+window.exportPDF = async function () {
   if (!window.jspdf || !window.jspdf.jsPDF) {
     showToast("PDF engine not loaded", "error");
     return;
@@ -4522,7 +4544,7 @@ window.exportPDF = function () {
   }
 
   const filename = `Financial_Statement_${curr}_${fileSuffix}.pdf`;
-  doc.save(filename);
+  if (!(await saveExportFile(doc.output("blob"), filename))) return;
   closeExportModal();
   showToast(`Exported ${filename}`, "success");
 };
@@ -4912,13 +4934,8 @@ window.exportExcel = async function () {
     const blob = new Blob([buffer], {
       type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     });
-    const url = URL.createObjectURL(blob);
     const filename = `Financial_Statement_${curr}_${fileSuffix}.xlsx`;
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    a.click();
-    URL.revokeObjectURL(url);
+    if (!(await saveExportFile(blob, filename))) return;
 
     closeExportModal();
     showToast(`Exported ${filename}`, "success");

@@ -1,0 +1,202 @@
+/* =========================================================================
+   Phone layout for Finance Tracker (Android app + the website's demo on phones).
+   Active only when <html> has the "mobile-ui" class (set by mobile.js), so the
+   Windows and Mac apps are never affected.
+   - sidebar  -> bottom tab bar
+   - title bar -> slim top app bar with page title, search and menu
+   - tables   -> cards
+   - dialogs  -> bottom sheets
+   ========================================================================= */
+
+html.mobile-ui {
+    --m-top: calc(56px + env(safe-area-inset-top, 0px));
+    --m-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    -webkit-tap-highlight-color: transparent;
+}
+html.mobile-ui body { overscroll-behavior-y: none; }
+
+/* ---------- Hide desktop-only chrome ---------- */
+html.mobile-ui header[data-tauri-drag-region],
+html.mobile-ui #mouse-glow,
+html.mobile-ui #backToTopBtn,
+html.mobile-ui aside > div:first-child > button,                 /* brand + Ctrl K pill */
+html.mobile-ui aside nav > div > div:first-child,                /* WORKSPACE / SYSTEM labels */
+html.mobile-ui kbd { display: none !important; }
+
+/* ---------- Top app bar ---------- */
+.m-topbar { display: none; }
+html.mobile-ui .m-topbar {
+    display: flex; align-items: center; gap: 10px;
+    position: fixed; z-index: 90; top: 0; left: 0; right: 0;
+    height: var(--m-top); padding: env(safe-area-inset-top, 0px) 12px 0;
+    background: rgba(255, 255, 255, 0.9); border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
+html.dark.mobile-ui .m-topbar { background: rgba(2, 6, 23, 0.88); border-bottom-color: rgba(51, 65, 85, 0.6); }
+.m-logo { width: 32px; height: 32px; border-radius: 10px; flex: none; display: grid; place-items: center; color: #fff;
+    background: linear-gradient(135deg, #06b6d4, #2563eb); box-shadow: 0 6px 16px -6px rgba(6, 182, 212, 0.6); }
+.m-title { flex: 1; min-width: 0; font-weight: 800; font-size: 17px; letter-spacing: -0.01em; color: #0f172a;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.dark .m-title { color: #fff; }
+.m-sync { width: 9px; height: 9px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #34d399; flex: none; }
+.m-sync.is-pending { background: #f59e0b; box-shadow: 0 0 8px #fbbf24; }
+.m-sync.is-offline { background: #94a3b8; box-shadow: none; }
+.m-icon-btn { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none;
+    color: #475569; background: transparent; border: 0; }
+html.dark .m-icon-btn { color: #cbd5e1; }
+.m-icon-btn:active { background: rgba(6, 182, 212, 0.15); }
+.m-avatar-btn { padding: 0; }
+.m-avatar-btn > * { width: 32px !important; height: 32px !important; font-size: 13px; }
+
+/* ---------- Bottom tab bar (the desktop sidebar, restyled) ---------- */
+html.mobile-ui #app-shell > aside {
+    top: auto !important; bottom: 0; left: 0; right: 0; width: 100% !important;
+    height: var(--m-bottom) !important; padding: 0 6px env(safe-area-inset-bottom, 0px) !important;
+    flex-direction: row !important; justify-content: center !important;
+    border-right: 0 !important; border-top: 1px solid rgba(148, 163, 184, 0.25); box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, 0.35);
+    z-index: 90;
+}
+html.mobile-ui aside > div:first-child { width: 100%; gap: 0 !important; }
+html.mobile-ui aside nav { flex-direction: row !important; gap: 0 !important; height: 64px; }
+html.mobile-ui aside nav > div { display: contents; }
+html.mobile-ui aside nav .rail-btn {
+    flex: 1 1 0; min-width: 0; height: 64px; padding: 6px 2px !important; border: 0 !important; border-radius: 14px !important;
+    flex-direction: column; justify-content: center !important; gap: 2px; background: transparent !important;
+}
+html.mobile-ui aside nav .rail-btn::before, html.mobile-ui aside nav .rail-btn::after { display: none !important; }
+html.mobile-ui aside nav .rail-btn > span:first-child { flex-direction: column; gap: 3px !important; font-size: 11px !important; line-height: 1.1; }
+html.mobile-ui aside nav .rail-btn > span:first-child > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.mobile-ui aside nav .rail-btn svg { width: 24px; height: 24px; }
+html.mobile-ui aside nav .rail-btn.active { color: #06b6d4 !important; }
+html.mobile-ui aside nav .rail-btn.active svg { filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.6)); }
+/* counters become small dots on the icon */
+html.mobile-ui aside nav .rail-btn > span:last-child:not(:first-child),
+html.mobile-ui aside nav .rail-btn > span[id^="badge-"] { position: absolute; top: 6px; left: calc(50% + 6px); }
+html.mobile-ui aside nav .rail-btn > span:last-child:not(:first-child) { gap: 2px !important; }
+html.mobile-ui aside nav [id^="badge-"] { padding: 0 5px !important; font-size: 9px !important; line-height: 15px; }
+html.mobile-ui #badge-vault-count { display: none !important; }
+
+/* ---------- Content area ---------- */
+html.mobile-ui #app-shell > main {
+    margin-left: 0 !important; margin-right: 0 !important; max-width: 100% !important;
+    padding: calc(var(--m-top) + 14px) 14px calc(var(--m-bottom) + 96px) !important;
+}
+html.mobile-ui main h1 { font-size: 1.6rem !important; line-height: 1.15 !important; }
+html.mobile-ui main h2 { font-size: 1.3rem !important; }
+html.mobile-ui main [class*="text-5xl"], html.mobile-ui main [class*="text-6xl"] { font-size: 2rem !important; line-height: 1.1 !important; }
+html.mobile-ui main [class*="text-4xl"] { font-size: 1.6rem !important; }
+html.mobile-ui main [class*="p-8"], html.mobile-ui main [class*="sm:p-8"] { padding: 16px !important; }
+html.mobile-ui main [class*="rounded-3xl"], html.mobile-ui main [class*="rounded-[2rem]"] { border-radius: 20px !important; }
+html.mobile-ui main [class*="mb-8"] { margin-bottom: 16px !important; }
+html.mobile-ui main .grid { gap: 12px !important; }
+/* stat tiles: two per row */
+html.mobile-ui main .grid[class*="md:grid-cols-4"], html.mobile-ui main .grid[class*="lg:grid-cols-4"],
+html.mobile-ui main .grid[class*="md:grid-cols-3"]:not(.m-one-col) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+html.mobile-ui main .grid[class*="lg:grid-cols-2"], html.mobile-ui main .grid[class*="md:grid-cols-2"],
+html.mobile-ui main .grid[class*="xl:grid-cols-"] { grid-template-columns: minmax(0, 1fr) !important; }
+html.mobile-ui main canvas { max-width: 100% !important; }
+html.mobile-ui main [class*="min-w-["] { min-width: 0 !important; }
+html.mobile-ui main [class*="w-full"][class*="md:w-auto"] { width: 100% !important; }
+
+/* ---------- Tables become cards ---------- */
+html.mobile-ui main table { min-width: 0 !important; display: block; }
+html.mobile-ui main thead { display: none; }
+html.mobile-ui main tbody { display: grid; gap: 10px; }
+html.mobile-ui main tbody tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px;
+    padding: 12px 14px; border: 1px solid rgba(148, 163, 184, 0.22) !important; border-radius: 16px;
+    background: rgba(255, 255, 255, 0.7);
+}
+html.dark.mobile-ui main tbody tr { background: rgba(15, 23, 42, 0.7); border-color: rgba(51, 65, 85, 0.7) !important; }
+html.mobile-ui main tbody td { display: block; padding: 0 !important; border: 0 !important; min-width: 0; }
+html.mobile-ui main tbody td[colspan] { grid-column: 1 / -1; text-align: center; padding: 18px 0 !important; }
+html.mobile-ui main .overflow-x-auto { overflow: visible !important; border: 0 !important; box-shadow: none !important; }
+/* Transactions: details | amount / date · method | action */
+html.mobile-ui #transactions-tbody tr > td:nth-child(1) { grid-column: 1; grid-row: 2; font-size: 12px; opacity: 0.75; }
+html.mobile-ui #transactions-tbody tr > td:nth-child(2) { grid-column: 1; grid-row: 1; }
+html.mobile-ui #transactions-tbody tr > td:nth-child(3) { grid-column: 2; grid-row: 1; text-align: end; font-weight: 800; }
+html.mobile-ui #transactions-tbody tr > td:nth-child(4) { grid-column: 2; grid-row: 2; text-align: end; font-size: 12px; }
+html.mobile-ui #transactions-tbody tr > td:nth-child(5) { grid-column: 1 / -1; grid-row: 3; text-align: end; }
+html.mobile-ui #transactions-tbody tr > td:nth-child(5) > * { justify-content: flex-end; }
+/* Recycle bin and other tables: first cell full width, the rest wrap */
+html.mobile-ui #tab-recycle-bin tbody tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.mobile-ui #tab-recycle-bin tbody tr > td:first-child { grid-column: 1 / -1; font-size: 12px; opacity: 0.75; }
+html.mobile-ui #tab-recycle-bin tbody tr > td:last-child { grid-column: 1 / -1; text-align: end; }
+
+/* ---------- Dialogs become bottom sheets ---------- */
+html.mobile-ui [id$="Modal"]:not(#commandPaletteModal) { padding: 0 !important; align-items: flex-end !important; }
+html.mobile-ui [id$="Modal"]:not(#commandPaletteModal) > div {
+    width: 100% !important; max-width: 100% !important; min-height: 0 !important;
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px)); overflow-y: auto; overscroll-behavior: contain;
+    border-radius: 24px 24px 0 0 !important; margin: 0 !important;
+    padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+}
+html.mobile-ui [id$="Modal"]:not(#commandPaletteModal) > div::before {
+    content: ""; display: block; width: 40px; height: 4px; border-radius: 4px; margin: -8px auto 12px;
+    background: rgba(148, 163, 184, 0.5);
+}
+html.mobile-ui #onboardingModal { top: 0 !important; }
+html.mobile-ui #commandPaletteModal { padding: calc(var(--m-top) + 8px) 10px 0 !important; }
+html.mobile-ui #commandPaletteBox { max-width: 100% !important; }
+html.mobile-ui input, html.mobile-ui select, html.mobile-ui textarea { font-size: 16px !important; } /* no auto-zoom on focus */
+
+/* ---------- Floating add button ---------- */
+.m-fab { display: none; }
+html.mobile-ui .m-fab {
+    display: grid; place-items: center; position: fixed; z-index: 85;
+    right: 18px; bottom: calc(var(--m-bottom) + 16px);
+    width: 58px; height: 58px; border-radius: 20px; border: 0; color: #fff;
+    background: linear-gradient(135deg, #06b6d4, #2563eb);
+    box-shadow: 0 14px 30px -10px rgba(37, 99, 235, 0.8), 0 0 0 4px rgba(6, 182, 212, 0.15);
+}
+html.mobile-ui .m-fab:active { transform: scale(0.94); }
+html.mobile-ui .m-fab[hidden] { display: none; }
+html[dir="rtl"].mobile-ui .m-fab { right: auto; left: 18px; }
+html.mobile-ui #floatingLogBtn, html.mobile-ui #floatingAgreementBtn { display: none !important; }
+
+/* ---------- Menu sheet (profile, stealth, theme, sign out, monthly pace) ---------- */
+.m-sheet-backdrop { display: none; }
+html.mobile-ui .m-sheet-backdrop.m-open {
+    display: block; position: fixed; inset: 0; z-index: 150; background: rgba(2, 6, 23, 0.6);
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.m-sheet {
+    position: fixed; z-index: 160; left: 0; right: 0; bottom: 0;
+    padding: 12px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+    border-radius: 24px 24px 0 0; background: #fff; border-top: 1px solid rgba(148, 163, 184, 0.3);
+    transform: translateY(105%); transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+    display: flex; flex-direction: column; gap: 12px;
+}
+html.dark .m-sheet { background: #0b1222; border-top-color: rgba(51, 65, 85, 0.8); color: #e2e8f0; }
+.m-sheet.m-open { transform: none; }
+.m-sheet::before { content: ""; width: 40px; height: 4px; border-radius: 4px; background: rgba(148, 163, 184, 0.5); align-self: center; }
+html:not(.mobile-ui) .m-sheet, html:not(.mobile-ui) .m-fab, html:not(.mobile-ui) .m-topbar { display: none !important; }
+/* Not signed in yet (login screen): no app bars */
+#app-shell.hidden ~ .m-topbar, #app-shell.hidden ~ .m-fab { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+    .m-sheet { transition: none; }
+}
+
+/* Dialogs and the search palette sit above the tab bar and the add button. */
+html.mobile-ui [id$="Modal"] { z-index: 120 !important; }
+html.mobile-ui #commandPaletteModal { z-index: 130 !important; }
+html.mobile-ui #receiptModal { z-index: 135 !important; }
+html.mobile-ui #pinLockOverlay { z-index: 200 !important; }
+
+/* Solid tab bar so page text never shows through it */
+html.mobile-ui #app-shell > aside { background: rgba(8, 15, 35, 0.97) !important; backdrop-filter: blur(16px); }
+html.mobile-ui:not(.dark) #app-shell > aside { background: rgba(255, 255, 255, 0.97) !important; }
+
+/* Android/iPhone/iPad, any layout: no window buttons (there is no window to move or close) */
+html.phone-os #win-min-btn, html.phone-os #win-max-btn, html.phone-os #win-close-btn { display: none !important; }
+
+/* Tablets in portrait: keep the content at a comfortable reading width */
+@media (min-width: 700px) {
+    html.mobile-ui #app-shell main > * { max-width: 760px; margin-inline: auto; }
+}
+
+/* Page headers stack (title above filters) at every phone/tablet width, like on phones */
+html.mobile-ui main [id^="tab-"] > div.md\:flex-row:first-of-type,
+html.mobile-ui main [id^="tab-"] > div:first-child.md\:flex-row { flex-direction: column !important; align-items: stretch !important; }
+html.mobile-ui #top-filters-container { width: 100% !important; margin-top: 0 !important; }
