@@ -1,0 +1,931 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Finance Tracker website\n"
+"Language: zh-hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "About Finance Tracker"
+msgstr "关于 Finance Tracker"
+
+msgid ""
+"Why Finance Tracker exists, who built it, what's coming next and how your "
+"data is handled."
+msgstr "Finance Tracker 为什么存在、由谁开发、接下来有什么，以及你的数据如何处理。"
+
+msgid ""
+"A personal project that grew into a full app: one place for spending in "
+"several currencies and for the money that moves between friends."
+msgstr "一个个人项目，后来成长为完整的应用：在同一个地方管理多种货币的开销，以及朋友之间往来的钱。"
+
+msgid "Why it exists"
+msgstr "为什么做它"
+
+msgid ""
+"Living abroad means your money is never in one place. Rent is paid in one "
+"currency, family sends money in another, and the flight home is priced in a "
+"third. Most budgeting apps assume a single bank and a single currency, and "
+"none of them remember that you paid for a friend's train ticket last week."
+msgstr ""
+"在国外生活，你的钱永远不在一个地方。房租用一种货币付，家里用另一种货币汇钱，回家的机票又用第三种货币标价。大多数记账应用只考虑一家银行、一种货币，也没有一个会记得你上周替朋友买了火车票。"
+
+msgid ""
+"I'm Ayoub, a computer science student, and I built Finance Tracker to solve "
+"that for myself and the people around me. It started as a small website and "
+"is now a desktop app for Windows and Mac, with its own server keeping every "
+"device in sync."
+msgstr ""
+"我是 Ayoub，一名计算机专业的学生。我开发 Finance Tracker，是为了解决我自己和身边人的这个问题。它最初只是一个小网站，如今已是适用于"
+" Windows 和 Mac 的桌面应用，并有自己的服务器让所有设备保持同步。"
+
+msgid "Read how it's built"
+msgstr "看看它是怎么构建的"
+
+msgid "What's next"
+msgstr "接下来"
+
+msgid ""
+"<strong>Android and iPhone apps</strong> using the same account, so your "
+"phone and computer always match."
+msgstr "<strong>Android 和 iPhone 应用</strong>，使用同一个账户，手机和电脑上的数据始终一致。"
+
+msgid ""
+"<strong>An AI assistant</strong> that answers questions such as “how much "
+"did I spend on food in October?” and spots unusual spending."
+msgstr "<strong>AI 助手</strong>，能回答“我十月份在吃饭上花了多少钱？”这样的问题，并发现异常开销。"
+
+msgid "<strong>Reminders</strong> before a Trust Vault agreement is due."
+msgstr "<strong>到期提醒</strong>，在往来账本中的约定到期前通知你。"
+
+msgid "Your data"
+msgstr "你的数据"
+
+msgid ""
+"Your expenses and agreements are stored on your own computer and on the "
+"Finance Tracker server, linked to your account. They are never sold or "
+"shared."
+msgstr "你的开销和约定保存在你自己的电脑上，以及与你账户关联的 Finance Tracker 服务器上。它们绝不会被出售或分享。"
+
+msgid "No bank login is ever asked for. You enter what you spend yourself."
+msgstr "我们从不要求你登录银行。你花了什么，由你自己记录。"
+
+msgid ""
+"Passwords are stored as salted hashes, and new accounts and password resets "
+"are confirmed with a code sent to your email."
+msgstr "密码以加盐哈希的形式存储，新账户注册和密码重置都需要通过发送到你邮箱的验证码确认。"
+
+msgid ""
+"Signing out of the desktop app removes the local copy from that computer."
+msgstr "退出桌面应用的登录后，这台电脑上的本地副本会被删除。"
+
+msgid ""
+"The live demo runs only in your browser. Nothing you type there is sent "
+"anywhere."
+msgstr "在线演示只在你的浏览器中运行。你在里面输入的任何内容都不会被发送出去。"
+
+msgid "Try it yourself"
+msgstr "亲自试试"
+
+msgid "Free for Windows and Mac."
+msgstr "Windows 和 Mac 均免费。"
+
+msgid "Open the live demo"
+msgstr "打开在线演示"
+
+msgid "Download"
+msgstr "下载"
+
+msgid "Finance Tracker — spending, debts and budgets across currencies"
+msgstr "Finance Tracker — 跨货币管理开销、债务和预算"
+
+msgid ""
+"Finance Tracker is a free desktop app for Windows and Mac. Log expenses in "
+"any currency, keep track of money you lend and borrow, and see where your "
+"money goes, online or offline."
+msgstr ""
+"Finance Tracker 是一款适用于 Windows 和 Mac "
+"的免费桌面应用。用任意货币记录开销，追踪你借出和借入的钱，看清你的钱花在了哪里，在线离线都可以。"
+
+msgid ""
+"Log expenses in any currency, track money between friends, and see where "
+"your money goes."
+msgstr "用任意货币记账，追踪朋友之间的钱，看清你的钱花在了哪里。"
+
+msgid "Skip to content"
+msgstr "跳到正文"
+
+msgid "Main"
+msgstr "主导航"
+
+msgid "Menu"
+msgstr "菜单"
+
+msgid "Features"
+msgstr "功能"
+
+msgid "Live demo"
+msgstr "在线演示"
+
+msgid "Engineering"
+msgstr "技术实现"
+
+msgid "About"
+msgstr "关于"
+
+msgid "Language"
+msgstr "语言"
+
+msgid ""
+"Spending, debts and budgets across currencies. Free for Windows and Mac."
+msgstr "跨货币管理开销、债务和预算。Windows 和 Mac 均免费。"
+
+msgid "Product"
+msgstr "产品"
+
+msgid "Questions"
+msgstr "常见问题"
+
+msgid "Project"
+msgstr "项目"
+
+msgid "Built by Ayoub."
+msgstr "由 Ayoub 开发。"
+
+msgid "Live demo — Finance Tracker"
+msgstr "在线演示 — Finance Tracker"
+
+msgid "Try Finance Tracker in your browser with example data. No sign-up."
+msgstr "在浏览器中用示例数据试用 Finance Tracker，无需注册。"
+
+msgid ""
+"Live demo with example data. Try anything: changes reset when you leave."
+msgstr "使用示例数据的在线演示。随便试：离开后所有更改都会重置。"
+
+msgid "Back to site"
+msgstr "返回网站"
+
+msgid "Download the app"
+msgstr "下载应用"
+
+msgid "The demo needs a bigger screen"
+msgstr "演示需要更大的屏幕"
+
+msgid ""
+"Finance Tracker is a desktop app, so the demo is made for computers and "
+"tablets in landscape. You can still open it here, it will just be small."
+msgstr "Finance Tracker 是桌面应用，所以演示是为电脑和横屏平板设计的。你仍然可以在这里打开，只是会显示得比较小。"
+
+msgid "Open it anyway"
+msgstr "仍然打开"
+
+msgid "Finance Tracker app, live demo"
+msgstr "Finance Tracker 应用在线演示"
+
+msgid "Download Finance Tracker for Windows and Mac"
+msgstr "下载适用于 Windows 和 Mac 的 Finance Tracker"
+
+msgid ""
+"Download Finance Tracker, the free multi-currency expense tracker, for "
+"Windows 10/11 and macOS (Apple chip and Intel)."
+msgstr ""
+"下载 Finance Tracker——免费的多货币记账应用，支持 Windows 10/11 和 macOS（Apple 芯片和 Intel）。"
+
+msgid "Download Finance Tracker"
+msgstr "下载 Finance Tracker"
+
+msgid "Version %(version)s. Free, for Windows and Mac."
+msgstr "版本 %(version)s。免费，适用于 Windows 和 Mac。"
+
+msgid ""
+"The first public version is being prepared. Check back soon, or try the live"
+" demo now."
+msgstr "第一个公开版本正在准备中。请稍后再来，或者现在就试试在线演示。"
+
+msgid ""
+"You're on a phone. Finance Tracker runs on Windows and Mac computers, so "
+"open this page on your computer to download it. Phone apps are on the way."
+msgstr "你正在使用手机。Finance Tracker 运行在 Windows 和 Mac 电脑上，请在电脑上打开此页面下载。手机应用即将推出。"
+
+msgid "Your computer"
+msgstr "你的电脑"
+
+msgid "Coming soon"
+msgstr "即将推出"
+
+msgid "Not available yet"
+msgstr "暂不可用"
+
+msgid ""
+"Not sure which Mac you have? Open the Apple menu (top-left corner) and "
+"choose <strong>About This Mac</strong>. If it says <em>Chip: Apple M…</em>, "
+"pick “Apple chip”. If it says <em>Processor: Intel</em>, pick “Intel”."
+msgstr ""
+"不确定你的 Mac 是哪种？点击左上角的苹果菜单，选择<strong>关于本机</strong>。如果显示<em>芯片：Apple "
+"M…</em>，请选择“Apple 芯片”；如果显示<em>处理器：Intel</em>，请选择“Intel”。"
+
+msgid ""
+"Want to look around first? <a href=\"%(demo_url)s\">Open the live demo</a> "
+"in your browser."
+msgstr "想先看看？在浏览器中<a href=\"%(demo_url)s\">打开在线演示</a>。"
+
+msgid "Installing for the first time"
+msgstr "首次安装"
+
+msgid ""
+"Finance Tracker is a new, independent app, so Windows and macOS don't "
+"recognise it yet and ask you to confirm once. This is expected."
+msgstr "Finance Tracker 是一款新的独立应用，所以 Windows 和 macOS 还不认识它，会请你确认一次。这是正常的。"
+
+msgid "On Windows"
+msgstr "在 Windows 上"
+
+msgid ""
+"Open <strong>FinanceTracker-Windows-Setup.exe</strong> from your Downloads "
+"folder."
+msgstr "在“下载”文件夹中打开 <strong>FinanceTracker-Windows-Setup.exe</strong>。"
+
+msgid ""
+"If a blue “Windows protected your PC” box appears, click <strong>More "
+"info</strong>, then <strong>Run anyway</strong>."
+msgstr ""
+"如果出现蓝色的“Windows "
+"已保护你的电脑”窗口，点击<strong>更多信息</strong>，然后点击<strong>仍要运行</strong>。"
+
+msgid "Follow the installer, then open Finance Tracker from the Start menu."
+msgstr "按照安装程序完成安装，然后从“开始”菜单打开 Finance Tracker。"
+
+msgid "On Mac"
+msgstr "在 Mac 上"
+
+msgid ""
+"Open the downloaded <strong>.dmg</strong> file and drag Finance Tracker into"
+" <strong>Applications</strong>."
+msgstr ""
+"打开下载的 <strong>.dmg</strong> 文件，把 Finance Tracker 拖到<strong>应用程序</strong>文件夹。"
+
+msgid ""
+"Open it once. If macOS says it can't check the app, click "
+"<strong>Done</strong>."
+msgstr "打开一次。如果 macOS 提示无法验证该应用，点击<strong>完成</strong>。"
+
+msgid ""
+"Go to <strong>System Settings → Privacy &amp; Security</strong>, scroll down"
+" and click <strong>Open Anyway</strong>."
+msgstr "前往<strong>系统设置 → 隐私与安全性</strong>，向下滚动并点击<strong>仍要打开</strong>。"
+
+msgid "Every installer is built automatically from the source code on GitHub."
+msgstr "每个安装程序都由 GitHub 上的源代码自动构建。"
+
+msgid "See this release on GitHub"
+msgstr "在 GitHub 上查看此版本"
+
+msgid "See all releases on GitHub"
+msgstr "在 GitHub 上查看所有版本"
+
+msgid "Phone apps"
+msgstr "手机应用"
+
+msgid ""
+"Android and iPhone versions are planned. They will use the same account, so "
+"everything you log on your computer will be on your phone too."
+msgstr "Android 和 iPhone 版本正在计划中。它们会使用同一个账户，你在电脑上记录的一切也会出现在手机上。"
+
+msgid "Engineering — how Finance Tracker is built"
+msgstr "技术实现 — Finance Tracker 是如何构建的"
+
+msgid ""
+"Architecture, offline-first sync engine, data model, security and testing of"
+" Finance Tracker: a Tauri desktop app and a Django REST server."
+msgstr ""
+"Finance Tracker 的架构、离线优先的同步引擎、数据模型、安全与测试：一个 Tauri 桌面应用和一个 Django REST 服务器。"
+
+msgid "How Finance Tracker is built"
+msgstr "Finance Tracker 是如何构建的"
+
+msgid ""
+"Two codebases that behave as one product: an offline-first desktop app and a"
+" REST server that keeps every device in sync."
+msgstr "两套代码，作为一个产品运行：一个离线优先的桌面应用，以及一个让所有设备保持同步的 REST 服务器。"
+
+msgid "lines in the desktop app"
+msgstr "行桌面应用代码"
+
+msgid "automated tests"
+msgstr "项自动化测试"
+
+msgid "phrases translated into each of 5 languages"
+msgstr "条语句，翻译成 5 种语言"
+
+msgid "REST endpoints"
+msgstr "个 REST 接口"
+
+msgid "Architecture"
+msgstr "架构"
+
+msgid ""
+"The desktop app never needs the server to work. The server is the meeting "
+"point that keeps computers in agreement."
+msgstr "桌面应用工作时从不依赖服务器。服务器只是让各台电脑保持一致的汇合点。"
+
+msgid "Desktop app"
+msgstr "桌面应用"
+
+msgid "Windows and macOS"
+msgstr "Windows 和 macOS"
+
+msgid "native shell"
+msgstr "原生外壳"
+
+msgid "HTML, Tailwind and JavaScript interface"
+msgstr "HTML、Tailwind 和 JavaScript 界面"
+
+msgid "local database"
+msgstr "本地数据库"
+
+msgid ""
+"The same interface code, with an in-memory database and a simulated server, "
+"running on this website."
+msgstr "同一套界面代码，配上内存数据库和模拟服务器，运行在本网站上。"
+
+msgid "Token auth"
+msgstr "令牌认证"
+
+msgid "Server"
+msgstr "服务器"
+
+msgid "Hosted on Render"
+msgstr "部署在 Render 上"
+
+msgid "Accounts, sync API, this website"
+msgstr "账户、同步 API、本网站"
+
+msgid "Receipt photos"
+msgstr "收据照片"
+
+msgid "Email codes"
+msgstr "邮件验证码"
+
+msgid "Daily rates"
+msgstr "每日汇率"
+
+msgid "The offline-first sync engine"
+msgstr "离线优先的同步引擎"
+
+msgid ""
+"Every change is written to SQLite first and tagged with a sync state. The "
+"interface never waits for the network."
+msgstr "每次更改都会先写入 SQLite，并标记一个同步状态。界面从不等待网络。"
+
+msgid ""
+"Sync states: a row starts as pending and returns to synced once the server "
+"confirms it"
+msgstr "同步状态：一行数据先处于待同步状态，服务器确认后回到已同步"
+
+msgid "matches the server"
+msgstr "与服务器一致"
+
+msgid "added offline"
+msgstr "离线添加"
+
+msgid "moved to recycle bin"
+msgstr "移入回收站"
+
+msgid "brought back"
+msgstr "已恢复"
+
+msgid "deleted forever"
+msgstr "永久删除"
+
+msgid "Push"
+msgstr "推送"
+
+msgid ""
+"Pending rows are sent in order: POST for new rows, PATCH for recycle-bin "
+"moves, DELETE for permanent deletes. Each success marks the row synced."
+msgstr "待同步的数据按顺序发送：新数据用 POST，移入或移出回收站用 PATCH，永久删除用 DELETE。每次成功后，该行被标记为已同步。"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid ""
+"Categories, currencies, budget and recurring bills travel as one JSON "
+"document, merged on the server."
+msgstr "分类、货币、预算和周期性账单作为一个 JSON 文档传输，在服务器上合并。"
+
+msgid "Pull"
+msgstr "拉取"
+
+msgid ""
+"The full list is downloaded with <code>?include_deleted=1</code>, so deletes"
+" and restores made elsewhere arrive too."
+msgstr "下载完整列表时带上 <code>?include_deleted=1</code>，这样在其他地方做的删除和恢复也会同步过来。"
+
+msgid "Reconcile"
+msgstr "对账"
+
+msgid ""
+"Server rows overwrite local rows only when the local row has no unsent "
+"change. Rows deleted on the server are removed locally."
+msgstr "只有当本地数据没有未发送的更改时，服务器数据才会覆盖它。服务器上已删除的数据会在本地移除。"
+
+msgid ""
+"Sync runs every 15 seconds, when the window gets focus and when the "
+"connection comes back. Rows created offline keep a temporary id; once "
+"uploaded they are matched by their server id, so a delete made with the old "
+"id still reaches the server."
+msgstr ""
+"同步每 15 秒运行一次，窗口重新获得焦点和网络恢复时也会运行。离线创建的数据会先使用临时 ID；上传后通过服务器 ID 匹配，因此用旧 ID "
+"做的删除仍然会到达服务器。"
+
+msgid "Data model"
+msgstr "数据模型"
+
+msgid ""
+"Amounts keep their original currency and a converted value in yuan, so "
+"totals can be shown in any currency without losing what was actually paid."
+msgstr "金额保留原始货币，同时保存换算成人民币的值，因此总额可以用任意货币显示，又不会丢失实际支付的金额。"
+
+msgid "Security"
+msgstr "安全"
+
+msgid "A money app is only useful if people trust it."
+msgstr "一个管钱的应用，只有在人们信任它时才有用。"
+
+msgid "Token authentication; tokens are revoked when a password changes"
+msgstr "令牌认证；修改密码后令牌立即失效"
+
+msgid ""
+"Every API query is scoped to its owner, including links between ledgers and "
+"contacts"
+msgstr "每个 API 查询都限定在数据所有者范围内，包括账目与联系人之间的关联"
+
+msgid ""
+"Email codes expire after 10 minutes and lock after 5 wrong tries; sign-up "
+"and reset are rate-limited"
+msgstr "邮件验证码 10 分钟后过期，输错 5 次即锁定；注册和重置密码都有频率限制"
+
+msgid "Django's password validators on every password change"
+msgstr "每次修改密码都会经过 Django 的密码校验"
+
+msgid ""
+"All user text is escaped before it is shown, in the app and on the website"
+msgstr "所有用户输入的文字在显示前都会转义，应用和网站都是如此"
+
+msgid "Secrets live in environment variables, never in the code"
+msgstr "密钥存放在环境变量中，绝不写进代码"
+
+msgid ""
+"Fonts and libraries ship with the app; nothing is loaded from third-party "
+"sites"
+msgstr "字体和库都随应用一起打包；不从任何第三方网站加载内容"
+
+msgid "Testing and delivery"
+msgstr "测试与交付"
+
+msgid "Write"
+msgstr "编写"
+
+msgid "Change the desktop app or the server on a branch."
+msgstr "在分支上修改桌面应用或服务器。"
+
+msgid "Test"
+msgstr "测试"
+
+msgid ""
+"29 Django tests cover the API, permissions, website and translations; 13 "
+"database tests run the sync rules against real SQLite."
+msgstr "29 项 Django 测试覆盖 API、权限、网站和翻译；13 项数据库测试在真实的 SQLite 上运行同步规则。"
+
+msgid "Build"
+msgstr "构建"
+
+msgid ""
+"GitHub Actions builds the Windows installer and both Mac versions on every "
+"push to main."
+msgstr "每次推送到 main，GitHub Actions 都会构建 Windows 安装程序和两个 Mac 版本。"
+
+msgid "Release"
+msgstr "发布"
+
+msgid ""
+"One click publishes a GitHub Release; this website's Download page picks it "
+"up automatically."
+msgstr "一键发布 GitHub Release；本网站的下载页面会自动获取它。"
+
+msgid "Deploy"
+msgstr "部署"
+
+msgid ""
+"Merging into main redeploys the server on Render, migrating the database on "
+"the way."
+msgstr "合并到 main 后，服务器会在 Render 上重新部署，并顺便迁移数据库。"
+
+msgid "Decisions worth explaining"
+msgstr "值得解释的设计决定"
+
+msgid "Why a desktop app and not only a website?"
+msgstr "为什么做桌面应用，而不只是网站？"
+
+msgid ""
+"Spending happens in places with bad connections. A local database makes "
+"logging instant and offline, and the server only has to reconcile."
+msgstr "花钱的地方往往网络不好。本地数据库让记账即时完成，离线也能用；服务器只需要负责对账。"
+
+msgid "Why Tauri instead of Electron?"
+msgstr "为什么选 Tauri 而不是 Electron？"
+
+msgid ""
+"Tauri uses the system's own web view and a small Rust core, so the installer"
+" is a fraction of an Electron app's size and uses far less memory."
+msgstr "Tauri 使用系统自带的网页引擎和一个小巧的 Rust 内核，所以安装包只有 Electron 应用的一小部分大小，内存占用也少得多。"
+
+msgid "Why soft deletes?"
+msgstr "为什么用软删除？"
+
+msgid ""
+"A recycle bin needs deleted rows to survive, and sync needs them to be "
+"visible, so devices can learn about a delete instead of guessing."
+msgstr "回收站需要被删除的数据继续存在，同步也需要看到它们，这样各设备才能得知删除，而不是靠猜。"
+
+msgid "Why self-host fonts and libraries?"
+msgstr "为什么自己托管字体和库？"
+
+msgid ""
+"Many users are in mainland China, where common CDNs are blocked. Shipping "
+"everything keeps the app and site identical everywhere."
+msgstr "很多用户在中国大陆，常见的 CDN 在这里无法访问。把一切都打包在内，让应用和网站在任何地方都一样。"
+
+msgid "See it running"
+msgstr "看它运行"
+
+msgid "The live demo runs the real interface code in your browser."
+msgstr "在线演示在你的浏览器中运行真实的界面代码。"
+
+msgid "Source on GitHub"
+msgstr "GitHub 上的源代码"
+
+msgid "Know where every yuan, dirham and euro goes."
+msgstr "看清每一块人民币、<br>迪拉姆和欧元的去向。"
+
+msgid ""
+"Finance Tracker is a free desktop app for people whose money lives in more "
+"than one currency. Log an expense in two seconds, keep track of what friends"
+" owe you, and stay inside your budget, even without internet."
+msgstr ""
+"Finance Tracker 是一款免费的桌面应用，为钱分散在多种货币里的人而做。两秒记下一笔开销，记住朋友欠你多少，守住你的预算，没有网络也可以。"
+
+msgid "Try it in your browser"
+msgstr "在浏览器中试用"
+
+msgid "Download for Windows"
+msgstr "下载 Windows 版"
+
+msgid "Download for Mac"
+msgstr "下载 Mac 版"
+
+msgid "Download free"
+msgstr "免费下载"
+
+msgid "Free for Windows and Mac. The browser demo needs no sign-up."
+msgstr "Windows 和 Mac 均免费。浏览器演示无需注册。"
+
+msgid ""
+"A spinning globe with payments flying between Qingdao, Casablanca, Paris, "
+"Dubai, Singapore and other cities, each shown in its own currency"
+msgstr "一个旋转的地球，付款在青岛、卡萨布兰卡、巴黎、迪拜、新加坡等城市之间飞行，每笔都以当地货币显示"
+
+msgid "Drag the globe to spin it"
+msgstr "拖动地球让它旋转"
+
+msgid "Use it in your language"
+msgstr "用你的语言使用它"
+
+msgid "Everything in one window"
+msgstr "一切尽在一个窗口"
+
+msgid ""
+"Scroll through the app. These are real screens, filled with example data."
+msgstr "向下滚动浏览应用。这些都是真实界面，填充了示例数据。"
+
+msgid "Food & Dining"
+msgstr "餐饮"
+
+msgid "WeChat Pay, today"
+msgstr "微信支付，今天"
+
+msgid ""
+"Dashboard with monthly totals, change versus last month and the budget bar"
+msgstr "财务总览，显示月度总额、与上月的对比和预算条"
+
+msgid "Your month at a glance"
+msgstr "一眼看清这个月"
+
+msgid ""
+"Total spent, daily average and top category, each compared with last month. "
+"A budget bar tells you how much you can still spend per day."
+msgstr "总支出、日均支出和最大分类，每项都与上个月对比。预算条告诉你每天还能花多少。"
+
+msgid "Command bar with the text new 45 food wechat"
+msgstr "命令栏中输入了 new 45 food wechat"
+
+msgid "Log it before you forget"
+msgstr "趁没忘赶紧记下"
+
+msgid ""
+"Press <kbd>Ctrl</kbd> + <kbd>K</kbd> and type <code>new 45 food "
+"wechat</code>. The expense is saved before you leave the shop."
+msgstr ""
+"按 <kbd>Ctrl</kbd> + <kbd>K</kbd>，输入 <code>new 45 food "
+"wechat</code>。还没走出店门，这笔开销就已经记好了。"
+
+msgid "Trust Vault with money owed to you, money you owe and the net balance"
+msgstr "往来账本，显示别人欠你的、你欠别人的以及净额"
+
+msgid "Remember who owes whom"
+msgstr "记住谁欠谁"
+
+msgid ""
+"The Trust Vault keeps every loan between friends, with due dates, partial "
+"repayments and a warning when something is overdue."
+msgstr "往来账本记录朋友之间的每一笔借款，包括到期日、部分还款，逾期时还会提醒你。"
+
+msgid ""
+"List of transactions with categories, notes, amounts and payment methods"
+msgstr "交易明细，包含分类、备注、金额和支付方式"
+
+msgid "Every payment, searchable"
+msgstr "每一笔付款，都能找到"
+
+msgid ""
+"Category, note, project and method for each payment: WeChat Pay, Alipay, "
+"card or cash. Attach the receipt photo too."
+msgstr "每笔付款都有分类、备注、项目和支付方式：微信支付、支付宝、银行卡或现金。还可以附上收据照片。"
+
+msgid "Export Studio with PDF, Excel, CSV and JSON options"
+msgstr "导出中心，提供 PDF、Excel、CSV 和 JSON 选项"
+
+msgid "Reports you can hand in"
+msgstr "拿得出手的报表"
+
+msgid ""
+"Pick any dates and get a styled PDF statement, an Excel workbook, a CSV "
+"file, or a JSON backup you can restore later."
+msgstr "选择任意日期范围，生成精美的 PDF 对账单、Excel 工作簿、CSV 文件，或日后可以恢复的 JSON 备份。"
+
+msgid "Settings with language, currency, budget, stealth mode and categories"
+msgstr "设置页面，包含语言、货币、预算、隐私模式和分类"
+
+msgid "Make it yours"
+msgstr "打造成你自己的"
+
+msgid ""
+"Your own categories and colours, 14 currencies, a monthly budget, bills that"
+" log themselves and a PIN lock."
+msgstr "自定义分类和颜色、14 种货币、月度预算、自动记账的周期性账单，以及 PIN 锁。"
+
+msgid "The dashboard in Arabic, laid out right to left"
+msgstr "阿拉伯语的财务总览，从右到左排列"
+
+msgid "Right to left, done right"
+msgstr "从右到左，做得到位"
+
+msgid ""
+"Switch to Arabic or Darija and the whole app flips, from the menus to the "
+"charts."
+msgstr "切换到阿拉伯语或摩洛哥方言，整个应用都会翻转过来，从菜单到图表。"
+
+msgid "Live, in your browser"
+msgstr "实时运行，就在你的浏览器里"
+
+msgid "Don't take our word for it"
+msgstr "眼见为实"
+
+msgid ""
+"Open the real app right here, filled with a semester of example spending. "
+"Add expenses, lend money to Yasmine, export a PDF. Nothing to install, no "
+"account."
+msgstr "就在这里打开真正的应用，里面有一个学期的示例开销。添加开销、借钱给 Yasmine、导出 PDF。无需安装，无需账户。"
+
+msgid "Made for life between currencies"
+msgstr "为在多种货币之间生活的人而设计"
+
+msgid ""
+"Pay rent in yuan, get money from home in dirhams, buy a flight in euros. "
+"Each expense keeps its own currency, and the whole app can show totals in "
+"whichever one you choose."
+msgstr "房租付人民币，家里寄来迪拉姆，机票用欧元买。每笔开销都保留自己的货币，整个应用可以用你选择的任意货币显示总额。"
+
+msgid "Currency converter"
+msgstr "货币换算器"
+
+msgid "Amount"
+msgstr "金额"
+
+msgid "Currency"
+msgstr "货币"
+
+msgid "Live rates, updated today."
+msgstr "实时汇率，今日更新。"
+
+msgid "Example rates. Live rates could not be loaded."
+msgstr "示例汇率。无法加载实时汇率。"
+
+msgid "Example Trust Vault entries"
+msgstr "往来账本示例条目"
+
+msgid "Trust Vault"
+msgstr "往来账本"
+
+msgid "Flight ticket home, due 20 Dec"
+msgstr "回家的机票，12 月 20 日到期"
+
+msgid "Shared apartment deposit"
+msgstr "合租公寓押金"
+
+msgid "Concert ticket"
+msgstr "演唱会门票"
+
+msgid "Net, in your favour"
+msgstr "净额，对你有利"
+
+msgid "How it works"
+msgstr "如何运作"
+
+msgid ""
+"Your data is saved on your computer first and kept in sync with your account"
+" in the background."
+msgstr "你的数据先保存在电脑上，然后在后台与账户同步。"
+
+msgid "Install and sign up"
+msgstr "安装并注册"
+
+msgid ""
+"Download the app, create an account and confirm it with the 6-digit code we "
+"email you."
+msgstr "下载应用，创建账户，并用我们发到你邮箱的 6 位验证码确认。"
+
+msgid "Log anything, anywhere"
+msgstr "随时随地记账"
+
+msgid ""
+"No connection on the train? Keep logging. Everything is saved on your "
+"computer straight away."
+msgstr "火车上没信号？照样记。一切都会立即保存在你的电脑上。"
+
+msgid "It syncs by itself"
+msgstr "自动同步"
+
+msgid ""
+"Back online, your changes upload quietly in the background. A badge shows "
+"when everything is up to date."
+msgstr "恢复联网后，你的更改会在后台悄悄上传。有一个徽标会告诉你何时全部同步完成。"
+
+msgid "Pick up on any computer"
+msgstr "在任何电脑上继续"
+
+msgid ""
+"Sign in on another Windows PC or Mac and your expenses, agreements and "
+"settings are already there."
+msgstr "在另一台 Windows 电脑或 Mac 上登录，你的开销、约定和设置都已经在那里了。"
+
+msgid "The dashboard in the light theme"
+msgstr "浅色主题下的财务总览"
+
+msgid "The small things that add up"
+msgstr "积少成多的小细节"
+
+msgid "Budget with a safe daily amount"
+msgstr "带每日安全额度的预算"
+
+msgid "Set a monthly limit and see how much you can still spend each day."
+msgstr "设定每月上限，看看每天还能花多少。"
+
+msgid "Recurring bills"
+msgstr "周期性账单"
+
+msgid "Rent, phone or gym, logged automatically on the day they're due."
+msgstr "房租、话费或健身房，到期当天自动记账。"
+
+msgid "Stealth mode"
+msgstr "隐私模式"
+
+msgid ""
+"Ctrl + Shift + H blurs every amount when someone looks over your shoulder."
+msgstr "有人从你肩后看屏幕时，按 Ctrl + Shift + H 即可模糊所有金额。"
+
+msgid "PIN lock"
+msgstr "PIN 锁"
+
+msgid ""
+"A 4-digit code keeps the app closed. Three wrong tries and it waits 30 "
+"seconds."
+msgstr "4 位数字密码锁住应用。连续输错三次，需要等待 30 秒。"
+
+msgid "Recycle bin"
+msgstr "回收站"
+
+msgid "Deleted something by mistake? Restore it with one click."
+msgstr "误删了？一键恢复。"
+
+msgid "Light and dark"
+msgstr "浅色和深色"
+
+msgid "Two themes that follow you between computers."
+msgstr "两种主题，在不同电脑间跟随你。"
+
+msgid "Is it really free?"
+msgstr "真的免费吗？"
+
+msgid ""
+"Yes. There are no ads, no paid plan and no bank connection. It's a student "
+"project that grew into a full app."
+msgstr "是的。没有广告，没有付费版，也不需要连接银行。这是一个成长为完整应用的学生项目。"
+
+msgid "Do I need internet?"
+msgstr "需要联网吗？"
+
+msgid ""
+"Only to sign in the first time. After that you can log expenses offline; "
+"they sync the next time you're connected."
+msgstr "只有第一次登录时需要。之后你可以离线记账，下次联网时会自动同步。"
+
+msgid "Is my data safe?"
+msgstr "我的数据安全吗？"
+
+msgid ""
+"Your data stays on your computer and on the Finance Tracker server, linked "
+"to your account. It is never sold or shared, and passwords are stored as "
+"salted hashes."
+msgstr "你的数据保存在你的电脑上，以及与你账户关联的 Finance Tracker 服务器上。它们绝不会被出售或分享，密码以加盐哈希的形式存储。"
+
+msgid "Which currencies does it support?"
+msgstr "支持哪些货币？"
+
+msgid ""
+"14: CNY, USD, EUR, MAD, SGD, GBP, JPY, TRY, AED, SAR, CAD, AUD, CHF and KRW."
+" Rates refresh every day."
+msgstr ""
+"14 种：CNY、USD、EUR、MAD、SGD、GBP、JPY、TRY、AED、SAR、CAD、AUD、CHF 和 KRW。汇率每天更新。"
+
+msgid "Why does Windows or macOS warn me when I install it?"
+msgstr "为什么安装时 Windows 或 macOS 会发出警告？"
+
+msgid ""
+"Because it's a new, independent app that isn't registered with Microsoft or "
+"Apple yet. The Download page shows the two clicks needed to open it."
+msgstr "因为这是一款新的独立应用，还没有在微软或苹果那里注册。下载页面列出了打开它所需的两次点击。"
+
+msgid "Is there a phone app?"
+msgstr "有手机应用吗？"
+
+msgid "Can I take my data with me?"
+msgstr "我能带走我的数据吗？"
+
+msgid ""
+"Yes. Export Studio saves everything as PDF, Excel, CSV or a JSON backup that"
+" you can import again."
+msgstr "可以。导出中心可以把所有数据保存为 PDF、Excel、CSV，或可以再次导入的 JSON 备份。"
+
+msgid "Start tracking today"
+msgstr "今天就开始记账"
+
+msgid "Free, with no ads and no bank connection needed."
+msgstr "免费，没有广告，无需连接银行。"
+
+msgid "Page not found — Finance Tracker"
+msgstr "页面不存在 — Finance Tracker"
+
+msgid "This page doesn't exist"
+msgstr "这个页面不存在"
+
+msgid "The link may be old, or the address has a typo."
+msgstr "链接可能已过期，或者地址有拼写错误。"
+
+msgid "Go to the home page"
+msgstr "返回首页"
+
+msgid "Windows"
+msgstr "Windows"
+
+msgid "Windows 10 and 11, 64-bit"
+msgstr "Windows 10 和 11，64 位"
+
+msgid "Mac with Apple chip"
+msgstr "搭载 Apple 芯片的 Mac"
+
+msgid "M1, M2, M3 or M4, macOS 11 or later"
+msgstr "M1、M2、M3 或 M4，macOS 11 或更高版本"
+
+msgid "Download for Apple chip"
+msgstr "下载 Apple 芯片版"
+
+msgid "Mac with Intel chip"
+msgstr "搭载 Intel 芯片的 Mac"
+
+msgid "Older Macs, macOS 10.15 or later"
+msgstr "较早的 Mac，macOS 10.15 或更高版本"
+
+msgid "Download for Intel Mac"
+msgstr "下载 Intel Mac 版"

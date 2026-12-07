@@ -5,6 +5,8 @@ import requests
 from django.conf import settings
 from django.core.cache import cache
 from django.shortcuts import render
+from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
 
 logger = logging.getLogger(__name__)
 
@@ -14,24 +16,24 @@ RELEASE_CACHE_KEY = "website_latest_desktop_release"
 PLATFORMS = [
     {
         "id": "windows",
-        "name": "Windows",
-        "detail": "Windows 10 and 11, 64-bit",
+        "name": _("Windows"),
+        "detail": _("Windows 10 and 11, 64-bit"),
         "asset": "FinanceTracker-Windows-Setup.exe",
-        "button": "Download for Windows",
+        "button": _("Download for Windows"),
     },
     {
         "id": "mac-arm",
-        "name": "Mac with Apple chip",
-        "detail": "M1, M2, M3 or M4 · macOS 11 or later",
+        "name": _("Mac with Apple chip"),
+        "detail": _("M1, M2, M3 or M4, macOS 11 or later"),
         "asset": "FinanceTracker-macOS-AppleSilicon.dmg",
-        "button": "Download for Apple chip",
+        "button": _("Download for Apple chip"),
     },
     {
         "id": "mac-intel",
-        "name": "Mac with Intel chip",
-        "detail": "Older Macs · macOS 10.15 or later",
+        "name": _("Mac with Intel chip"),
+        "detail": _("Older Macs, macOS 10.15 or later"),
         "asset": "FinanceTracker-macOS-Intel.dmg",
-        "button": "Download for Intel Mac",
+        "button": _("Download for Intel Mac"),
     },
 ]
 
@@ -78,13 +80,32 @@ def _downloads():
     return release, platforms
 
 
+# The 14 currencies the desktop app supports.
+CURRENCIES = ["CNY", "USD", "EUR", "MAD", "SGD", "GBP", "JPY", "TRY", "AED", "SAR", "CAD", "AUD", "CHF", "KRW"]
+
+
 def home(request):
     release, platforms = _downloads()
-    return render(request, "website/home.html", {"release": release, "platforms": platforms, "page": "home"})
+    return render(request, "website/home.html", {
+        "release": release, "platforms": platforms, "currencies": CURRENCIES, "page": "home",
+    })
+
+
+def engineering(request):
+    return render(request, "website/engineering.html", {"page": "engineering"})
 
 
 def about(request):
     return render(request, "website/about.html", {"page": "about"})
+
+
+DEMO_LANGS = {"en": "en", "fr": "fr", "zh-hans": "zh", "ar": "ar", "ary": "dar"}
+
+
+def demo(request):
+    """The real desktop app, running in the browser with example data."""
+    app_lang = DEMO_LANGS.get(getattr(request, "LANGUAGE_CODE", "en"), "en")
+    return render(request, "website/demo.html", {"page": "demo", "app_lang": app_lang})
 
 
 def download(request):
@@ -93,5 +114,6 @@ def download(request):
         "release": release,
         "platforms": platforms,
         "releases_url": f"https://github.com/{settings.DESKTOP_RELEASES_REPO}/releases",
+        "demo_url": reverse("demo"),
         "page": "download",
     })

@@ -1,37 +1,52 @@
-{% load static %}<!DOCTYPE html>
-<html lang="en">
+{% load static i18n %}{% get_current_language as LANG %}{% get_current_language_bidi as RTL %}<!DOCTYPE html>
+<html lang="{{ LANG }}" dir="{% if RTL %}rtl{% else %}ltr{% endif %}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}Finance Tracker — spending, debts and budgets across currencies{% endblock %}</title>
-    <meta name="description" content="{% block description %}Finance Tracker is a free desktop app for Windows and Mac. Log expenses in any currency, keep track of money you lend and borrow, and see where your money goes — online or offline.{% endblock %}">
+    <title>{% block title %}{% translate "Finance Tracker — spending, debts and budgets across currencies" %}{% endblock %}</title>
+    <meta name="description" content="{% block description %}{% translate 'Finance Tracker is a free desktop app for Windows and Mac. Log expenses in any currency, keep track of money you lend and borrow, and see where your money goes, online or offline.' %}{% endblock %}">
     <meta name="theme-color" content="#081633">
     <meta property="og:title" content="Finance Tracker">
-    <meta property="og:description" content="Log expenses in any currency, track money between friends, and see where your money goes.">
+    <meta property="og:description" content="{% translate 'Log expenses in any currency, track money between friends, and see where your money goes.' %}">
     <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'website/img/dashboard.webp' %}">
-    <link rel="icon" type="image/png" href="{% static 'website/img/favicon.png' %}">
+    {% for l in site_languages %}<link rel="alternate" hreflang="{{ l.code }}" href="{{ request.scheme }}://{{ request.get_host }}{{ l.url }}">
+    {% endfor %}<link rel="icon" type="image/png" href="{% static 'website/img/favicon.png' %}">
     <link rel="preload" href="{% static 'website/fonts/schibsted-grotesk.woff2' %}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{% static 'website/fonts/instrument-sans.woff2' %}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{% static 'website/css/site.css' %}">
 </head>
 <body class="page-{{ page }}">
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
 
     <header class="site-header" data-header>
-        <nav class="nav wrap" aria-label="Main">
+        <nav class="nav wrap" aria-label="{% translate 'Main' %}">
             <a class="brand" href="{% url 'home' %}">
                 <img src="{% static 'website/img/logo.png' %}" alt="" width="34" height="34">
                 <span>Finance Tracker</span>
             </a>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-nav-toggle>
-                <span class="sr-only">Menu</span>
+                <span class="sr-only">{% translate "Menu" %}</span>
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
             <ul class="nav-links" id="nav-links">
-                <li><a href="{% url 'home' %}#features">Features</a></li>
-                <li><a href="{% url 'home' %}#how-it-works">How it works</a></li>
-                <li><a href="{% url 'about' %}" {% if page == 'about' %}aria-current="page"{% endif %}>About</a></li>
-                <li><a class="btn btn-primary btn-small" href="{% url 'download' %}" {% if page == 'download' %}aria-current="page"{% endif %}>Download</a></li>
+                <li><a href="{% url 'home' %}#features">{% translate "Features" %}</a></li>
+                <li><a href="{% url 'demo' %}">{% translate "Live demo" %}</a></li>
+                <li><a href="{% url 'engineering' %}" {% if page == 'engineering' %}aria-current="page"{% endif %}>{% translate "Engineering" %}</a></li>
+                <li><a href="{% url 'about' %}" {% if page == 'about' %}aria-current="page"{% endif %}>{% translate "About" %}</a></li>
+                <li class="lang-menu">
+                    <details data-lang-menu>
+                        <summary aria-label="{% translate 'Language' %}">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+                            {% for l in site_languages %}{% if l.active %}<span>{{ l.name }}</span>{% endif %}{% endfor %}
+                        </summary>
+                        <ul>
+                            {% for l in site_languages %}
+                            <li><a href="{{ l.url }}" lang="{{ l.code }}" {% if l.active %}aria-current="true"{% endif %}>{{ l.name }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </details>
+                </li>
+                <li><a class="btn btn-primary btn-small" href="{% url 'download' %}" {% if page == 'download' %}aria-current="page"{% endif %}>{% translate "Download" %}</a></li>
             </ul>
         </nav>
     </header>
@@ -47,30 +62,33 @@
                     <img src="{% static 'website/img/logo.png' %}" alt="" width="30" height="30">
                     <span>Finance Tracker</span>
                 </a>
-                <p>Spending, debts and budgets across currencies. Free for Windows and Mac.</p>
+                <p>{% translate "Spending, debts and budgets across currencies. Free for Windows and Mac." %}</p>
             </div>
             <div>
-                <h2 class="footer-title">Product</h2>
+                <h2 class="footer-title">{% translate "Product" %}</h2>
                 <ul>
-                    <li><a href="{% url 'home' %}#features">Features</a></li>
-                    <li><a href="{% url 'home' %}#how-it-works">How it works</a></li>
-                    <li><a href="{% url 'download' %}">Download</a></li>
+                    <li><a href="{% url 'home' %}#features">{% translate "Features" %}</a></li>
+                    <li><a href="{% url 'demo' %}">{% translate "Live demo" %}</a></li>
+                    <li><a href="{% url 'download' %}">{% translate "Download" %}</a></li>
+                    <li><a href="{% url 'home' %}#faq">{% translate "Questions" %}</a></li>
                 </ul>
             </div>
             <div>
-                <h2 class="footer-title">Project</h2>
+                <h2 class="footer-title">{% translate "Project" %}</h2>
                 <ul>
-                    <li><a href="{% url 'about' %}">About</a></li>
-                    <li><a href="{% url 'about' %}#privacy">Your data</a></li>
+                    <li><a href="{% url 'about' %}">{% translate "About" %}</a></li>
+                    <li><a href="{% url 'engineering' %}">{% translate "Engineering" %}</a></li>
+                    <li><a href="{% url 'about' %}#privacy">{% translate "Your data" %}</a></li>
                     <li><a href="https://github.com/Ayoub005" rel="noopener">GitHub</a></li>
                 </ul>
             </div>
         </div>
         <div class="wrap footer-bottom">
-            <p>© {% now "Y" %} Finance Tracker. Built by Ayoub.</p>
+            <p>© {% now "Y" %} Finance Tracker. {% translate "Built by Ayoub." %}</p>
         </div>
     </footer>
 
     <script src="{% static 'website/js/site.js' %}" defer></script>
+    {% block scripts %}{% endblock %}
 </body>
 </html>

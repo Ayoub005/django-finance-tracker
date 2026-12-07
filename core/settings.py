@@ -70,6 +70,7 @@ MIDDLEWARE = [
     # WhiteNoise must sit right after SecurityMiddleware to serve static files.
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -87,6 +88,8 @@ TEMPLATES = [
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
+                'django.template.context_processors.i18n',
+                'website.context_processors.languages',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
             ],
@@ -124,7 +127,26 @@ AUTH_PASSWORD_VALIDATORS = [
 
 
 # Internationalization
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'en'
+
+# The website speaks the same 5 languages as the desktop app.
+# English lives at /, the others at /fr/, /zh-hans/, /ar/ and /ary/.
+LANGUAGES = [
+    ('en', 'English'),
+    ('fr', 'Français'),
+    ('zh-hans', '中文'),
+    ('ar', 'العربية'),
+    ('ary', 'الدارجة'),
+]
+LOCALE_PATHS = [BASE_DIR / 'locale']
+
+# Django doesn't know Moroccan Darija yet; describe it (written right-to-left).
+from django.conf import locale as _django_locale  # noqa: E402
+_django_locale.LANG_INFO['ary'] = {
+    'bidi': True, 'code': 'ary', 'name': 'Moroccan Arabic', 'name_local': 'الدارجة',
+}
+from django.conf import global_settings as _global_settings  # noqa: E402
+LANGUAGES_BIDI = [*_global_settings.LANGUAGES_BIDI, 'ary']
 TIME_ZONE = 'Asia/Shanghai'
 USE_I18N = True
 USE_TZ = False

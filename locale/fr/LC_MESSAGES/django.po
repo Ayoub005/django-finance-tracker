@@ -1,0 +1,1131 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Finance Tracker website\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "About Finance Tracker"
+msgstr "À propos de Finance Tracker"
+
+msgid ""
+"Why Finance Tracker exists, who built it, what's coming next and how your "
+"data is handled."
+msgstr ""
+"Pourquoi Finance Tracker existe, qui l'a créé, ce qui arrive bientôt et "
+"comment vos données sont traitées."
+
+msgid ""
+"A personal project that grew into a full app: one place for spending in "
+"several currencies and for the money that moves between friends."
+msgstr ""
+"Un projet personnel devenu une vraie application : un seul endroit pour vos "
+"dépenses en plusieurs devises et pour l'argent qui circule entre amis."
+
+msgid "Why it exists"
+msgstr "Pourquoi il existe"
+
+msgid ""
+"Living abroad means your money is never in one place. Rent is paid in one "
+"currency, family sends money in another, and the flight home is priced in a "
+"third. Most budgeting apps assume a single bank and a single currency, and "
+"none of them remember that you paid for a friend's train ticket last week."
+msgstr ""
+"Vivre à l'étranger, c'est avoir son argent partout à la fois. Le loyer se "
+"paie dans une devise, la famille envoie de l'argent dans une autre, et le "
+"billet de retour est affiché dans une troisième. La plupart des applications"
+" de budget supposent une seule banque et une seule devise, et aucune ne se "
+"souvient que vous avez payé le billet de train d'un ami la semaine dernière."
+
+msgid ""
+"I'm Ayoub, a computer science student, and I built Finance Tracker to solve "
+"that for myself and the people around me. It started as a small website and "
+"is now a desktop app for Windows and Mac, with its own server keeping every "
+"device in sync."
+msgstr ""
+"Je suis Ayoub, étudiant en informatique, et j'ai créé Finance Tracker pour "
+"résoudre ce problème pour moi et mon entourage. C'était au départ un petit "
+"site web ; c'est aujourd'hui une application de bureau pour Windows et Mac, "
+"avec son propre serveur qui synchronise tous les appareils."
+
+msgid "Read how it's built"
+msgstr "Voir comment il est construit"
+
+msgid "What's next"
+msgstr "La suite"
+
+msgid ""
+"<strong>Android and iPhone apps</strong> using the same account, so your "
+"phone and computer always match."
+msgstr ""
+"<strong>Des applications Android et iPhone</strong> avec le même compte, "
+"pour que votre téléphone et votre ordinateur restent identiques."
+
+msgid ""
+"<strong>An AI assistant</strong> that answers questions such as “how much "
+"did I spend on food in October?” and spots unusual spending."
+msgstr ""
+"<strong>Un assistant IA</strong> qui répond à des questions comme « combien "
+"ai-je dépensé en nourriture en octobre ? » et repère les dépenses "
+"inhabituelles."
+
+msgid "<strong>Reminders</strong> before a Trust Vault agreement is due."
+msgstr ""
+"<strong>Des rappels</strong> avant l'échéance d'un accord du Coffre "
+"Confiance."
+
+msgid "Your data"
+msgstr "Vos données"
+
+msgid ""
+"Your expenses and agreements are stored on your own computer and on the "
+"Finance Tracker server, linked to your account. They are never sold or "
+"shared."
+msgstr ""
+"Vos dépenses et accords sont enregistrés sur votre propre ordinateur et sur "
+"le serveur Finance Tracker, liés à votre compte. Ils ne sont jamais vendus "
+"ni partagés."
+
+msgid "No bank login is ever asked for. You enter what you spend yourself."
+msgstr ""
+"Aucun identifiant bancaire n'est jamais demandé. Vous saisissez vous-même ce"
+" que vous dépensez."
+
+msgid ""
+"Passwords are stored as salted hashes, and new accounts and password resets "
+"are confirmed with a code sent to your email."
+msgstr ""
+"Les mots de passe sont stockés sous forme de hachages salés, et les nouveaux"
+" comptes comme les réinitialisations de mot de passe sont confirmés par un "
+"code envoyé par e-mail."
+
+msgid ""
+"Signing out of the desktop app removes the local copy from that computer."
+msgstr ""
+"Se déconnecter de l'application de bureau supprime la copie locale de cet "
+"ordinateur."
+
+msgid ""
+"The live demo runs only in your browser. Nothing you type there is sent "
+"anywhere."
+msgstr ""
+"La démo en direct fonctionne uniquement dans votre navigateur. Rien de ce "
+"que vous y tapez n'est envoyé."
+
+msgid "Try it yourself"
+msgstr "Essayez-le vous-même"
+
+msgid "Free for Windows and Mac."
+msgstr "Gratuit pour Windows et Mac."
+
+msgid "Open the live demo"
+msgstr "Ouvrir la démo en direct"
+
+msgid "Download"
+msgstr "Télécharger"
+
+msgid "Finance Tracker — spending, debts and budgets across currencies"
+msgstr "Finance Tracker — dépenses, dettes et budgets en plusieurs devises"
+
+msgid ""
+"Finance Tracker is a free desktop app for Windows and Mac. Log expenses in "
+"any currency, keep track of money you lend and borrow, and see where your "
+"money goes, online or offline."
+msgstr ""
+"Finance Tracker est une application de bureau gratuite pour Windows et Mac. "
+"Notez vos dépenses dans n'importe quelle devise, suivez l'argent que vous "
+"prêtez et empruntez, et voyez où part votre argent, en ligne ou hors ligne."
+
+msgid ""
+"Log expenses in any currency, track money between friends, and see where "
+"your money goes."
+msgstr ""
+"Notez vos dépenses dans n'importe quelle devise, suivez l'argent entre amis "
+"et voyez où part votre argent."
+
+msgid "Skip to content"
+msgstr "Aller au contenu"
+
+msgid "Main"
+msgstr "Principal"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Features"
+msgstr "Fonctionnalités"
+
+msgid "Live demo"
+msgstr "Démo en direct"
+
+msgid "Engineering"
+msgstr "Ingénierie"
+
+msgid "About"
+msgstr "À propos"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid ""
+"Spending, debts and budgets across currencies. Free for Windows and Mac."
+msgstr ""
+"Dépenses, dettes et budgets en plusieurs devises. Gratuit pour Windows et "
+"Mac."
+
+msgid "Product"
+msgstr "Produit"
+
+msgid "Questions"
+msgstr "Questions"
+
+msgid "Project"
+msgstr "Projet"
+
+msgid "Built by Ayoub."
+msgstr "Créé par Ayoub."
+
+msgid "Live demo — Finance Tracker"
+msgstr "Démo en direct — Finance Tracker"
+
+msgid "Try Finance Tracker in your browser with example data. No sign-up."
+msgstr ""
+"Essayez Finance Tracker dans votre navigateur avec des données d'exemple. "
+"Sans inscription."
+
+msgid ""
+"Live demo with example data. Try anything: changes reset when you leave."
+msgstr ""
+"Démo en direct avec des données d'exemple. Essayez tout : les changements "
+"s'effacent quand vous partez."
+
+msgid "Back to site"
+msgstr "Retour au site"
+
+msgid "Download the app"
+msgstr "Télécharger l'application"
+
+msgid "The demo needs a bigger screen"
+msgstr "La démo a besoin d'un écran plus grand"
+
+msgid ""
+"Finance Tracker is a desktop app, so the demo is made for computers and "
+"tablets in landscape. You can still open it here, it will just be small."
+msgstr ""
+"Finance Tracker est une application de bureau : la démo est faite pour les "
+"ordinateurs et les tablettes en mode paysage. Vous pouvez quand même "
+"l'ouvrir ici, elle sera simplement petite."
+
+msgid "Open it anyway"
+msgstr "L'ouvrir quand même"
+
+msgid "Finance Tracker app, live demo"
+msgstr "Application Finance Tracker, démo en direct"
+
+msgid "Download Finance Tracker for Windows and Mac"
+msgstr "Télécharger Finance Tracker pour Windows et Mac"
+
+msgid ""
+"Download Finance Tracker, the free multi-currency expense tracker, for "
+"Windows 10/11 and macOS (Apple chip and Intel)."
+msgstr ""
+"Téléchargez Finance Tracker, le suivi de dépenses multidevise gratuit, pour "
+"Windows 10/11 et macOS (puce Apple et Intel)."
+
+msgid "Download Finance Tracker"
+msgstr "Télécharger Finance Tracker"
+
+msgid "Version %(version)s. Free, for Windows and Mac."
+msgstr "Version %(version)s. Gratuit, pour Windows et Mac."
+
+msgid ""
+"The first public version is being prepared. Check back soon, or try the live"
+" demo now."
+msgstr ""
+"La première version publique est en préparation. Revenez bientôt, ou essayez"
+" la démo en direct dès maintenant."
+
+msgid ""
+"You're on a phone. Finance Tracker runs on Windows and Mac computers, so "
+"open this page on your computer to download it. Phone apps are on the way."
+msgstr ""
+"Vous êtes sur un téléphone. Finance Tracker fonctionne sur les ordinateurs "
+"Windows et Mac : ouvrez cette page sur votre ordinateur pour le télécharger."
+" Les applications mobiles arrivent."
+
+msgid "Your computer"
+msgstr "Votre ordinateur"
+
+msgid "Coming soon"
+msgstr "Bientôt disponible"
+
+msgid "Not available yet"
+msgstr "Pas encore disponible"
+
+msgid ""
+"Not sure which Mac you have? Open the Apple menu (top-left corner) and "
+"choose <strong>About This Mac</strong>. If it says <em>Chip: Apple M…</em>, "
+"pick “Apple chip”. If it says <em>Processor: Intel</em>, pick “Intel”."
+msgstr ""
+"Vous ne savez pas quel Mac vous avez ? Ouvrez le menu Apple (en haut à "
+"gauche) et choisissez <strong>À propos de ce Mac</strong>. S'il indique "
+"<em>Puce : Apple M…</em>, choisissez « puce Apple ». S'il indique "
+"<em>Processeur : Intel</em>, choisissez « Intel »."
+
+msgid ""
+"Want to look around first? <a href=\"%(demo_url)s\">Open the live demo</a> "
+"in your browser."
+msgstr ""
+"Envie de jeter un œil d'abord ? <a href=\"%(demo_url)s\">Ouvrez la démo en "
+"direct</a> dans votre navigateur."
+
+msgid "Installing for the first time"
+msgstr "Première installation"
+
+msgid ""
+"Finance Tracker is a new, independent app, so Windows and macOS don't "
+"recognise it yet and ask you to confirm once. This is expected."
+msgstr ""
+"Finance Tracker est une application nouvelle et indépendante : Windows et "
+"macOS ne la connaissent pas encore et vous demandent de confirmer une fois. "
+"C'est normal."
+
+msgid "On Windows"
+msgstr "Sur Windows"
+
+msgid ""
+"Open <strong>FinanceTracker-Windows-Setup.exe</strong> from your Downloads "
+"folder."
+msgstr ""
+"Ouvrez <strong>FinanceTracker-Windows-Setup.exe</strong> depuis votre "
+"dossier Téléchargements."
+
+msgid ""
+"If a blue “Windows protected your PC” box appears, click <strong>More "
+"info</strong>, then <strong>Run anyway</strong>."
+msgstr ""
+"Si une fenêtre bleue « Windows a protégé votre ordinateur » apparaît, "
+"cliquez sur <strong>Informations complémentaires</strong>, puis sur "
+"<strong>Exécuter quand même</strong>."
+
+msgid "Follow the installer, then open Finance Tracker from the Start menu."
+msgstr ""
+"Suivez l'installateur, puis ouvrez Finance Tracker depuis le menu Démarrer."
+
+msgid "On Mac"
+msgstr "Sur Mac"
+
+msgid ""
+"Open the downloaded <strong>.dmg</strong> file and drag Finance Tracker into"
+" <strong>Applications</strong>."
+msgstr ""
+"Ouvrez le fichier <strong>.dmg</strong> téléchargé et glissez Finance "
+"Tracker dans <strong>Applications</strong>."
+
+msgid ""
+"Open it once. If macOS says it can't check the app, click "
+"<strong>Done</strong>."
+msgstr ""
+"Ouvrez-le une fois. Si macOS indique qu'il ne peut pas vérifier "
+"l'application, cliquez sur <strong>Terminé</strong>."
+
+msgid ""
+"Go to <strong>System Settings → Privacy &amp; Security</strong>, scroll down"
+" and click <strong>Open Anyway</strong>."
+msgstr ""
+"Allez dans <strong>Réglages Système → Confidentialité et sécurité</strong>, "
+"faites défiler et cliquez sur <strong>Ouvrir quand même</strong>."
+
+msgid "Every installer is built automatically from the source code on GitHub."
+msgstr ""
+"Chaque installateur est construit automatiquement à partir du code source "
+"sur GitHub."
+
+msgid "See this release on GitHub"
+msgstr "Voir cette version sur GitHub"
+
+msgid "See all releases on GitHub"
+msgstr "Voir toutes les versions sur GitHub"
+
+msgid "Phone apps"
+msgstr "Applications mobiles"
+
+msgid ""
+"Android and iPhone versions are planned. They will use the same account, so "
+"everything you log on your computer will be on your phone too."
+msgstr ""
+"Des versions Android et iPhone sont prévues. Elles utiliseront le même "
+"compte : tout ce que vous notez sur votre ordinateur sera aussi sur votre "
+"téléphone."
+
+msgid "Engineering — how Finance Tracker is built"
+msgstr "Ingénierie — comment Finance Tracker est construit"
+
+msgid ""
+"Architecture, offline-first sync engine, data model, security and testing of"
+" Finance Tracker: a Tauri desktop app and a Django REST server."
+msgstr ""
+"Architecture, moteur de synchronisation hors ligne, modèle de données, "
+"sécurité et tests de Finance Tracker : une application de bureau Tauri et un"
+" serveur REST Django."
+
+msgid "How Finance Tracker is built"
+msgstr "Comment Finance Tracker est construit"
+
+msgid ""
+"Two codebases that behave as one product: an offline-first desktop app and a"
+" REST server that keeps every device in sync."
+msgstr ""
+"Deux bases de code qui se comportent comme un seul produit : une application"
+" de bureau qui fonctionne hors ligne et un serveur REST qui synchronise tous"
+" les appareils."
+
+msgid "lines in the desktop app"
+msgstr "lignes dans l'application de bureau"
+
+msgid "automated tests"
+msgstr "tests automatisés"
+
+msgid "phrases translated into each of 5 languages"
+msgstr "phrases traduites dans chacune des 5 langues"
+
+msgid "REST endpoints"
+msgstr "endpoints REST"
+
+msgid "Architecture"
+msgstr "Architecture"
+
+msgid ""
+"The desktop app never needs the server to work. The server is the meeting "
+"point that keeps computers in agreement."
+msgstr ""
+"L'application de bureau n'a jamais besoin du serveur pour fonctionner. Le "
+"serveur est le point de rencontre qui met les ordinateurs d'accord."
+
+msgid "Desktop app"
+msgstr "Application de bureau"
+
+msgid "Windows and macOS"
+msgstr "Windows et macOS"
+
+msgid "native shell"
+msgstr "coque native"
+
+msgid "HTML, Tailwind and JavaScript interface"
+msgstr "Interface en HTML, Tailwind et JavaScript"
+
+msgid "local database"
+msgstr "base de données locale"
+
+msgid ""
+"The same interface code, with an in-memory database and a simulated server, "
+"running on this website."
+msgstr ""
+"Le même code d'interface, avec une base de données en mémoire et un serveur "
+"simulé, qui tourne sur ce site."
+
+msgid "Token auth"
+msgstr "Authentification par jeton"
+
+msgid "Server"
+msgstr "Serveur"
+
+msgid "Hosted on Render"
+msgstr "Hébergé sur Render"
+
+msgid "Accounts, sync API, this website"
+msgstr "Comptes, API de synchronisation, ce site"
+
+msgid "Receipt photos"
+msgstr "Photos de reçus"
+
+msgid "Email codes"
+msgstr "Codes par e-mail"
+
+msgid "Daily rates"
+msgstr "Taux du jour"
+
+msgid "The offline-first sync engine"
+msgstr "Le moteur de synchronisation hors ligne"
+
+msgid ""
+"Every change is written to SQLite first and tagged with a sync state. The "
+"interface never waits for the network."
+msgstr ""
+"Chaque changement est d'abord écrit dans SQLite et marqué d'un état de "
+"synchronisation. L'interface n'attend jamais le réseau."
+
+msgid ""
+"Sync states: a row starts as pending and returns to synced once the server "
+"confirms it"
+msgstr ""
+"États de synchronisation : une ligne commence en attente et redevient "
+"synchronisée quand le serveur la confirme"
+
+msgid "matches the server"
+msgstr "identique au serveur"
+
+msgid "added offline"
+msgstr "ajoutée hors ligne"
+
+msgid "moved to recycle bin"
+msgstr "mise à la corbeille"
+
+msgid "brought back"
+msgstr "restaurée"
+
+msgid "deleted forever"
+msgstr "supprimée définitivement"
+
+msgid "Push"
+msgstr "Envoi"
+
+msgid ""
+"Pending rows are sent in order: POST for new rows, PATCH for recycle-bin "
+"moves, DELETE for permanent deletes. Each success marks the row synced."
+msgstr ""
+"Les lignes en attente sont envoyées dans l'ordre : POST pour les nouvelles, "
+"PATCH pour les passages par la corbeille, DELETE pour les suppressions "
+"définitives. Chaque succès marque la ligne comme synchronisée."
+
+msgid "Settings"
+msgstr "Paramètres"
+
+msgid ""
+"Categories, currencies, budget and recurring bills travel as one JSON "
+"document, merged on the server."
+msgstr ""
+"Catégories, devises, budget et factures récurrentes voyagent dans un seul "
+"document JSON, fusionné sur le serveur."
+
+msgid "Pull"
+msgstr "Réception"
+
+msgid ""
+"The full list is downloaded with <code>?include_deleted=1</code>, so deletes"
+" and restores made elsewhere arrive too."
+msgstr ""
+"La liste complète est téléchargée avec <code>?include_deleted=1</code>, pour"
+" que les suppressions et restaurations faites ailleurs arrivent aussi."
+
+msgid "Reconcile"
+msgstr "Réconciliation"
+
+msgid ""
+"Server rows overwrite local rows only when the local row has no unsent "
+"change. Rows deleted on the server are removed locally."
+msgstr ""
+"Les lignes du serveur remplacent les lignes locales seulement si la ligne "
+"locale n'a aucun changement non envoyé. Les lignes supprimées sur le serveur"
+" sont retirées localement."
+
+msgid ""
+"Sync runs every 15 seconds, when the window gets focus and when the "
+"connection comes back. Rows created offline keep a temporary id; once "
+"uploaded they are matched by their server id, so a delete made with the old "
+"id still reaches the server."
+msgstr ""
+"La synchronisation tourne toutes les 15 secondes, quand la fenêtre reprend "
+"le focus et quand la connexion revient. Les lignes créées hors ligne gardent"
+" un identifiant temporaire ; une fois envoyées, elles sont retrouvées grâce "
+"à leur identifiant serveur, si bien qu'une suppression faite avec l'ancien "
+"identifiant atteint quand même le serveur."
+
+msgid "Data model"
+msgstr "Modèle de données"
+
+msgid ""
+"Amounts keep their original currency and a converted value in yuan, so "
+"totals can be shown in any currency without losing what was actually paid."
+msgstr ""
+"Les montants gardent leur devise d'origine et une valeur convertie en yuans "
+": les totaux peuvent s'afficher dans n'importe quelle devise sans perdre ce "
+"qui a réellement été payé."
+
+msgid "Security"
+msgstr "Sécurité"
+
+msgid "A money app is only useful if people trust it."
+msgstr ""
+"Une application d'argent n'est utile que si l'on peut lui faire confiance."
+
+msgid "Token authentication; tokens are revoked when a password changes"
+msgstr ""
+"Authentification par jeton ; les jetons sont révoqués quand un mot de passe "
+"change"
+
+msgid ""
+"Every API query is scoped to its owner, including links between ledgers and "
+"contacts"
+msgstr ""
+"Chaque requête de l'API est limitée à son propriétaire, y compris les liens "
+"entre accords et contacts"
+
+msgid ""
+"Email codes expire after 10 minutes and lock after 5 wrong tries; sign-up "
+"and reset are rate-limited"
+msgstr ""
+"Les codes par e-mail expirent après 10 minutes et se bloquent après 5 essais"
+" ratés ; l'inscription et la réinitialisation sont limitées en débit"
+
+msgid "Django's password validators on every password change"
+msgstr ""
+"Les validateurs de mot de passe de Django à chaque changement de mot de "
+"passe"
+
+msgid ""
+"All user text is escaped before it is shown, in the app and on the website"
+msgstr ""
+"Tout texte saisi par l'utilisateur est échappé avant affichage, dans "
+"l'application comme sur le site"
+
+msgid "Secrets live in environment variables, never in the code"
+msgstr ""
+"Les secrets vivent dans des variables d'environnement, jamais dans le code"
+
+msgid ""
+"Fonts and libraries ship with the app; nothing is loaded from third-party "
+"sites"
+msgstr ""
+"Polices et bibliothèques sont livrées avec l'application ; rien n'est chargé"
+" depuis des sites tiers"
+
+msgid "Testing and delivery"
+msgstr "Tests et livraison"
+
+msgid "Write"
+msgstr "Écrire"
+
+msgid "Change the desktop app or the server on a branch."
+msgstr "Modifier l'application de bureau ou le serveur sur une branche."
+
+msgid "Test"
+msgstr "Tester"
+
+msgid ""
+"29 Django tests cover the API, permissions, website and translations; 13 "
+"database tests run the sync rules against real SQLite."
+msgstr ""
+"29 tests Django couvrent l'API, les permissions, le site et les traductions "
+"; 13 tests de base de données exécutent les règles de synchronisation sur un"
+" vrai SQLite."
+
+msgid "Build"
+msgstr "Construire"
+
+msgid ""
+"GitHub Actions builds the Windows installer and both Mac versions on every "
+"push to main."
+msgstr ""
+"GitHub Actions construit l'installateur Windows et les deux versions Mac à "
+"chaque push sur main."
+
+msgid "Release"
+msgstr "Publier"
+
+msgid ""
+"One click publishes a GitHub Release; this website's Download page picks it "
+"up automatically."
+msgstr ""
+"Un clic publie une GitHub Release ; la page Télécharger de ce site la "
+"récupère automatiquement."
+
+msgid "Deploy"
+msgstr "Déployer"
+
+msgid ""
+"Merging into main redeploys the server on Render, migrating the database on "
+"the way."
+msgstr ""
+"Fusionner dans main redéploie le serveur sur Render, en migrant la base de "
+"données au passage."
+
+msgid "Decisions worth explaining"
+msgstr "Des choix qui méritent une explication"
+
+msgid "Why a desktop app and not only a website?"
+msgstr "Pourquoi une application de bureau et pas seulement un site ?"
+
+msgid ""
+"Spending happens in places with bad connections. A local database makes "
+"logging instant and offline, and the server only has to reconcile."
+msgstr ""
+"On dépense souvent là où la connexion est mauvaise. Une base de données "
+"locale rend la saisie instantanée et hors ligne ; le serveur n'a plus qu'à "
+"réconcilier."
+
+msgid "Why Tauri instead of Electron?"
+msgstr "Pourquoi Tauri plutôt qu'Electron ?"
+
+msgid ""
+"Tauri uses the system's own web view and a small Rust core, so the installer"
+" is a fraction of an Electron app's size and uses far less memory."
+msgstr ""
+"Tauri utilise le moteur web du système et un petit cœur en Rust : "
+"l'installateur ne pèse qu'une fraction d'une application Electron et "
+"consomme bien moins de mémoire."
+
+msgid "Why soft deletes?"
+msgstr "Pourquoi des suppressions douces ?"
+
+msgid ""
+"A recycle bin needs deleted rows to survive, and sync needs them to be "
+"visible, so devices can learn about a delete instead of guessing."
+msgstr ""
+"Une corbeille a besoin que les lignes supprimées survivent, et la "
+"synchronisation a besoin de les voir, pour que les appareils apprennent une "
+"suppression au lieu de la deviner."
+
+msgid "Why self-host fonts and libraries?"
+msgstr "Pourquoi héberger soi-même polices et bibliothèques ?"
+
+msgid ""
+"Many users are in mainland China, where common CDNs are blocked. Shipping "
+"everything keeps the app and site identical everywhere."
+msgstr ""
+"Beaucoup d'utilisateurs sont en Chine continentale, où les CDN courants sont"
+" bloqués. Tout livrer garde l'application et le site identiques partout."
+
+msgid "See it running"
+msgstr "Le voir tourner"
+
+msgid "The live demo runs the real interface code in your browser."
+msgstr ""
+"La démo en direct exécute le vrai code de l'interface dans votre navigateur."
+
+msgid "Source on GitHub"
+msgstr "Code source sur GitHub"
+
+msgid "Know where every yuan, dirham and euro goes."
+msgstr "Sachez où part chaque yuan, dirham et euro."
+
+msgid ""
+"Finance Tracker is a free desktop app for people whose money lives in more "
+"than one currency. Log an expense in two seconds, keep track of what friends"
+" owe you, and stay inside your budget, even without internet."
+msgstr ""
+"Finance Tracker est une application de bureau gratuite pour ceux dont "
+"l'argent vit dans plusieurs devises. Notez une dépense en deux secondes, "
+"suivez ce que vos amis vous doivent et restez dans votre budget, même sans "
+"internet."
+
+msgid "Try it in your browser"
+msgstr "L'essayer dans le navigateur"
+
+msgid "Download for Windows"
+msgstr "Télécharger pour Windows"
+
+msgid "Download for Mac"
+msgstr "Télécharger pour Mac"
+
+msgid "Download free"
+msgstr "Télécharger gratuitement"
+
+msgid "Free for Windows and Mac. The browser demo needs no sign-up."
+msgstr ""
+"Gratuit pour Windows et Mac. La démo dans le navigateur ne demande aucune "
+"inscription."
+
+msgid ""
+"A spinning globe with payments flying between Qingdao, Casablanca, Paris, "
+"Dubai, Singapore and other cities, each shown in its own currency"
+msgstr ""
+"Un globe qui tourne, avec des paiements qui volent entre Qingdao, "
+"Casablanca, Paris, Dubaï, Singapour et d'autres villes, chacun dans sa "
+"devise"
+
+msgid "Drag the globe to spin it"
+msgstr "Faites tourner le globe avec la souris"
+
+msgid "Use it in your language"
+msgstr "Utilisez-le dans votre langue"
+
+msgid "Everything in one window"
+msgstr "Tout dans une seule fenêtre"
+
+msgid ""
+"Scroll through the app. These are real screens, filled with example data."
+msgstr ""
+"Faites défiler l'application. Ce sont de vrais écrans, remplis de données "
+"d'exemple."
+
+msgid "Food & Dining"
+msgstr "Alimentation et restaurants"
+
+msgid "WeChat Pay, today"
+msgstr "WeChat Pay, aujourd'hui"
+
+msgid ""
+"Dashboard with monthly totals, change versus last month and the budget bar"
+msgstr ""
+"Tableau de bord avec les totaux du mois, l'évolution par rapport au mois "
+"dernier et la barre de budget"
+
+msgid "Your month at a glance"
+msgstr "Votre mois en un coup d'œil"
+
+msgid ""
+"Total spent, daily average and top category, each compared with last month. "
+"A budget bar tells you how much you can still spend per day."
+msgstr ""
+"Total dépensé, moyenne quotidienne et catégorie principale, chacun comparé "
+"au mois dernier. Une barre de budget indique combien vous pouvez encore "
+"dépenser par jour."
+
+msgid "Command bar with the text new 45 food wechat"
+msgstr "Barre de commande avec le texte new 45 food wechat"
+
+msgid "Log it before you forget"
+msgstr "Notez-le avant d'oublier"
+
+msgid ""
+"Press <kbd>Ctrl</kbd> + <kbd>K</kbd> and type <code>new 45 food "
+"wechat</code>. The expense is saved before you leave the shop."
+msgstr ""
+"Appuyez sur <kbd>Ctrl</kbd> + <kbd>K</kbd> et tapez <code>new 45 food "
+"wechat</code>. La dépense est enregistrée avant même de quitter la boutique."
+
+msgid "Trust Vault with money owed to you, money you owe and the net balance"
+msgstr ""
+"Coffre Confiance avec l'argent qu'on vous doit, celui que vous devez et le "
+"solde net"
+
+msgid "Remember who owes whom"
+msgstr "Souvenez-vous de qui doit quoi"
+
+msgid ""
+"The Trust Vault keeps every loan between friends, with due dates, partial "
+"repayments and a warning when something is overdue."
+msgstr ""
+"Le Coffre Confiance garde chaque prêt entre amis, avec les échéances, les "
+"remboursements partiels et une alerte quand quelque chose est en retard."
+
+msgid ""
+"List of transactions with categories, notes, amounts and payment methods"
+msgstr ""
+"Liste des transactions avec catégories, notes, montants et moyens de "
+"paiement"
+
+msgid "Every payment, searchable"
+msgstr "Chaque paiement, retrouvable"
+
+msgid ""
+"Category, note, project and method for each payment: WeChat Pay, Alipay, "
+"card or cash. Attach the receipt photo too."
+msgstr ""
+"Catégorie, note, projet et moyen de paiement pour chaque dépense : WeChat "
+"Pay, Alipay, carte ou espèces. Joignez aussi la photo du reçu."
+
+msgid "Export Studio with PDF, Excel, CSV and JSON options"
+msgstr "Studio d'export avec les options PDF, Excel, CSV et JSON"
+
+msgid "Reports you can hand in"
+msgstr "Des rapports à rendre"
+
+msgid ""
+"Pick any dates and get a styled PDF statement, an Excel workbook, a CSV "
+"file, or a JSON backup you can restore later."
+msgstr ""
+"Choisissez n'importe quelles dates et obtenez un relevé PDF soigné, un "
+"classeur Excel, un fichier CSV ou une sauvegarde JSON à restaurer plus tard."
+
+msgid "Settings with language, currency, budget, stealth mode and categories"
+msgstr ""
+"Paramètres avec langue, devise, budget, mode confidentialité et catégories"
+
+msgid "Make it yours"
+msgstr "Faites-en le vôtre"
+
+msgid ""
+"Your own categories and colours, 14 currencies, a monthly budget, bills that"
+" log themselves and a PIN lock."
+msgstr ""
+"Vos propres catégories et couleurs, 14 devises, un budget mensuel, des "
+"factures qui s'enregistrent seules et un verrouillage par PIN."
+
+msgid "The dashboard in Arabic, laid out right to left"
+msgstr "Le tableau de bord en arabe, de droite à gauche"
+
+msgid "Right to left, done right"
+msgstr "De droite à gauche, bien fait"
+
+msgid ""
+"Switch to Arabic or Darija and the whole app flips, from the menus to the "
+"charts."
+msgstr ""
+"Passez à l'arabe ou à la darija et toute l'application se retourne, des "
+"menus aux graphiques."
+
+msgid "Live, in your browser"
+msgstr "En direct, dans votre navigateur"
+
+msgid "Don't take our word for it"
+msgstr "Ne nous croyez pas sur parole"
+
+msgid ""
+"Open the real app right here, filled with a semester of example spending. "
+"Add expenses, lend money to Yasmine, export a PDF. Nothing to install, no "
+"account."
+msgstr ""
+"Ouvrez la vraie application ici même, remplie d'un semestre de dépenses "
+"d'exemple. Ajoutez des dépenses, prêtez de l'argent à Yasmine, exportez un "
+"PDF. Rien à installer, aucun compte."
+
+msgid "Made for life between currencies"
+msgstr "Pensé pour une vie entre plusieurs devises"
+
+msgid ""
+"Pay rent in yuan, get money from home in dirhams, buy a flight in euros. "
+"Each expense keeps its own currency, and the whole app can show totals in "
+"whichever one you choose."
+msgstr ""
+"Payez le loyer en yuans, recevez de l'argent de chez vous en dirhams, "
+"achetez un billet d'avion en euros. Chaque dépense garde sa devise, et toute"
+" l'application peut afficher les totaux dans celle de votre choix."
+
+msgid "Currency converter"
+msgstr "Convertisseur de devises"
+
+msgid "Amount"
+msgstr "Montant"
+
+msgid "Currency"
+msgstr "Devise"
+
+msgid "Live rates, updated today."
+msgstr "Taux en direct, mis à jour aujourd'hui."
+
+msgid "Example rates. Live rates could not be loaded."
+msgstr "Taux d'exemple. Les taux en direct n'ont pas pu être chargés."
+
+msgid "Example Trust Vault entries"
+msgstr "Exemples d'entrées du Coffre Confiance"
+
+msgid "Trust Vault"
+msgstr "Coffre Confiance"
+
+msgid "Flight ticket home, due 20 Dec"
+msgstr "Billet d'avion pour rentrer, à rendre le 20 déc."
+
+msgid "Shared apartment deposit"
+msgstr "Caution de l'appartement partagé"
+
+msgid "Concert ticket"
+msgstr "Billet de concert"
+
+msgid "Net, in your favour"
+msgstr "Solde net, en votre faveur"
+
+msgid "How it works"
+msgstr "Comment ça marche"
+
+msgid ""
+"Your data is saved on your computer first and kept in sync with your account"
+" in the background."
+msgstr ""
+"Vos données sont d'abord enregistrées sur votre ordinateur, puis "
+"synchronisées avec votre compte en arrière-plan."
+
+msgid "Install and sign up"
+msgstr "Installez et inscrivez-vous"
+
+msgid ""
+"Download the app, create an account and confirm it with the 6-digit code we "
+"email you."
+msgstr ""
+"Téléchargez l'application, créez un compte et confirmez-le avec le code à 6 "
+"chiffres que nous vous envoyons par e-mail."
+
+msgid "Log anything, anywhere"
+msgstr "Notez tout, partout"
+
+msgid ""
+"No connection on the train? Keep logging. Everything is saved on your "
+"computer straight away."
+msgstr ""
+"Pas de réseau dans le train ? Continuez à noter. Tout est enregistré sur "
+"votre ordinateur immédiatement."
+
+msgid "It syncs by itself"
+msgstr "La synchronisation se fait seule"
+
+msgid ""
+"Back online, your changes upload quietly in the background. A badge shows "
+"when everything is up to date."
+msgstr ""
+"De retour en ligne, vos changements partent discrètement en arrière-plan. Un"
+" badge indique quand tout est à jour."
+
+msgid "Pick up on any computer"
+msgstr "Reprenez sur n'importe quel ordinateur"
+
+msgid ""
+"Sign in on another Windows PC or Mac and your expenses, agreements and "
+"settings are already there."
+msgstr ""
+"Connectez-vous sur un autre PC Windows ou Mac : vos dépenses, accords et "
+"paramètres sont déjà là."
+
+msgid "The dashboard in the light theme"
+msgstr "Le tableau de bord en thème clair"
+
+msgid "The small things that add up"
+msgstr "Les petits détails qui comptent"
+
+msgid "Budget with a safe daily amount"
+msgstr "Un budget avec un montant quotidien sûr"
+
+msgid "Set a monthly limit and see how much you can still spend each day."
+msgstr ""
+"Fixez une limite mensuelle et voyez combien vous pouvez encore dépenser "
+"chaque jour."
+
+msgid "Recurring bills"
+msgstr "Factures récurrentes"
+
+msgid "Rent, phone or gym, logged automatically on the day they're due."
+msgstr ""
+"Loyer, téléphone ou salle de sport, enregistrés automatiquement le jour de "
+"l'échéance."
+
+msgid "Stealth mode"
+msgstr "Mode confidentialité"
+
+msgid ""
+"Ctrl + Shift + H blurs every amount when someone looks over your shoulder."
+msgstr ""
+"Ctrl + Maj + H floute tous les montants quand quelqu'un regarde par-dessus "
+"votre épaule."
+
+msgid "PIN lock"
+msgstr "Verrouillage PIN"
+
+msgid ""
+"A 4-digit code keeps the app closed. Three wrong tries and it waits 30 "
+"seconds."
+msgstr ""
+"Un code à 4 chiffres garde l'application fermée. Après trois essais ratés, "
+"elle attend 30 secondes."
+
+msgid "Recycle bin"
+msgstr "Corbeille"
+
+msgid "Deleted something by mistake? Restore it with one click."
+msgstr "Supprimé par erreur ? Restaurez-le en un clic."
+
+msgid "Light and dark"
+msgstr "Clair et sombre"
+
+msgid "Two themes that follow you between computers."
+msgstr "Deux thèmes qui vous suivent d'un ordinateur à l'autre."
+
+msgid "Is it really free?"
+msgstr "C'est vraiment gratuit ?"
+
+msgid ""
+"Yes. There are no ads, no paid plan and no bank connection. It's a student "
+"project that grew into a full app."
+msgstr ""
+"Oui. Pas de publicité, pas d'offre payante et pas de connexion bancaire. "
+"C'est un projet étudiant devenu une vraie application."
+
+msgid "Do I need internet?"
+msgstr "Ai-je besoin d'internet ?"
+
+msgid ""
+"Only to sign in the first time. After that you can log expenses offline; "
+"they sync the next time you're connected."
+msgstr ""
+"Seulement pour la première connexion. Ensuite, vous pouvez noter vos "
+"dépenses hors ligne ; elles se synchronisent à la prochaine connexion."
+
+msgid "Is my data safe?"
+msgstr "Mes données sont-elles en sécurité ?"
+
+msgid ""
+"Your data stays on your computer and on the Finance Tracker server, linked "
+"to your account. It is never sold or shared, and passwords are stored as "
+"salted hashes."
+msgstr ""
+"Vos données restent sur votre ordinateur et sur le serveur Finance Tracker, "
+"liées à votre compte. Elles ne sont jamais vendues ni partagées, et les mots"
+" de passe sont stockés sous forme de hachages salés."
+
+msgid "Which currencies does it support?"
+msgstr "Quelles devises sont prises en charge ?"
+
+msgid ""
+"14: CNY, USD, EUR, MAD, SGD, GBP, JPY, TRY, AED, SAR, CAD, AUD, CHF and KRW."
+" Rates refresh every day."
+msgstr ""
+"14 : CNY, USD, EUR, MAD, SGD, GBP, JPY, TRY, AED, SAR, CAD, AUD, CHF et KRW."
+" Les taux sont mis à jour chaque jour."
+
+msgid "Why does Windows or macOS warn me when I install it?"
+msgstr "Pourquoi Windows ou macOS m'avertit-il à l'installation ?"
+
+msgid ""
+"Because it's a new, independent app that isn't registered with Microsoft or "
+"Apple yet. The Download page shows the two clicks needed to open it."
+msgstr ""
+"Parce que c'est une application nouvelle et indépendante, pas encore "
+"enregistrée auprès de Microsoft ou d'Apple. La page Télécharger montre les "
+"deux clics nécessaires pour l'ouvrir."
+
+msgid "Is there a phone app?"
+msgstr "Y a-t-il une application mobile ?"
+
+msgid "Can I take my data with me?"
+msgstr "Puis-je emporter mes données ?"
+
+msgid ""
+"Yes. Export Studio saves everything as PDF, Excel, CSV or a JSON backup that"
+" you can import again."
+msgstr ""
+"Oui. Le Studio d'export enregistre tout en PDF, Excel, CSV ou en sauvegarde "
+"JSON que vous pouvez réimporter."
+
+msgid "Start tracking today"
+msgstr "Commencez dès aujourd'hui"
+
+msgid "Free, with no ads and no bank connection needed."
+msgstr "Gratuit, sans publicité et sans connexion bancaire."
+
+msgid "Page not found — Finance Tracker"
+msgstr "Page introuvable — Finance Tracker"
+
+msgid "This page doesn't exist"
+msgstr "Cette page n'existe pas"
+
+msgid "The link may be old, or the address has a typo."
+msgstr ""
+"Le lien est peut-être ancien, ou l'adresse contient une faute de frappe."
+
+msgid "Go to the home page"
+msgstr "Aller à l'accueil"
+
+msgid "Windows"
+msgstr "Windows"
+
+msgid "Windows 10 and 11, 64-bit"
+msgstr "Windows 10 et 11, 64 bits"
+
+msgid "Mac with Apple chip"
+msgstr "Mac avec puce Apple"
+
+msgid "M1, M2, M3 or M4, macOS 11 or later"
+msgstr "M1, M2, M3 ou M4, macOS 11 ou plus récent"
+
+msgid "Download for Apple chip"
+msgstr "Télécharger pour puce Apple"
+
+msgid "Mac with Intel chip"
+msgstr "Mac avec puce Intel"
+
+msgid "Older Macs, macOS 10.15 or later"
+msgstr "Mac plus anciens, macOS 10.15 ou plus récent"
+
+msgid "Download for Intel Mac"
+msgstr "Télécharger pour Mac Intel"
