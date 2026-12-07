@@ -151,6 +151,10 @@ STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'static'),
 ]
 
+# Serve static files straight from the app folders too, so the website's CSS,
+# fonts and images work even if Render's build command doesn't run collectstatic.
+WHITENOISE_USE_FINDERS = True
+
 # Media files (user-uploaded avatars, receipts, etc.)
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
