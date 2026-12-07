@@ -8,3 +8,13 @@ __pycache__/
 
 # Ignore local environment files
 .env
+# Build output (PyInstaller) — never commit binaries
+build/
+dist/
+*.spec.bak
+
+# Local uploads & database dumps (contain personal data)
+media/
+*.sql
+.env.*
+!.env.example

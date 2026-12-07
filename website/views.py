@@ -1,0 +1,97 @@
+"""Public welcome website: Home, About and Download."""
+import logging
+
+import requests
+from django.conf import settings
+from django.core.cache import cache
+from django.shortcuts import render
+
+logger = logging.getLogger(__name__)
+
+RELEASE_CACHE_KEY = "website_latest_desktop_release"
+
+# File names produced by the desktop repo's GitHub Actions release workflow.
+PLATFORMS = [
+    {
+        "id": "windows",
+        "name": "Windows",
+        "detail": "Windows 10 and 11, 64-bit",
+        "asset": "FinanceTracker-Windows-Setup.exe",
+        "button": "Download for Windows",
+    },
+    {
+        "id": "mac-arm",
+        "name": "Mac with Apple chip",
+        "detail": "M1, M2, M3 or M4 · macOS 11 or later",
+        "asset": "FinanceTracker-macOS-AppleSilicon.dmg",
+        "button": "Download for Apple chip",
+    },
+    {
+        "id": "mac-intel",
+        "name": "Mac with Intel chip",
+        "detail": "Older Macs · macOS 10.15 or later",
+        "asset": "FinanceTracker-macOS-Intel.dmg",
+        "button": "Download for Intel Mac",
+    },
+]
+
+
+def latest_release():
+    """Latest desktop release from GitHub, cached so visitors never wait on GitHub."""
+    cached = cache.get(RELEASE_CACHE_KEY)
+    if cached is not None:
+        return cached or None
+
+    info = None
+    repo = settings.DESKTOP_RELEASES_REPO
+    try:
+        res = requests.get(
+            f"https://api.github.com/repos/{repo}/releases/latest",
+            timeout=4,
+            headers={"Accept": "application/vnd.github+json", "User-Agent": "FinanceTracker-Website"},
+        )
+        if res.status_code == 200:
+            data = res.json()
+            info = {
+                "version": (data.get("tag_name") or "").lstrip("v"),
+                "published": (data.get("published_at") or "")[:10],
+                "page": data.get("html_url"),
+                "assets": {
+                    a["name"]: {"url": a["browser_download_url"], "size_mb": round(a.get("size", 0) / 1048576, 1)}
+                    for a in data.get("assets", [])
+                },
+            }
+    except (requests.RequestException, ValueError, KeyError) as exc:
+        logger.warning("Could not load the latest desktop release: %s", exc)
+
+    # Cache misses briefly ("" = no release yet) so a new release shows up soon.
+    cache.set(RELEASE_CACHE_KEY, info or "", 1800 if info else 300)
+    return info
+
+
+def _downloads():
+    release = latest_release()
+    platforms = []
+    for p in PLATFORMS:
+        asset = (release or {}).get("assets", {}).get(p["asset"])
+        platforms.append({**p, "url": asset["url"] if asset else None, "size_mb": asset["size_mb"] if asset else None})
+    return release, platforms
+
+
+def home(request):
+    release, platforms = _downloads()
+    return render(request, "website/home.html", {"release": release, "platforms": platforms, "page": "home"})
+
+
+def about(request):
+    return render(request, "website/about.html", {"page": "about"})
+
+
+def download(request):
+    release, platforms = _downloads()
+    return render(request, "website/download.html", {
+        "release": release,
+        "platforms": platforms,
+        "releases_url": f"https://github.com/{settings.DESKTOP_RELEASES_REPO}/releases",
+        "page": "download",
+    })

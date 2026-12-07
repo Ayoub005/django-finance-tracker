@@ -1,0 +1,218 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+    <div class="wrap hero-grid">
+        <div class="hero-copy">
+            <h1>Know where every yuan, dirham and euro goes.</h1>
+            <p class="lead">Finance Tracker is a free desktop app for people whose money lives in more than one currency. Log an expense in two seconds, keep track of what friends owe you, and stay inside your budget, even without internet.</p>
+            <div class="cta-row">
+                <a class="btn btn-primary" href="{% url 'download' %}" data-os-cta>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+                    <span data-os-label>Download free</span>
+                </a>
+                <a class="btn btn-ghost" href="#features">Take the tour</a>
+            </div>
+            <p class="fine">Free for Windows and Mac.{% if release %} Version {{ release.version }}.{% endif %}</p>
+        </div>
+
+        <figure class="hero-visual" aria-label="The Finance Tracker dashboard, with the command bar logging a 45 yuan food expense paid by WeChat">
+            <div class="app-window">
+                <img src="{% static 'website/img/dashboard.webp' %}" alt="Finance Tracker dashboard showing November spending of ¥4,055, a daily average of ¥169 and a budget bar at 68%" width="1600" height="1000" fetchpriority="high">
+            </div>
+            <div class="command-demo" data-command-demo aria-hidden="true">
+                <div class="command-bar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                    <span class="command-text" data-command-text></span><span class="caret"></span>
+                    <kbd>Ctrl K</kbd>
+                </div>
+                <div class="command-result" data-command-result>
+                    <span class="dot dot-food"></span>
+                    <span class="result-main"><strong>¥45.00</strong> Food &amp; Dining</span>
+                    <span class="result-meta">WeChat Pay, today</span>
+                </div>
+            </div>
+        </figure>
+    </div>
+</section>
+
+<!-- ============ LANGUAGES ============ -->
+<section class="languages" aria-labelledby="languages-title">
+    <div class="wrap languages-row">
+        <h2 id="languages-title">Use it in your language</h2>
+        <ul class="language-list">
+            <li lang="en">English</li>
+            <li lang="fr">Français</li>
+            <li lang="zh">中文</li>
+            <li lang="ar" dir="rtl">العربية</li>
+            <li lang="ary" dir="rtl">الدارجة</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ============ FEATURE TOUR ============ -->
+<section class="tour" id="features" aria-labelledby="tour-title">
+    <div class="wrap">
+        <div class="section-head">
+            <h2 id="tour-title">Everything in one window</h2>
+            <p>Click through the app. These are real screens, filled with example data.</p>
+        </div>
+
+        <div class="tour-grid" data-tour>
+            <div class="tour-tabs" role="tablist" aria-label="App features" aria-orientation="vertical">
+                <button role="tab" id="tab-dashboard" aria-controls="panel-tour" aria-selected="true" data-tour-tab
+                        data-img="{% static 'website/img/dashboard.webp' %}"
+                        data-alt="Dashboard with monthly totals, change versus last month, budget pace and charts">
+                    <span class="tab-title">Dashboard</span>
+                    <span class="tab-text">Your month at a glance: total spent, daily average, top category and how it compares with last month.</span>
+                </button>
+                <button role="tab" id="tab-palette" aria-controls="panel-tour" aria-selected="false" tabindex="-1" data-tour-tab
+                        data-img="{% static 'website/img/palette.webp' %}"
+                        data-alt="Command bar with the text new 45 food wechat, ready to log the expense">
+                    <span class="tab-title">Command bar</span>
+                    <span class="tab-text">Press Ctrl + K and type <code>new 45 food wechat</code>. The expense is logged before the shop door closes.</span>
+                </button>
+                <button role="tab" id="tab-vault" aria-controls="panel-tour" aria-selected="false" tabindex="-1" data-tour-tab
+                        data-img="{% static 'website/img/vault.webp' %}"
+                        data-alt="Trust Vault showing ¥775 owed to you, ¥320 you owe and a net balance of ¥455">
+                    <span class="tab-title">Trust Vault</span>
+                    <span class="tab-text">Money you lent and borrowed, with due dates, partial repayments and a warning when something is overdue.</span>
+                </button>
+                <button role="tab" id="tab-transactions" aria-controls="panel-tour" aria-selected="false" tabindex="-1" data-tour-tab
+                        data-img="{% static 'website/img/transactions.webp' %}"
+                        data-alt="Transaction list with dates, categories, notes, amounts and payment methods">
+                    <span class="tab-title">Transactions</span>
+                    <span class="tab-text">Every payment with its category, note, project and method: WeChat Pay, Alipay, card or cash.</span>
+                </button>
+                <button role="tab" id="tab-export" aria-controls="panel-tour" aria-selected="false" tabindex="-1" data-tour-tab
+                        data-img="{% static 'website/img/export.webp' %}"
+                        data-alt="Export Studio with date range presets and PDF, Excel, CSV and JSON buttons">
+                    <span class="tab-title">Export Studio</span>
+                    <span class="tab-text">Pick any date range and get a styled PDF statement, an Excel workbook, CSV, or a JSON backup.</span>
+                </button>
+                <button role="tab" id="tab-settings" aria-controls="panel-tour" aria-selected="false" tabindex="-1" data-tour-tab
+                        data-img="{% static 'website/img/settings.webp' %}"
+                        data-alt="Settings with language, default currency, monthly budget, stealth mode and custom categories">
+                    <span class="tab-title">Settings</span>
+                    <span class="tab-text">Your own categories and colors, currencies, a monthly budget, recurring bills and a PIN lock.</span>
+                </button>
+            </div>
+
+            <div class="tour-stage" id="panel-tour" role="tabpanel" aria-labelledby="tab-dashboard" tabindex="0">
+                <div class="app-window">
+                    <img src="{% static 'website/img/dashboard.webp' %}" alt="Dashboard with monthly totals, change versus last month, budget pace and charts" width="1600" height="1000" loading="lazy" data-tour-image>
+                </div>
+                <p class="tour-caption" data-tour-caption>Your month at a glance: total spent, daily average, top category and how it compares with last month.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ MONEY BETWEEN PEOPLE + CURRENCIES ============ -->
+<section class="spotlight" aria-labelledby="spotlight-title">
+    <div class="wrap spotlight-grid">
+        <div class="spotlight-copy">
+            <h2 id="spotlight-title">Made for life between currencies</h2>
+            <p>Pay rent in yuan, get money from home in dirhams, buy a flight in euros. Each expense keeps its own currency, and the whole app can show totals in whichever one you choose. Rates refresh every day.</p>
+            <p>Lending money to friends is part of that life too. The Trust Vault remembers who owes whom, so nobody has to.</p>
+        </div>
+
+        <div class="ledger" aria-label="Example Trust Vault entries">
+            <div class="ledger-row owed">
+                <span class="who">Yasmine</span>
+                <span class="what">Flight ticket home, due 20 Dec</span>
+                <span class="amount">+¥600.00</span>
+            </div>
+            <div class="ledger-row owe">
+                <span class="who">Li Wei</span>
+                <span class="what">Shared apartment deposit</span>
+                <span class="amount">−¥320.00</span>
+            </div>
+            <div class="ledger-row owed">
+                <span class="who">Omar</span>
+                <span class="what">Concert ticket</span>
+                <span class="amount">+¥85.00</span>
+            </div>
+            <div class="ledger-total">
+                <span>Net, in your favour</span>
+                <span class="amount">¥365.00</span>
+            </div>
+            <ul class="currency-chips" aria-label="Supported currencies">
+                <li>CNY</li><li>USD</li><li>EUR</li><li>MAD</li><li>SGD</li><li>GBP</li><li>JPY</li>
+                <li>TRY</li><li>AED</li><li>SAR</li><li>CAD</li><li>AUD</li><li>CHF</li><li>KRW</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ============ HOW IT WORKS (a real sequence) ============ -->
+<section class="steps" id="how-it-works" aria-labelledby="steps-title">
+    <div class="wrap">
+        <div class="section-head">
+            <h2 id="steps-title">How it works</h2>
+            <p>Your data is saved on your computer first and kept in sync with your account in the background.</p>
+        </div>
+        <ol class="step-list">
+            <li>
+                <h3>Install and sign up</h3>
+                <p>Download the app, create an account and confirm it with the 6-digit code we email you.</p>
+            </li>
+            <li>
+                <h3>Log anything, anywhere</h3>
+                <p>No connection on the train? Keep logging. Everything is saved on your computer straight away.</p>
+            </li>
+            <li>
+                <h3>It syncs by itself</h3>
+                <p>Back online, your changes upload quietly in the background. A badge shows when everything is up to date.</p>
+            </li>
+            <li>
+                <h3>Pick up on any computer</h3>
+                <p>Sign in on another Windows PC or Mac and your expenses, agreements and settings are already there.</p>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<!-- ============ THE SMALLER THINGS ============ -->
+<section class="details" aria-labelledby="details-title">
+    <div class="wrap details-grid">
+        <div class="details-visual">
+            <div class="app-window app-window-light">
+                <img src="{% static 'website/img/dashboard-light.webp' %}" alt="The dashboard in the light theme" width="1600" height="1000" loading="lazy">
+            </div>
+            <div class="app-window app-window-rtl">
+                <img src="{% static 'website/img/arabic.webp' %}" alt="The dashboard in Arabic, laid out right to left" width="1600" height="1000" loading="lazy">
+            </div>
+        </div>
+        <div>
+            <h2 id="details-title">The small things that add up</h2>
+            <dl class="detail-list">
+                <div><dt>Budget with a safe daily amount</dt><dd>Set a monthly limit and see how much you can still spend each day.</dd></div>
+                <div><dt>Recurring bills</dt><dd>Rent, phone or gym, logged automatically on the day they're due.</dd></div>
+                <div><dt>Stealth mode</dt><dd>Ctrl + Shift + H blurs every amount when someone looks over your shoulder.</dd></div>
+                <div><dt>PIN lock</dt><dd>A 4-digit code keeps the app closed. Three wrong tries and it waits 30 seconds.</dd></div>
+                <div><dt>Recycle bin</dt><dd>Deleted something by mistake? Restore it with one click.</dd></div>
+                <div><dt>Light, dark and right-to-left</dt><dd>Two themes, and a layout that flips properly for Arabic.</dd></div>
+            </dl>
+        </div>
+    </div>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section class="download-band" aria-labelledby="download-band-title">
+    <div class="wrap download-band-inner">
+        <div>
+            <h2 id="download-band-title">Start tracking today</h2>
+            <p>Free, with no ads and no bank connection needed.</p>
+        </div>
+        <div class="cta-row">
+            <a class="btn btn-primary" href="{% url 'download' %}#windows">Download for Windows</a>
+            <a class="btn btn-ghost" href="{% url 'download' %}#mac">Download for Mac</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
