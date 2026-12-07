@@ -1,38 +1,73 @@
-from rest_framework import viewsets, generics
-from rest_framework.permissions import IsAuthenticated
-from .models import Expense, Contact, SocialLedger, LedgerRepayment
-from .serializers import (
-    ExpenseSerializer,
-    ContactSerializer,
-    SocialLedgerSerializer,
-    LedgerRepaymentSerializer,
-    UserProfileSerializer,
-)
-from datetime import timedelta
+import html
+
 from django.conf import settings
+from django.contrib.auth.hashers import check_password
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.core.mail import send_mail
 from django.db.models import Q
-from django.utils import timezone
-from rest_framework import status
-from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import AllowAny
+from rest_framework import generics, status, viewsets
+from rest_framework.decorators import api_view, permission_classes, throttle_classes
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
-from django.contrib.auth.hashers import check_password
-from .models import EmailVerificationOTP, UserPreference
+from rest_framework.throttling import AnonRateThrottle
+
+from .models import (
+    Contact,
+    EmailVerificationOTP,
+    Expense,
+    LedgerRepayment,
+    SocialLedger,
+    UserPreference,
+)
+from .serializers import (
+    ContactSerializer,
+    ExpenseSerializer,
+    LedgerRepaymentSerializer,
+    SocialLedgerSerializer,
+    UserProfileSerializer,
+)
 
 
-class ExpenseViewSet(viewsets.ModelViewSet):
-    serializer_class = ExpenseSerializer
+class AuthRateThrottle(AnonRateThrottle):
+    """Limits sign-up / password-reset calls per IP (see REST_FRAMEWORK settings)."""
+    scope = "auth"
+
+
+def _wants_deleted(request):
+    return str(request.query_params.get("include_deleted", "")).lower() in ("1", "true", "yes")
+
+
+class SoftDeleteOwnedViewSet(viewsets.ModelViewSet):
+    """Owner-scoped viewset that understands the recycle bin.
+
+    * ``GET /api/<items>/`` lists active rows only (unchanged default), or every row
+      including the recycle bin with ``?include_deleted=1``.
+    * Detail routes (PATCH / DELETE / GET by id) always see recycle-bin rows, so the
+      desktop app can restore (``is_deleted: false``) or permanently delete them.
+      Before, these calls returned 404 and the change was silently lost.
+    """
     permission_classes = [IsAuthenticated]
 
+    def owned_queryset(self):
+        raise NotImplementedError
+
     def get_queryset(self):
-        return Expense.objects.filter(user=self.request.user, is_deleted=False)
+        qs = self.owned_queryset()
+        if self.action == "list" and not _wants_deleted(self.request):
+            qs = qs.filter(is_deleted=False)
+        return qs
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
+
+
+class ExpenseViewSet(SoftDeleteOwnedViewSet):
+    serializer_class = ExpenseSerializer
+
+    def owned_queryset(self):
+        return Expense.objects.filter(user=self.request.user).order_by('-date', '-id')
 
 
 class ContactViewSet(viewsets.ModelViewSet):
@@ -40,21 +75,22 @@ class ContactViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        return Contact.objects.filter(user=self.request.user)
+        return Contact.objects.filter(user=self.request.user).order_by('name')
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
 
 
-class SocialLedgerViewSet(viewsets.ModelViewSet):
+class SocialLedgerViewSet(SoftDeleteOwnedViewSet):
     serializer_class = SocialLedgerSerializer
-    permission_classes = [IsAuthenticated]
 
-    def get_queryset(self):
-        return SocialLedger.objects.filter(user=self.request.user, is_deleted=False)
-
-    def perform_create(self, serializer):
-        serializer.save(user=self.request.user)
+    def owned_queryset(self):
+        return (
+            SocialLedger.objects.filter(user=self.request.user)
+            .select_related('contact')
+            .prefetch_related('repayments')
+            .order_by('-date', '-id')
+        )
 
 
 class LedgerRepaymentViewSet(viewsets.ModelViewSet):
@@ -71,6 +107,32 @@ class UserProfileAPIView(generics.RetrieveUpdateAPIView):
 
     def get_object(self):
         return self.request.user.profile
+
+
+def _password_errors(password, user=None):
+    try:
+        validate_password(password, user=user)
+    except ValidationError as exc:
+        return " ".join(exc.messages)
+    return None
+
+
+def _send_otp_email(user, otp_code, subject, title, subtitle, footer_note):
+    plain_message = (
+        f"Hello {user.username},\n\n"
+        f"Your 6-digit verification code is: {otp_code}\n"
+        f"This code expires in 10 minutes.\n\n"
+        f"If you did not request this, you can safely ignore this email."
+    )
+    html_message = build_otp_email_html(html.escape(user.username), otp_code, title, subtitle, footer_note)
+    send_mail(
+        subject,
+        plain_message,
+        settings.DEFAULT_FROM_EMAIL,
+        [user.email],
+        fail_silently=False,
+        html_message=html_message,
+    )
 
 
 def build_otp_email_html(username, otp_code, title, subtitle, footer_note):
@@ -129,50 +191,40 @@ def build_otp_email_html(username, otp_code, title, subtitle, footer_note):
 
 @api_view(["POST"])
 @permission_classes([AllowAny])
+@throttle_classes([AuthRateThrottle])
 def request_password_reset_otp(request):
     identifier = (request.data.get("email") or request.data.get("username") or "").strip()
     if not identifier:
         return Response({"error": "Please enter your email or username."}, status=status.HTTP_400_BAD_REQUEST)
 
-    user = User.objects.filter(Q(email__iexact=identifier) | Q(username__iexact=identifier)).first()
+    generic = {"message": "If an account matches, a 6-digit code has been sent."}
+    user = User.objects.filter(
+        Q(email__iexact=identifier) | Q(username__iexact=identifier), is_active=True
+    ).first()
     if not user or not user.email:
         # Generic message so attackers can't guess which emails exist
-        return Response({"message": "If an account matches, a 6-digit code has been sent."}, status=status.HTTP_200_OK)
+        return Response(generic, status=status.HTTP_200_OK)
 
     otp_obj, _ = EmailVerificationOTP.objects.get_or_create(user=user)
     otp_obj.generate_otp()
 
-    subject = "Finance Tracker: Your 6-Digit Verification Code"
-    plain_message = (
-        f"Hello {user.username},\n\n"
-        f"Your 6-digit verification code is: {otp_obj.otp}\n"
-        f"This code expires in 10 minutes.\n\n"
-        f"If you did not request this, you can safely ignore this email."
-    )
-    html_message = build_otp_email_html(
-        user.username,
-        otp_obj.otp,
-        "Password Reset Code",
-        "enter the 6-digit verification code below to reset your password:",
-        "If you didn't request a password reset, you can safely ignore this email."
-    )
-
     try:
-        send_mail(
-            subject,
-            plain_message,
-            settings.DEFAULT_FROM_EMAIL,
-            [user.email],
-            fail_silently=False,
-            html_message=html_message,
+        _send_otp_email(
+            user, otp_obj.otp,
+            "Finance Tracker: Your 6-Digit Verification Code",
+            "Password Reset Code",
+            "enter the 6-digit verification code below to reset your password:",
+            "If you didn't request a password reset, you can safely ignore this email.",
         )
-        return Response({"message": "If an account matches, a 6-digit code has been sent."}, status=status.HTTP_200_OK)
-    except Exception as e:
-        return Response({"error": f"Failed to send email: {str(e)}"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+    except Exception:
+        return Response({"error": "We couldn't send the email right now. Please try again later."},
+                        status=status.HTTP_503_SERVICE_UNAVAILABLE)
+    return Response(generic, status=status.HTTP_200_OK)
 
 
 @api_view(["POST"])
 @permission_classes([AllowAny])
+@throttle_classes([AuthRateThrottle])
 def confirm_password_reset_otp(request):
     identifier = (request.data.get("email") or request.data.get("username") or "").strip()
     entered_otp = (request.data.get("otp") or "").strip()
@@ -181,21 +233,16 @@ def confirm_password_reset_otp(request):
     if not identifier or not entered_otp or not new_password:
         return Response({"error": "Email/username, 6-digit code, and new password are required."}, status=status.HTTP_400_BAD_REQUEST)
 
-    user = User.objects.filter(Q(email__iexact=identifier) | Q(username__iexact=identifier)).first()
-    if not user:
+    user = User.objects.filter(
+        Q(email__iexact=identifier) | Q(username__iexact=identifier), is_active=True
+    ).first()
+    otp_obj = EmailVerificationOTP.objects.filter(user=user).first() if user else None
+    if not otp_obj:
         return Response({"error": "Invalid or expired verification code."}, status=status.HTTP_400_BAD_REQUEST)
 
-    otp_obj = EmailVerificationOTP.objects.filter(user=user).first()
-    if not otp_obj or otp_obj.otp != entered_otp:
-        return Response({"error": "Invalid or expired verification code."}, status=status.HTTP_400_BAD_REQUEST)
-
-    # 10-minute expiration check
-    if timezone.now() - otp_obj.created_at > timedelta(minutes=10):
-        otp_obj.delete()
-        return Response({"error": "This code has expired. Please request a new one."}, status=status.HTTP_400_BAD_REQUEST)
-
-    if len(new_password) < 6:
-        return Response({"error": "Password must be at least 6 characters."}, status=status.HTTP_400_BAD_REQUEST)
+    error = otp_obj.check_code(entered_otp)
+    if error:
+        return Response({"error": error}, status=status.HTTP_400_BAD_REQUEST)
 
     pref, _ = UserPreference.objects.get_or_create(user=user)
     pref_data = pref.data or {}
@@ -203,6 +250,10 @@ def confirm_password_reset_otp(request):
 
     if check_password(new_password, user.password) or any(check_password(new_password, h) for h in history[-3:]):
         return Response({"error": "You cannot reuse any of your last 3 passwords."}, status=status.HTTP_400_BAD_REQUEST)
+
+    password_error = _password_errors(new_password, user)
+    if password_error:
+        return Response({"error": password_error}, status=status.HTTP_400_BAD_REQUEST)
 
     # Save current password hash into history (keep last 3)
     if user.password:
@@ -214,13 +265,16 @@ def confirm_password_reset_otp(request):
     user.set_password(new_password)
     user.save()
     otp_obj.delete()
+    # Log out the desktop app everywhere: old API tokens stop working.
+    from rest_framework.authtoken.models import Token
+    Token.objects.filter(user=user).delete()
 
     return Response({"message": "Password updated successfully. You can now log in."}, status=status.HTTP_200_OK)
 
 
-
 @api_view(["POST"])
 @permission_classes([AllowAny])
+@throttle_classes([AuthRateThrottle])
 def register_user_api(request):
     username = (request.data.get("username") or "").strip()
     email = (request.data.get("email") or "").strip().lower()
@@ -229,14 +283,15 @@ def register_user_api(request):
     if not username or not email or not password:
         return Response({"error": "Username, email, and password are required."}, status=status.HTTP_400_BAD_REQUEST)
 
-    if len(password) < 6:
-        return Response({"error": "Password must be at least 6 characters."}, status=status.HTTP_400_BAD_REQUEST)
-
     if User.objects.filter(username__iexact=username, is_active=True).exists():
         return Response({"error": "That username is already taken."}, status=status.HTTP_400_BAD_REQUEST)
 
     if User.objects.filter(email__iexact=email, is_active=True).exists():
         return Response({"error": "An account with this email already exists."}, status=status.HTTP_400_BAD_REQUEST)
+
+    password_error = _password_errors(password, User(username=username, email=email))
+    if password_error:
+        return Response({"error": password_error}, status=status.HTTP_400_BAD_REQUEST)
 
     # Reuse unverified account if they retried, otherwise create a new inactive user
     user = User.objects.filter(Q(username__iexact=username) | Q(email__iexact=email), is_active=False).first()
@@ -251,32 +306,23 @@ def register_user_api(request):
     otp_obj, _ = EmailVerificationOTP.objects.get_or_create(user=user)
     otp_obj.generate_otp()
 
-    subject = "Finance Tracker: Verify Your New Account"
-    plain_message = f"Hello {user.username},\n\nYour 6-digit verification code is: {otp_obj.otp}\nExpires in 10 minutes."
-    html_message = build_otp_email_html(
-        user.username,
-        otp_obj.otp,
-        "Verify Your Account",
-        "enter the 6-digit verification code below to activate your Finance Tracker vault:",
-        "If you didn't create a Finance Tracker account, you can safely ignore this email."
-    )
-
     try:
-        send_mail(
-            subject,
-            plain_message,
-            settings.DEFAULT_FROM_EMAIL,
-            [user.email],
-            fail_silently=False,
-            html_message=html_message,
+        _send_otp_email(
+            user, otp_obj.otp,
+            "Finance Tracker: Verify Your New Account",
+            "Verify Your Account",
+            "enter the 6-digit verification code below to activate your Finance Tracker vault:",
+            "If you didn't create a Finance Tracker account, you can safely ignore this email.",
         )
-        return Response({"message": "Verification code sent to your email."}, status=status.HTTP_200_OK)
-    except Exception as e:
-        return Response({"error": f"Failed to send email: {str(e)}"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+    except Exception:
+        return Response({"error": "We couldn't send the verification email right now. Please try again later."},
+                        status=status.HTTP_503_SERVICE_UNAVAILABLE)
+    return Response({"message": "Verification code sent to your email."}, status=status.HTTP_200_OK)
 
 
 @api_view(["POST"])
 @permission_classes([AllowAny])
+@throttle_classes([AuthRateThrottle])
 def verify_register_otp_api(request):
     email = (request.data.get("email") or "").strip().lower()
     entered_otp = (request.data.get("otp") or "").strip()
@@ -285,19 +331,33 @@ def verify_register_otp_api(request):
         return Response({"error": "Email and 6-digit code are required."}, status=status.HTTP_400_BAD_REQUEST)
 
     user = User.objects.filter(email__iexact=email, is_active=False).first()
-    if not user:
+    otp_obj = EmailVerificationOTP.objects.filter(user=user).first() if user else None
+    if not otp_obj:
         return Response({"error": "Invalid or expired verification code."}, status=status.HTTP_400_BAD_REQUEST)
 
-    otp_obj = EmailVerificationOTP.objects.filter(user=user).first()
-    if not otp_obj or otp_obj.otp != entered_otp:
-        return Response({"error": "Invalid or expired verification code."}, status=status.HTTP_400_BAD_REQUEST)
-
-    if timezone.now() - otp_obj.created_at > timedelta(minutes=10):
-        otp_obj.delete()
-        return Response({"error": "This code has expired. Please sign up again to get a new code."}, status=status.HTTP_400_BAD_REQUEST)
+    error = otp_obj.check_code(entered_otp)
+    if error:
+        if "expired" in error:
+            error = "This code has expired. Please sign up again to get a new code."
+        return Response({"error": error}, status=status.HTTP_400_BAD_REQUEST)
 
     user.is_active = True
     user.save()
     otp_obj.delete()
 
     return Response({"message": "Account verified! You can now sign in.", "username": user.username}, status=status.HTTP_200_OK)
+
+
+@api_view(["GET", "PUT", "PATCH"])
+@permission_classes([IsAuthenticated])
+def user_preferences(request):
+    """Desktop-app settings blob. Server-only keys (password history) are never exposed."""
+    pref, _ = UserPreference.objects.get_or_create(user=request.user)
+    if request.method != "GET":
+        incoming = request.data.get("data", request.data)
+        if not isinstance(incoming, dict):
+            return Response({"error": "Expected a JSON object."}, status=status.HTTP_400_BAD_REQUEST)
+        incoming = {k: v for k, v in incoming.items() if k not in UserPreference.PRIVATE_KEYS}
+        pref.data = {**(pref.data or {}), **incoming}
+        pref.save()
+    return Response({"data": pref.public_data(), "updated_at": pref.updated_at})

@@ -596,7 +596,7 @@
 
         setTimeout(() => { card.remove(); }, 500);
 
-        fetch(`/vault/delete/${id}/`);
+        window.postAction(`/vault/delete/${id}/`);
     }
 
     function animateCounters() {

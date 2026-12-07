@@ -1,21 +1,57 @@
-import requests
-from django.db import models
+import secrets
+from datetime import timedelta
+
+from django.conf import settings
 from django.contrib.auth.models import User
-from django.utils import timezone
-import random
+from django.db import models
 from django.db.models.signals import post_save
 from django.dispatch import receiver
-from django.conf import settings
+from django.utils import timezone
+
+from .rates import to_cny
+
+OTP_TTL_MINUTES = 10
+OTP_MAX_ATTEMPTS = 5
+
+
+def generate_otp_code():
+    """Cryptographically secure 6-digit code."""
+    return f"{secrets.randbelow(900000) + 100000}"
+
 
 class EmailVerificationOTP(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     otp = models.CharField(max_length=6)
     created_at = models.DateTimeField(auto_now_add=True)
+    attempts = models.PositiveSmallIntegerField(default=0)
 
     def generate_otp(self):
-        self.otp = str(random.randint(100000, 999999))
+        self.otp = generate_otp_code()
         self.created_at = timezone.now()
+        self.attempts = 0
         self.save()
+
+    def is_expired(self):
+        return timezone.now() - self.created_at > timedelta(minutes=OTP_TTL_MINUTES)
+
+    def check_code(self, entered):
+        """Return None when the code is valid, otherwise an error message.
+
+        Wrong guesses are counted; after OTP_MAX_ATTEMPTS the code is destroyed
+        so a 6-digit code can't be brute-forced.
+        """
+        if self.is_expired():
+            self.delete()
+            return "This code has expired. Please request a new one."
+        if not secrets.compare_digest(str(self.otp), str(entered or "").strip()):
+            self.attempts += 1
+            if self.attempts >= OTP_MAX_ATTEMPTS:
+                self.delete()
+                return "Too many incorrect attempts. Please request a new code."
+            self.save(update_fields=["attempts"])
+            return "Invalid or expired verification code."
+        return None
+
 
 class Expense(models.Model):
     CATEGORY_CHOICES = [
@@ -51,31 +87,16 @@ class Expense(models.Model):
     project = models.CharField(max_length=100, blank=True, null=True)
     payment_method = models.CharField(max_length=20, choices=PAYMENT_CHOICES, blank=True, null=True)
     notes = models.CharField(max_length=255, blank=True, null=True)
-    receipt = models.FileField(upload_to='receipts/', blank=True, null=True) # <--- MAKE SURE THIS IS HERE
-    is_deleted = models.BooleanField(default=False)
-
+    receipt = models.FileField(upload_to='receipts/', blank=True, null=True)
     is_deleted = models.BooleanField(default=False)
 
     class Meta:
         ordering = ['-date']
 
     def save(self, *args, **kwargs):
-        if self.currency == 'CNY':
-            self.amount_in_cny = self.amount
-        else:
-            try:
-                response = requests.get('https://api.exchangerate-api.com/v4/latest/CNY')
-                response.raise_for_status()
-                data = response.json()
-                foreign_rate = data['rates'].get(self.currency)
-                if foreign_rate:
-                    self.amount_in_cny = float(self.amount) / float(foreign_rate)
-                else:
-                    self.amount_in_cny = self.amount
-            except requests.RequestException:
-                fallback_rates = {'SGD': 5.45, 'MAD': 0.72, 'EUR': 7.85, 'USD': 7.15}
-                conversion_rate = fallback_rates.get(self.currency, 1.0)
-                self.amount_in_cny = float(self.amount) * conversion_rate
+        self.currency = (self.currency or 'CNY').upper()
+        # Cached rates + request timeout: saving never blocks on a slow API.
+        self.amount_in_cny = round(to_cny(self.amount, self.currency), 2)
         super().save(*args, **kwargs)
 
     def __str__(self):
@@ -89,6 +110,7 @@ class Contact(models.Model):
 
     def __str__(self):
         return self.name
+
 
 class SocialLedger(models.Model):
     TYPE_CHOICES = (
@@ -111,6 +133,7 @@ class SocialLedger(models.Model):
     def __str__(self):
         return f"{self.contact.name} - {self.get_transaction_type_display()} : {self.amount}"
 
+
 class LedgerRepayment(models.Model):
     ledger = models.ForeignKey(SocialLedger, on_delete=models.CASCADE, related_name='repayments')
     amount = models.DecimalField(max_digits=12, decimal_places=2)
@@ -124,13 +147,13 @@ class LedgerRepayment(models.Model):
 class UserProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
     image = models.ImageField(upload_to='avatars/', blank=True, null=True)
-    
-    # New System Preferences
+
+    # System Preferences
     default_currency = models.CharField(max_length=3, default='CNY')
     timezone = models.CharField(max_length=50, default='Asia/Shanghai')
     monthly_reports = models.BooleanField(default=True)
     trust_vault_reminders = models.BooleanField(default=False)
-    
+
     phone_number = models.CharField(max_length=20, blank=True, null=True)
     occupation = models.CharField(max_length=100, blank=True, null=True)
     website = models.URLField(max_length=200, blank=True, null=True)
@@ -139,19 +162,18 @@ class UserProfile(models.Model):
     def __str__(self):
         return self.user.username
 
-# Automatically create a profile when a new user is created
-@receiver(post_save, sender=User)
-def create_user_profile(sender, instance, created, **kwargs):
-    if created:
-        UserProfile.objects.create(user=instance)
 
 @receiver(post_save, sender=User)
-def save_user_profile(sender, instance, **kwargs):
-    instance.profile.save()
-    
-    
-    
+def ensure_user_profile(sender, instance, created, **kwargs):
+    # get_or_create also repairs users that were imported without a profile
+    # (previously `instance.profile.save()` crashed for them on every save).
+    UserProfile.objects.get_or_create(user=instance)
+
+
 class UserPreference(models.Model):
+    # Keys inside `data` that clients may never read or write through the API.
+    PRIVATE_KEYS = ("password_history",)
+
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -159,6 +181,9 @@ class UserPreference(models.Model):
     )
     data = models.JSONField(default=dict, blank=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    def public_data(self):
+        return {k: v for k, v in (self.data or {}).items() if k not in self.PRIVATE_KEYS}
 
     def __str__(self):
         return f"Preferences for {self.user.username}"

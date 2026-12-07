@@ -2,6 +2,9 @@ from django.core.management.base import BaseCommand
 from django.utils import timezone
 from datetime import timedelta
 from expenses.models import SocialLedger
+import html
+
+from django.conf import settings
 from django.core.mail import send_mail
 
 class Command(BaseCommand):
@@ -15,16 +18,14 @@ class Command(BaseCommand):
         ledgers = SocialLedger.objects.filter(
             due_date=target_date,
             is_deleted=False,
-            user__profile__trust_vault_reminders=True # Only send if they enabled the toggle
-        )
+            is_settled=False,
+            user__is_active=True,
+            user__profile__trust_vault_reminders=True,  # only if the user enabled the toggle
+        ).exclude(user__email='').select_related('user', 'contact')
 
         sent_count = 0
 
         for ledger in ledgers:
-            # We skip this if you already added an "is_settled" field and it's True
-            if hasattr(ledger, 'is_settled') and ledger.is_settled:
-                continue
-
             user = ledger.user
             action = "repay" if ledger.transaction_type == "BORROWED" else "collect"
 
@@ -34,10 +35,10 @@ class Command(BaseCommand):
             html_message = f"""
             <div style="font-family: Arial, sans-serif; padding: 20px; color: #333;">
                 <h2 style="color: #0f172a;">Trust Vault Reminder</h2>
-                <p>Hello <strong>{user.username}</strong>,</p>
+                <p>Hello <strong>{html.escape(user.username)}</strong>,</p>
                 <p>This is an automated alert. You have a Trust Vault agreement due in exactly 48 hours.</p>
                 <div style="background-color: #f8fafc; border-left: 4px solid #06b6d4; padding: 15px; margin: 20px 0;">
-                    <p style="margin: 0 0 10px 0;"><strong>Contact:</strong> {ledger.contact.name}</p>
+                    <p style="margin: 0 0 10px 0;"><strong>Contact:</strong> {html.escape(ledger.contact.name)}</p>
                     <p style="margin: 0 0 10px 0;"><strong>Type:</strong> You {ledger.transaction_type}</p>
                     <p style="margin: 0 0 10px 0;"><strong>Amount:</strong> {ledger.amount}</p>
                     <p style="margin: 0;"><strong>Due Date:</strong> {ledger.due_date}</p>
@@ -50,7 +51,7 @@ class Command(BaseCommand):
                 send_mail(
                     subject,
                     "Trust Vault deadline approaching. Please check your dashboard.",
-                    'Finance Tracker <hmdelmokhtar05@gmail.com>',
+                    settings.DEFAULT_FROM_EMAIL,
                     [user.email],
                     fail_silently=False,
                     html_message=html_message

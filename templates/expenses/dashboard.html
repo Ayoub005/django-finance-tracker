@@ -887,7 +887,7 @@
         row.style.backgroundColor = 'rgba(239, 68, 68, 0.15)';
         setTimeout(() => { row.style.opacity = '0'; row.style.transform = 'translateX(-100px)'; }, 50);
         setTimeout(() => { row.remove(); }, 500);
-        fetch(url);
+        window.postAction(url);
     }
 </script>
 

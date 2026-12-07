@@ -321,5 +321,16 @@
             }
         });
     </script>
+<script>
+    // Sends a CSRF-protected POST for delete / restore actions.
+    window.postAction = function (url) {
+        const tokenEl = document.querySelector('[name=csrfmiddlewaretoken]');
+        return fetch(url, {
+            method: 'POST',
+            headers: { 'X-CSRFToken': tokenEl ? tokenEl.value : '' },
+            credentials: 'same-origin',
+        });
+    };
+</script>
 </body>
 </html>

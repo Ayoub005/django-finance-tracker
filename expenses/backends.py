@@ -10,16 +10,19 @@ class EmailOrUsernameModelBackend(ModelBackend):
             username = kwargs.get(UserModel.USERNAME_FIELD)
             
         # Use .filter() instead of .get() to prevent MultipleObjectsReturned crashes
+        if username is None or password is None:
+            return None
+
+        # Exact username match first, then email. Active accounts win, so an old
+        # unverified sign-up with the same email can't block the real account.
         matching_users = UserModel.objects.filter(
             Q(username__iexact=username) | Q(email__iexact=username)
-        )
-        
-        # If one or more users are found with that email/username
+        ).order_by('-is_active', 'id')
+
         if matching_users.exists():
-            # Grab the very first one to test the password against
-            user = matching_users.first()
-            if user.check_password(password) and self.user_can_authenticate(user):
-                return user
+            for user in matching_users:
+                if user.check_password(password) and self.user_can_authenticate(user):
+                    return user
         else:
             # Run the password hasher once to prevent timing attacks if no user is found
             UserModel().set_password(password)

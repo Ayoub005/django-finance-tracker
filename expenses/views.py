@@ -1,95 +1,99 @@
-from django.shortcuts import render, redirect, get_object_or_404
-from .models import Expense, Contact, SocialLedger, LedgerRepayment, EmailVerificationOTP
-from .forms import ExpenseForm, CustomRegistrationForm
-from django.http import HttpResponse, FileResponse
-from django.contrib.auth.decorators import login_required
-from django.db.models import Sum, F, Case, When, Value, FloatField, Q
-from django.utils import timezone
-from django.contrib.auth import login
-from django.core.cache import cache
-import urllib.request
-import json
-import io
-from reportlab.lib.pagesizes import letter
-from reportlab.lib import colors
-from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer
-from reportlab.lib.styles import getSampleStyleSheet
-import openpyxl
-from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
-import random
-from django.contrib.auth.models import User
-from django.core.mail import send_mail
-from django.core.exceptions import ValidationError
-from django.utils.translation import gettext as _
-from django.contrib.auth.hashers import check_password
-from django.http import JsonResponse
-from .models import UserProfile
-from django.core.management import call_command
-from django.http import HttpResponse
 import datetime
+import html
+import io
+import json
+import logging
+import secrets
 import zoneinfo
-from django.http import JsonResponse
-from django.contrib.auth.decorators import login_required
-from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import IsAuthenticated
-from rest_framework.response import Response
-from .models import UserPreference
-from datetime import timedelta
+
+import openpyxl
 from django.conf import settings
+from django.contrib.auth import login, update_session_auth_hash
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.hashers import check_password
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.core.mail import send_mail
-from django.db.models import Q
+from django.core.management import call_command
+from django.core.validators import URLValidator, validate_email
+from django.db.models import Case, F, FloatField, Q, Sum, Value, When
+from django.http import FileResponse, HttpResponse, JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
-from rest_framework import status
-from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import AllowAny
-from rest_framework.response import Response
-from .models import EmailVerificationOTP
+from django.utils.translation import gettext as _
+from django.views.decorators.http import require_POST
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import letter
+from reportlab.lib.styles import getSampleStyleSheet
+from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
+from .forms import CustomRegistrationForm, ExpenseForm
+from .models import (
+    OTP_MAX_ATTEMPTS,
+    OTP_TTL_MINUTES,
+    Contact,
+    EmailVerificationOTP,
+    Expense,
+    SocialLedger,
+    UserProfile,
+    generate_otp_code,
+)
+from .rates import get_live_exchange_rates, to_cny
+
+logger = logging.getLogger(__name__)
+
+CURRENCY_SYMBOLS = {'CNY': '¥', 'USD': '$', 'EUR': '€', 'MAD': 'د.م.', 'SGD': '$'}
 
 
 def health_check(request):
     return JsonResponse({"status": "ok"})
 
 
-
 class PreventPasswordReuseValidator:
     def validate(self, password, user=None):
-        if user and check_password(password, user.password):
+        if user and user.pk and check_password(password, user.password):
             raise ValidationError(
                 _("For your security, you cannot use your current password. Please choose a new one."),
                 code='password_reused',
             )
+
     def get_help_text(self):
         return _("Your new password cannot be the same as your current password.")
 
-def get_live_exchange_rates():
-    rates = cache.get('live_currency_rates')
-    if not rates:
-        try:
-            url = 'https://open.er-api.com/v6/latest/CNY'
-            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-            with urllib.request.urlopen(req) as response:
-                data = json.loads(response.read().decode())
-                api_rates = data.get('rates', {})
-                rates = {
-                    'MAD': 1 / api_rates.get('MAD', 1.40),
-                    'EUR': 1 / api_rates.get('EUR', 0.12),
-                    'USD': 1 / api_rates.get('USD', 0.13),
-                    'SGD': 1 / api_rates.get('SGD', 0.18),
-                }
-                cache.set('live_currency_rates', rates, 43200)
-        except Exception:
-            rates = {'MAD': 0.72, 'EUR': 7.85, 'USD': 7.20, 'SGD': 5.35}
-    return rates
 
-@login_required
-def settings_view(request):
-    # Ensure profile always exists for the current user
-    profile, created = UserProfile.objects.get_or_create(user=request.user)
-    return render(request, 'expenses/settings.html', {'profile': profile})
+def _user_default_currency(user):
+    profile = getattr(user, 'profile', None)
+    return (profile.default_currency if profile and profile.default_currency else 'CNY')
+
+
+def _display_multiplier(display_currency, rates):
+    """Multiplier that turns a CNY amount into ``display_currency``."""
+    if display_currency == 'CNY':
+        return 1.0
+    rate = rates.get(display_currency)
+    return 1.0 / rate if rate else 1.0
+
+
+def _live_cny_case(currencies, rates):
+    """SQL CASE converting each row's amount to CNY with today's rates.
+
+    Built for every currency the user actually has (not just 5 hard-coded ones);
+    unknown currencies fall back to the amount_in_cny stored at save time.
+    """
+    whens = [When(currency='CNY', then=F('amount'))]
+    for code in currencies:
+        if code and code != 'CNY' and rates.get(code):
+            whens.append(When(currency=code, then=F('amount') * Value(rates[code])))
+    return Case(*whens, default=F('amount_in_cny'), output_field=FloatField())
+
+
+def _row_amount_in_cny(exp, rates):
+    if exp.currency == 'CNY' or rates.get(exp.currency):
+        return to_cny(exp.amount, exp.currency, rates)
+    return float(exp.amount_in_cny or exp.amount)
+
 
 @login_required
 def quick_entry(request):
@@ -114,36 +118,20 @@ def quick_entry(request):
 
 @login_required
 def dashboard(request):
-    import datetime
     live_rates = get_live_exchange_rates()
-    
-    display_currency = request.GET.get('display_currency')
 
-    if not display_currency or display_currency == 'null':
-        try:
-            profile = UserProfile.objects.get(user=request.user)
-            display_currency = profile.default_currency if profile.default_currency else 'CNY'
-        except UserProfile.DoesNotExist:
-            display_currency = 'CNY'
+    display_currency = (request.GET.get('display_currency') or '').upper()
+    if not display_currency or display_currency == 'NULL':
+        display_currency = _user_default_currency(request.user)
 
-    symbols = {'CNY': '¥', 'USD': '$', 'EUR': '€', 'MAD': 'د.م.', 'SGD': '$'}
-    currency_symbol = symbols.get(display_currency, '¥')
+    currency_symbol = CURRENCY_SYMBOLS.get(display_currency, display_currency)
+    display_multiplier = _display_multiplier(display_currency, live_rates)
 
-    if display_currency == 'CNY':
-        display_multiplier = 1.0
-    else:
-        display_multiplier = 1.0 / live_rates.get(display_currency, 1.0)
+    base_qs = Expense.objects.filter(user=request.user, is_deleted=False)
+    user_currencies = set(base_qs.values_list('currency', flat=True).distinct())
 
-    expenses_qs = Expense.objects.filter(user=request.user, is_deleted=False).annotate(
-        live_cny_amount=Case(
-            When(currency='CNY', then=F('amount')),
-            When(currency='MAD', then=F('amount') * Value(live_rates['MAD'])),
-            When(currency='EUR', then=F('amount') * Value(live_rates['EUR'])),
-            When(currency='USD', then=F('amount') * Value(live_rates['USD'])),
-            When(currency='SGD', then=F('amount') * Value(live_rates['SGD'])),
-            default=F('amount'),
-            output_field=FloatField()
-        )
+    expenses_qs = base_qs.annotate(
+        live_cny_amount=_live_cny_case(user_currencies, live_rates)
     ).annotate(
         display_amount=F('live_cny_amount') * Value(display_multiplier)
     ).order_by('-date', '-id')
@@ -216,24 +204,19 @@ def dashboard(request):
 @login_required
 def trust_vault(request):
     live_rates = get_live_exchange_rates()
-    
-    display_currency = request.GET.get('display_currency')
-    if not display_currency or display_currency == 'null':
-        try:
-            profile = UserProfile.objects.get(user=request.user)
-            display_currency = profile.default_currency if profile.default_currency else 'CNY'
-        except UserProfile.DoesNotExist:
-            display_currency = 'CNY'
 
-    symbols = {'CNY': '¥', 'USD': '$', 'EUR': '€', 'MAD': 'د.م.', 'SGD': '$'}
-    currency_symbol = symbols.get(display_currency, '¥')
+    display_currency = (request.GET.get('display_currency') or '').upper()
+    if not display_currency or display_currency == 'NULL':
+        display_currency = _user_default_currency(request.user)
 
-    if display_currency == 'CNY':
-        display_multiplier = 1.0
-    else:
-        display_multiplier = 1.0 / live_rates.get(display_currency, 1.0)
+    currency_symbol = CURRENCY_SYMBOLS.get(display_currency, display_currency)
+    display_multiplier = _display_multiplier(display_currency, live_rates)
 
-    ledgers = SocialLedger.objects.filter(user=request.user, is_deleted=False).order_by('-date', '-id')
+    ledgers = list(
+        SocialLedger.objects.filter(user=request.user, is_deleted=False)
+        .select_related('contact')
+        .order_by('-date', '-id')
+    )
 
     # Convert individual ledger amounts for display
     for ledger in ledgers:
@@ -261,51 +244,55 @@ def trust_vault(request):
 def save_ledger(request):
     if request.method == 'POST':
         ledger_id = request.POST.get('ledger_id')
-        contact_name = request.POST.get('contact_name')
+        contact_name = (request.POST.get('contact_name') or '').strip()
+        transaction_type = request.POST.get('transaction_type')
 
-        amount_str = request.POST.get('amount', '0').replace(',', '')
+        amount_str = (request.POST.get('amount') or '0').replace(',', '')
         try:
             amount = float(amount_str)
         except ValueError:
-            amount = 0.00
+            amount = 0.0
 
-        contact = Contact.objects.filter(user=request.user, name=contact_name).first()
+        # Reject incomplete submissions instead of crashing or saving junk rows.
+        if not contact_name or amount <= 0 or transaction_type not in ('LENT', 'BORROWED'):
+            return redirect('trust_vault')
+
+        entry_date = request.POST.get('date') or datetime.date.today()
+        due_date = request.POST.get('due_date') or None
+
+        contact = Contact.objects.filter(user=request.user, name__iexact=contact_name).first()
         if not contact:
             contact = Contact.objects.create(user=request.user, name=contact_name)
 
-        # Handle the new due_date field (convert empty string to None)
-        due_date_input = request.POST.get('due_date')
-        due_date = due_date_input if due_date_input else None
-
         if ledger_id:
-            ledger = SocialLedger.objects.get(id=ledger_id, user=request.user)
+            ledger = get_object_or_404(SocialLedger, id=ledger_id, user=request.user)
             ledger.contact = contact
-            ledger.transaction_type = request.POST.get('transaction_type')
+            ledger.transaction_type = transaction_type
             ledger.amount = amount
-            ledger.date = request.POST.get('date')
+            ledger.date = entry_date
             ledger.due_date = due_date
-            ledger.description = request.POST.get('description')
+            ledger.description = (request.POST.get('description') or '')[:255]
             if request.FILES.get('receipt'):
                 ledger.receipt = request.FILES.get('receipt')
             ledger.save()
         else:
             SocialLedger.objects.create(
                 user=request.user, contact=contact,
-                transaction_type=request.POST.get('transaction_type'),
+                transaction_type=transaction_type,
                 amount=amount,
-                date=request.POST.get('date'),
+                date=entry_date,
                 due_date=due_date,
-                description=request.POST.get('description'),
+                description=(request.POST.get('description') or '')[:255],
                 receipt=request.FILES.get('receipt')
             )
     return redirect('trust_vault')
 
 @login_required
 def export_monthly_report(request):
-    display_currency = request.GET.get('display_currency', 'CNY')
+    display_currency = (request.GET.get('display_currency') or 'CNY').upper()
     live_rates = get_live_exchange_rates()
-    symbols = {'CNY': '¥', 'USD': '$', 'EUR': '€', 'MAD': 'MAD', 'SGD': '$'}
-    currency_symbol = symbols.get(display_currency, '¥')
+    display_multiplier = _display_multiplier(display_currency, live_rates)
+    currency_symbol = {'MAD': 'MAD'}.get(display_currency, CURRENCY_SYMBOLS.get(display_currency, display_currency))
     start_date = request.GET.get('start_date')
     end_date = request.GET.get('end_date')
 
@@ -379,18 +366,7 @@ def export_monthly_report(request):
 
     start_row = 5
     for idx, exp in enumerate(queryset):
-        amount_float = float(exp.amount)
-        if exp.currency == 'CNY':
-            cny_val = amount_float
-        elif exp.currency in live_rates:
-            cny_val = amount_float * float(live_rates[exp.currency])
-        else:
-            cny_val = amount_float
-
-        if display_currency == 'CNY':
-            final_amount = cny_val
-        else:
-            final_amount = cny_val / float(live_rates.get(display_currency, 1.0))
+        final_amount = _row_amount_in_cny(exp, live_rates) * display_multiplier
 
         date_str = str(exp.date)
         category = exp.category
@@ -470,10 +446,11 @@ def export_monthly_report(request):
 
 @login_required
 def export_pdf_report(request):
-    display_currency = request.GET.get('display_currency', 'CNY')
+    display_currency = (request.GET.get('display_currency') or 'CNY').upper()
     live_rates = get_live_exchange_rates()
-    symbols = {'CNY': '¥', 'USD': '$', 'EUR': '€', 'MAD': 'DH', 'SGD': '$'}
-    currency_symbol = symbols.get(display_currency, '¥')
+    display_multiplier = _display_multiplier(display_currency, live_rates)
+    # ReportLab's built-in fonts can't draw Arabic glyphs, so MAD uses "DH".
+    currency_symbol = {'MAD': 'DH'}.get(display_currency, CURRENCY_SYMBOLS.get(display_currency, display_currency))
 
     buffer = io.BytesIO()
     doc = SimpleDocTemplate(buffer, pagesize=letter, rightMargin=40, leftMargin=40, topMargin=40, bottomMargin=40)
@@ -489,7 +466,7 @@ def export_pdf_report(request):
 
     elements.append(Paragraph("PREMIUM FINANCIAL STATEMENT", title_style))
     elements.append(Spacer(1, 8))
-    elements.append(Paragraph(f"<b>Generated For:</b> {request.user.username} &nbsp;|&nbsp; <b>Currency:</b> {display_currency} ({currency_symbol}) &nbsp;|&nbsp; <b>Date:</b> {timezone.now().strftime('%B %d, %Y')}", meta_style))
+    elements.append(Paragraph(f"<b>Generated For:</b> {html.escape(request.user.username)} &nbsp;|&nbsp; <b>Currency:</b> {display_currency} ({currency_symbol}) &nbsp;|&nbsp; <b>Date:</b> {timezone.now().strftime('%B %d, %Y')}", meta_style))
     elements.append(Spacer(1, 15))
 
     start_date = request.GET.get('start_date')
@@ -519,18 +496,7 @@ def export_pdf_report(request):
     total_sum = 0
 
     for exp in queryset:
-        amount_float = float(exp.amount)
-        if exp.currency == 'CNY':
-            cny_val = amount_float
-        elif exp.currency in live_rates:
-            cny_val = amount_float * float(live_rates[exp.currency])
-        else:
-            cny_val = amount_float
-
-        if display_currency == 'CNY':
-            final_amount = cny_val
-        else:
-            final_amount = cny_val / float(live_rates.get(display_currency, 1.0))
+        final_amount = _row_amount_in_cny(exp, live_rates) * display_multiplier
 
         total_sum += final_amount
         amount_text = f"{currency_symbol} {final_amount:,.2f}"
@@ -591,34 +557,77 @@ def export_pdf_report(request):
     buffer.seek(0)
     return FileResponse(buffer, as_attachment=True, filename=f'Financial_Statement_{display_currency}.pdf')
 
+# ---------- Recycle bin actions ----------
+# These change data, so they only accept POST (with the CSRF token). Before, a plain
+# GET link could delete records, e.g. from an <img src> on another site.
+
 @login_required
+@require_POST
 def delete_expense(request, expense_id):
     expense = get_object_or_404(Expense, id=expense_id, user=request.user)
     expense.is_deleted = True
     expense.save()
     return redirect('dashboard')
 
+
 @login_required
 def recycle_bin(request):
     deleted_expenses = Expense.objects.filter(user=request.user, is_deleted=True).order_by('-date', '-id')
-    deleted_ledgers = SocialLedger.objects.filter(user=request.user, is_deleted=True).order_by('-date', '-id')
+    deleted_ledgers = (
+        SocialLedger.objects.filter(user=request.user, is_deleted=True)
+        .select_related('contact')
+        .order_by('-date', '-id')
+    )
     return render(request, 'expenses/recycle_bin.html', {
         'expenses': deleted_expenses,
         'ledgers': deleted_ledgers
     })
 
-@login_required(login_url='/accounts/login/')
+
+@login_required
+@require_POST
 def restore_expense(request, expense_id):
     expense = get_object_or_404(Expense, id=expense_id, user=request.user)
     expense.is_deleted = False
     expense.save()
     return redirect('recycle_bin')
 
-@login_required(login_url='/accounts/login/')
+
+@login_required
+@require_POST
 def permanent_delete(request, expense_id):
     expense = get_object_or_404(Expense, id=expense_id, user=request.user)
     expense.delete()
     return redirect('recycle_bin')
+
+
+@login_required
+@require_POST
+def restore_ledger(request, ledger_id):
+    ledger = get_object_or_404(SocialLedger, id=ledger_id, user=request.user)
+    ledger.is_deleted = False
+    ledger.save()
+    return redirect('recycle_bin')
+
+
+@login_required
+@require_POST
+def permanent_delete_ledger(request, ledger_id):
+    ledger = get_object_or_404(SocialLedger, id=ledger_id, user=request.user)
+    ledger.delete()
+    return redirect('recycle_bin')
+
+
+@login_required
+@require_POST
+def delete_ledger(request, ledger_id):
+    ledger = get_object_or_404(SocialLedger, id=ledger_id, user=request.user)
+    ledger.is_deleted = True
+    ledger.save()
+    return redirect('trust_vault')
+
+
+# ---------- Registration ----------
 
 def register(request):
     if request.method == 'POST':
@@ -627,127 +636,155 @@ def register(request):
             user = form.save(commit=False)
             user.is_active = False
             user.save()
-            otp_obj, created = EmailVerificationOTP.objects.get_or_create(user=user)
+            otp_obj, _created = EmailVerificationOTP.objects.get_or_create(user=user)
             otp_obj.generate_otp()
-            send_mail(
-                'Your Finance Tracker Verification Code',
-                f'Hello {user.username},\n\nYour 6-digit code is: {otp_obj.otp}',
-                None,
-                [user.email],
-                fail_silently=False,
-            )
+            try:
+                send_mail(
+                    'Your Finance Tracker Verification Code',
+                    f'Hello {user.username},\n\nYour 6-digit code is: {otp_obj.otp}\n'
+                    f'It expires in {OTP_TTL_MINUTES} minutes.',
+                    settings.DEFAULT_FROM_EMAIL,
+                    [user.email],
+                    fail_silently=False,
+                )
+            except Exception:
+                logger.exception("Could not send registration OTP")
+                form.add_error(None, "We couldn't send the verification email. Please try again in a moment.")
+                return render(request, 'expenses/register.html', {'form': form})
             request.session['verifying_user_id'] = user.id
             return redirect('verify_otp')
     else:
         form = CustomRegistrationForm()
     return render(request, 'expenses/register.html', {'form': form})
 
+
 def verify_otp_view(request):
     if request.method == 'POST':
-        entered_otp = request.POST.get('otp')
         user_id = request.session.get('verifying_user_id')
-        if user_id:
-            try:
-                user = User.objects.get(id=user_id)
-                otp_obj = EmailVerificationOTP.objects.get(user=user)
-                if otp_obj.otp == entered_otp:
-                    user.is_active = True
-                    user.save()
-                    otp_obj.delete()
-                    request.session.pop('verifying_user_id', None)
-                    login(request, user)
-                    return redirect('dashboard')
-                else:
-                    return render(request, 'expenses/verify_otp.html', {'error': 'Invalid code. Try again.'})
-            except (User.DoesNotExist, EmailVerificationOTP.DoesNotExist):
-                pass
-        return redirect('register')
+        user = User.objects.filter(id=user_id, is_active=False).first() if user_id else None
+        otp_obj = EmailVerificationOTP.objects.filter(user=user).first() if user else None
+        if not otp_obj:
+            return redirect('register')
+
+        # check_code() enforces the 10-minute expiry and the wrong-guess limit.
+        error = otp_obj.check_code(request.POST.get('otp'))
+        if error:
+            if not EmailVerificationOTP.objects.filter(pk=otp_obj.pk).exists():
+                # Code expired or too many attempts: start the sign-up again.
+                request.session.pop('verifying_user_id', None)
+            return render(request, 'expenses/verify_otp.html', {'error': error})
+
+        user.is_active = True
+        user.save()
+        otp_obj.delete()
+        request.session.pop('verifying_user_id', None)
+        login(request, user, backend='django.contrib.auth.backends.ModelBackend')
+        return redirect('dashboard')
     return render(request, 'expenses/verify_otp.html')
 
-@login_required
-def restore_ledger(request, ledger_id):
-    ledger = get_object_or_404(SocialLedger, id=ledger_id, user=request.user)
-    ledger.is_deleted = False
-    ledger.save()
-    return redirect('recycle_bin')
-
-@login_required
-def permanent_delete_ledger(request, ledger_id):
-    ledger = get_object_or_404(SocialLedger, id=ledger_id, user=request.user)
-    ledger.delete()
-    return redirect('recycle_bin')
-
-@login_required
-def delete_ledger(request, ledger_id):
-    ledger = get_object_or_404(SocialLedger, id=ledger_id, user=request.user)
-    ledger.is_deleted = True
-    ledger.save()
-    return redirect('trust_vault')
 
 def home(request):
     return render(request, 'expenses/home.html')
 
+
+# ---------- Account settings ----------
+
 @login_required
 def account_settings(request):
-    profile = None
-    if hasattr(request.user, 'userprofile'):
-        profile = request.user.userprofile
+    profile, _created = UserProfile.objects.get_or_create(user=request.user)
 
-    # Generate a sorted list of all standard global timezones (e.g., 'Asia/Shanghai')
-    # We filter for '/' to exclude obscure system timezones like 'Zulu' or 'Factory'
+    # Sorted list of standard timezones (e.g. 'Asia/Shanghai'); '/' skips 'Zulu' etc.
     all_tzs = sorted([tz for tz in zoneinfo.available_timezones() if '/' in tz])
 
     context = {
         'all_timezones': all_tzs,
-        'current_tz': profile.timezone if profile else None,
+        'current_tz': profile.timezone,
+        'profile': profile,
     }
     return render(request, 'expenses/settings.html', context)
 
+
+ALLOWED_AVATAR_TYPES = {'image/jpeg', 'image/png', 'image/gif', 'image/webp'}
+MAX_AVATAR_BYTES = 5 * 1024 * 1024
+
+
 @login_required
+@require_POST
 def upload_avatar(request):
-    if request.method == 'POST' and request.FILES.get('avatar'):
-        # Get or create the profile
-        profile, created = UserProfile.objects.get_or_create(user=request.user)
+    upload = request.FILES.get('avatar')
+    if not upload:
+        return JsonResponse({'success': False, 'error': 'No file uploaded'})
+    if upload.content_type not in ALLOWED_AVATAR_TYPES:
+        return JsonResponse({'success': False, 'error': 'Please upload a JPG, PNG, GIF or WEBP image.'})
+    if upload.size > MAX_AVATAR_BYTES:
+        return JsonResponse({'success': False, 'error': 'Image must be smaller than 5 MB.'})
 
-        # Save the new image
-        profile.image = request.FILES['avatar']
-        profile.save()
+    profile, _created = UserProfile.objects.get_or_create(user=request.user)
+    profile.image = upload
+    profile.save()
+    return JsonResponse({'success': True, 'image_url': profile.image.url})
 
-        return JsonResponse({'success': True, 'image_url': profile.image.url})
 
-    return JsonResponse({'success': False, 'error': 'No file uploaded'})
+# Email/password change: the OTP lives in the session together with its creation time
+# and a wrong-guess counter, mirroring EmailVerificationOTP.check_code().
+SESSION_OTP = 'auth_otp'
+SESSION_OTP_ACTION = 'auth_action'
+SESSION_OTP_TIME = 'auth_otp_created'
+SESSION_OTP_ATTEMPTS = 'auth_otp_attempts'
+
+
+def _clear_session_otp(request):
+    for key in (SESSION_OTP, SESSION_OTP_ACTION, SESSION_OTP_TIME, SESSION_OTP_ATTEMPTS):
+        request.session.pop(key, None)
+
+
+def _check_session_otp(request, entered):
+    """Return None when the session OTP matches, otherwise an error message."""
+    saved = request.session.get(SESSION_OTP)
+    created = request.session.get(SESSION_OTP_TIME, 0)
+    if not saved or timezone.now().timestamp() - created > OTP_TTL_MINUTES * 60:
+        _clear_session_otp(request)
+        return 'Invalid or expired verification code.'
+    if not secrets.compare_digest(str(saved), str(entered or '').strip()):
+        attempts = request.session.get(SESSION_OTP_ATTEMPTS, 0) + 1
+        if attempts >= OTP_MAX_ATTEMPTS:
+            _clear_session_otp(request)
+            return 'Too many incorrect attempts. Please request a new code.'
+        request.session[SESSION_OTP_ATTEMPTS] = attempts
+        return 'Invalid or expired verification code.'
+    return None
+
 
 @login_required
+@require_POST
 def request_otp(request):
-    if request.method == 'POST':
-        action = request.POST.get('action') # Will be 'email' or 'password'
+    action = request.POST.get('action')
+    if action not in ('email', 'password'):
+        return JsonResponse({'success': False, 'error': 'Unknown action.'})
 
-        # Security Check
-        if action == 'password':
-            current_password = request.POST.get('current_password')
-            if not request.user.check_password(current_password):
-                return JsonResponse({'success': False, 'error': 'Incorrect current password. Please try again.'})
+    if action == 'password':
+        if not request.user.check_password(request.POST.get('current_password')):
+            return JsonResponse({'success': False, 'error': 'Incorrect current password. Please try again.'})
 
-        # 1. Generate a 6-digit OTP
-        otp = str(random.randint(100000, 999999))
+    if not request.user.email:
+        return JsonResponse({'success': False, 'error': 'Your account has no email address to send the code to.'})
 
-        # 2. Store OTP and action type securely in the server session
-        request.session['auth_otp'] = otp
-        request.session['auth_action'] = action
+    otp = generate_otp_code()
+    request.session[SESSION_OTP] = otp
+    request.session[SESSION_OTP_ACTION] = action
+    request.session[SESSION_OTP_TIME] = timezone.now().timestamp()
+    request.session[SESSION_OTP_ATTEMPTS] = 0
 
-        # 3. Build the Premium HTML Email Template
-        subject = f"Finance Tracker: Update your {action}"
-
-        # We use a strict <table> structure because email clients (like Gmail) require it for perfect centering and styling
-        html_message = f"""
+    subject = f"Finance Tracker: Update your {action}"
+    username = html.escape(request.user.username)
+    # Table layout because email clients (like Gmail) need it for reliable styling.
+    html_message = f"""
         <!DOCTYPE html>
         <html>
         <body style="background-color: #f4f4f5; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px 0; margin: 0;">
             <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #f4f4f5;">
                 <tr>
                     <td align="center" style="padding: 40px 0;">
-
-                        <!-- Main White Card -->
                         <table width="600" border="0" cellspacing="0" cellpadding="0" style="background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden;">
                             <tr>
                                 <td align="center" style="padding: 30px 20px; border-bottom: 1px solid #f3f4f6;">
@@ -757,21 +794,16 @@ def request_otp(request):
                             <tr>
                                 <td style="padding: 40px 30px;">
                                     <h2 style="margin-top: 0; color: #1e293b; font-size: 20px;">Security Verification</h2>
-                                    <p style="color: #475569; font-size: 16px;">Hello <strong>{request.user.username}</strong>,</p>
-                                    <p style="color: #475569; font-size: 16px; line-height: 1.5;">We received a request to update the {action} for your Finance Tracker account. Use the 6-digit verification code below to securely authorize this change.</p>
-
-                                    <!-- Cyan OTP Badge -->
+                                    <p style="color: #475569; font-size: 16px;">Hello <strong>{username}</strong>,</p>
+                                    <p style="color: #475569; font-size: 16px; line-height: 1.5;">We received a request to update the {action} for your Finance Tracker account. Use the 6-digit verification code below to securely authorize this change. It expires in {OTP_TTL_MINUTES} minutes.</p>
                                     <div style="text-align: center; margin: 35px 0;">
                                         <span style="display: inline-block; background-color: #06b6d4; color: #ffffff; font-size: 32px; font-weight: bold; letter-spacing: 12px; padding: 15px 30px 15px 42px; border-radius: 8px;">{otp}</span>
                                     </div>
-
                                     <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 30px 0;">
                                     <p style="color: #64748b; font-size: 14px; line-height: 1.5; margin-bottom: 0;">If you did not request this, you can safely ignore this email. Your account remains fully secure.</p>
                                 </td>
                             </tr>
                         </table>
-
-                        <!-- Footer -->
                         <table width="600" border="0" cellspacing="0" cellpadding="0">
                             <tr>
                                 <td align="center" style="padding-top: 20px;">
@@ -779,180 +811,188 @@ def request_otp(request):
                                 </td>
                             </tr>
                         </table>
-
                     </td>
                 </tr>
             </table>
         </body>
         </html>
         """
+    plain_message = (
+        f"Your 6-digit verification code to update your {action} is: {otp}\n"
+        f"It expires in {OTP_TTL_MINUTES} minutes.\n\n"
+        "If you did not request this, please secure your account."
+    )
 
-        # Plain text fallback for extremely old email clients or smart watches
-        plain_message = f"Your 6-digit verification code to update your {action} is: {otp}\n\nIf you did not request this, please secure your account."
-
-        try:
-            send_mail(
-                subject,
-                plain_message,
-                'Finance Tracker <hmdelmokhtar05@gmail.com>',
-                [request.user.email],
-                fail_silently=False,
-                html_message=html_message # This forces Gmail to render the UI
-            )
-            return JsonResponse({'success': True})
-        except Exception as e:
-            return JsonResponse({'success': False, 'error': str(e)})
-
-    return JsonResponse({'success': False, 'error': 'Invalid request method'})
+    try:
+        send_mail(
+            subject,
+            plain_message,
+            settings.DEFAULT_FROM_EMAIL,
+            [request.user.email],
+            fail_silently=False,
+            html_message=html_message,
+        )
+    except Exception:
+        logger.exception("Could not send account-change OTP")
+        _clear_session_otp(request)
+        return JsonResponse({'success': False, 'error': "We couldn't send the email right now. Please try again later."})
+    return JsonResponse({'success': True})
 
 
 @login_required
+@require_POST
 def verify_and_update(request):
-    if request.method == 'POST':
-        user_input_otp = request.POST.get('otp')
-        action = request.session.get('auth_action')
-        saved_otp = request.session.get('auth_otp')
+    action = request.session.get(SESSION_OTP_ACTION)
+    error = _check_session_otp(request, request.POST.get('otp'))
+    if error:
+        return JsonResponse({'success': False, 'error': error})
 
-        # 1. Validate the OTP
-        if not saved_otp or user_input_otp != saved_otp:
-            return JsonResponse({'success': False, 'error': 'Invalid or expired verification code.'})
-
-        # 2. Execute the requested change
+    user = request.user
+    if action == 'email':
+        new_email = (request.POST.get('new_email') or '').strip().lower()
         try:
-            if action == 'email':
-                new_email = request.POST.get('new_email')
-                request.user.email = new_email
-                request.user.save()
+            validate_email(new_email)
+        except ValidationError:
+            return JsonResponse({'success': False, 'error': 'Please enter a valid email address.'})
+        if User.objects.filter(email__iexact=new_email).exclude(pk=user.pk).exists():
+            return JsonResponse({'success': False, 'error': 'That email is already used by another account.'})
+        user.email = new_email
+        user.save()
 
-            elif action == 'password':
-                new_password = request.POST.get('new_password')
-                request.user.set_password(new_password)
-                request.user.save()
-                # Keeps the user logged in after password change
-                update_session_auth_hash(request, request.user)
+    elif action == 'password':
+        new_password = request.POST.get('new_password') or ''
+        try:
+            validate_password(new_password, user=user)
+        except ValidationError as exc:
+            return JsonResponse({'success': False, 'error': ' '.join(exc.messages)})
+        user.set_password(new_password)
+        user.save()
+        # Keep this browser logged in; sign the desktop app out everywhere else.
+        update_session_auth_hash(request, user)
+        from rest_framework.authtoken.models import Token
+        Token.objects.filter(user=user).delete()
+    else:
+        _clear_session_otp(request)
+        return JsonResponse({'success': False, 'error': 'Invalid or expired verification code.'})
 
-            # 3. Clear the session data so the OTP cannot be reused
-            del request.session['auth_otp']
-            del request.session['auth_action']
+    # One-time use: the code can't be replayed.
+    _clear_session_otp(request)
+    return JsonResponse({'success': True})
 
-            return JsonResponse({'success': True})
-
-        except Exception as e:
-            return JsonResponse({'success': False, 'error': str(e)})
-
-    return JsonResponse({'success': False, 'error': 'Invalid request method'})
 
 @login_required
+@require_POST
 def verify_otp_only(request):
-    if request.method == 'POST':
-        user_input_otp = request.POST.get('otp')
-        saved_otp = request.session.get('auth_otp')
+    # Step 2 of the settings flow: check the code without consuming it.
+    error = _check_session_otp(request, request.POST.get('otp'))
+    if error:
+        return JsonResponse({'success': False, 'error': error})
+    return JsonResponse({'success': True})
 
-        if not saved_otp or user_input_otp != saved_otp:
-            return JsonResponse({'success': False, 'error': 'Invalid or expired verification code.'})
 
-        return JsonResponse({'success': True})
-    return JsonResponse({'success': False, 'error': 'Invalid request method'})
+def _request_data(request):
+    if 'application/json' in (request.content_type or ''):
+        try:
+            data = json.loads(request.body or b'{}')
+        except json.JSONDecodeError:
+            return None
+        return data if isinstance(data, dict) else None
+    return request.POST
+
+
+def _as_bool(value):
+    if isinstance(value, bool):
+        return value
+    return str(value).strip().lower() in ('1', 'true', 'on', 'yes')
+
 
 @login_required
+@require_POST
 def update_preferences(request):
-    if request.method == 'POST':
-        try:
-            # 1. Handle both JSON and standard Form Data
-            if 'application/json' in request.content_type:
-                import json
-                data = json.loads(request.body)
-            else:
-                data = request.POST
+    data = _request_data(request)
+    if data is None:
+        return JsonResponse({'success': False, 'error': 'Invalid data.'})
 
-            profile, created = UserProfile.objects.get_or_create(user=request.user)
+    profile, _created = UserProfile.objects.get_or_create(user=request.user)
 
-            # 2. Catch every possible name the HTML select might be using
-            raw_currency = (
-                data.get('currency') or 
-                data.get('default_currency') or 
-                data.get('default_base_currency') or 
-                data.get('display_currency')
-            )
-            
-            # 3. Strip to a clean 3-letter code (e.g. "EUR") and save
-            if raw_currency:
-                profile.default_currency = str(raw_currency)[:3].upper()
-            
-            profile.timezone = data.get('timezone', profile.timezone)
-            profile.save()
-            
-            return JsonResponse({'success': True})
-        except Exception as e:
-            print("SAVE ERROR:", str(e)) # Prints to your VS Code terminal
-            return JsonResponse({'success': False, 'error': str(e)})
+    raw_currency = (
+        data.get('currency') or
+        data.get('default_currency') or
+        data.get('default_base_currency') or
+        data.get('display_currency')
+    )
+    if raw_currency:
+        code = str(raw_currency).strip()[:3].upper()
+        if len(code) == 3 and code.isalpha():
+            profile.default_currency = code
 
-    return JsonResponse({'success': False, 'error': 'Invalid request method'})
+    tz = (data.get('timezone') or '').strip()
+    if tz:
+        if tz not in zoneinfo.available_timezones():
+            return JsonResponse({'success': False, 'error': 'Unknown timezone.'})
+        profile.timezone = tz
+
+    # These two toggles were sent by the settings page but never saved, so
+    # Trust Vault reminder emails could never be switched on.
+    if 'monthly_reports' in data:
+        profile.monthly_reports = _as_bool(data.get('monthly_reports'))
+    if 'trust_vault_reminders' in data:
+        profile.trust_vault_reminders = _as_bool(data.get('trust_vault_reminders'))
+
+    profile.save()
+    return JsonResponse({'success': True})
+
 
 @login_required
+@require_POST
 def update_profile(request):
-    if request.method == 'POST':
-        try:
-            if 'application/json' in request.content_type:
-                import json
-                data = json.loads(request.body)
-            else:
-                data = request.POST
+    data = _request_data(request)
+    if data is None:
+        return JsonResponse({'success': False, 'error': 'Invalid data.'})
 
-            user = request.user
-            profile, created = UserProfile.objects.get_or_create(user=user)
+    user = request.user
+    profile, _created = UserProfile.objects.get_or_create(user=user)
 
-            # Update username if provided
-            new_username = data.get('username')
-            if new_username:
-                user.username = new_username
-                user.save()
+    new_username = (data.get('username') or '').strip()
+    if new_username and new_username != user.username:
+        if len(new_username) > 150:
+            return JsonResponse({'success': False, 'error': 'Username is too long.'})
+        if User.objects.filter(username__iexact=new_username).exclude(pk=user.pk).exists():
+            return JsonResponse({'success': False, 'error': 'That username is already taken.'})
+        user.username = new_username
+        user.save()
 
-            # Update profile fields safely only if sent in the payload
-            if 'phone' in data:
-                profile.phone_number = data.get('phone')
-            if 'occupation' in data:
-                profile.occupation = data.get('occupation')
-            if 'website' in data:
-                profile.website = data.get('website')
-            if 'bio' in data:
-                profile.bio = data.get('bio')
-                
-            profile.save()
+    if 'phone' in data:
+        profile.phone_number = (data.get('phone') or '')[:20] or None
+    if 'occupation' in data:
+        profile.occupation = (data.get('occupation') or '')[:100] or None
+    if 'website' in data:
+        website = (data.get('website') or '').strip()
+        if website:
+            if not website.startswith(('http://', 'https://')):
+                website = 'https://' + website
+            try:
+                URLValidator()(website)
+            except ValidationError:
+                return JsonResponse({'success': False, 'error': 'Please enter a valid website address.'})
+        profile.website = website or None
+    if 'bio' in data:
+        profile.bio = data.get('bio') or None
 
-            return JsonResponse({'success': True})
-        except Exception as e:
-            print("PROFILE SAVE ERROR:", str(e))
-            return JsonResponse({'success': False, 'error': str(e)})
-
-    return JsonResponse({'success': False, 'error': 'Invalid request method'})
-
+    profile.save()
+    return JsonResponse({'success': True})
 
 
 def trigger_reminders(request):
-    # Security: Only run the script if this secret key is in the URL
-    if request.GET.get('cron_key') != 'super_secret_ayoub_key_2026':
+    """Called by an external cron job: /api/trigger-reminders/?cron_key=<CRON_SECRET>."""
+    expected = getattr(settings, 'CRON_SECRET', '')
+    provided = request.GET.get('cron_key') or request.headers.get('X-Cron-Key') or ''
+    if not expected or not secrets.compare_digest(provided, expected):
         return HttpResponse("Unauthorized", status=401)
 
     try:
-        # This executes the script you built in the management/commands folder
         call_command('send_due_reminders')
         return HttpResponse("Reminders executed successfully.")
-    except Exception as e:
-        return HttpResponse(f"Error: {e}", status=500)
-    
-    
-    
-@api_view(["GET", "PUT", "PATCH"])
-@permission_classes([IsAuthenticated])
-def user_preferences(request):
-    pref, _ = UserPreference.objects.get_or_create(user=request.user)
-    if request.method == "GET":
-        return Response({"data": pref.data or {}, "updated_at": pref.updated_at})
-
-    incoming = request.data.get("data", request.data)
-    if isinstance(incoming, dict):
-        merged = {**(pref.data or {}), **incoming}
-        pref.data = merged
-        pref.save()
-    return Response({"data": pref.data, "updated_at": pref.updated_at})
+    except Exception:
+        logger.exception("Reminder job failed")
+        return HttpResponse("Reminder job failed. Check the server logs.", status=500)
