@@ -35,6 +35,13 @@ PLATFORMS = [
         "asset": "FinanceTracker-macOS-Intel.dmg",
         "button": _("Download for Intel Mac"),
     },
+    {
+        "id": "android",
+        "name": _("Android"),
+        "detail": _("Phones and tablets, Android 7 or later"),
+        "asset": "FinanceTracker-Android.apk",
+        "button": _("Download for Android"),
+    },
 ]
 
 

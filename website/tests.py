@@ -17,6 +17,7 @@ FAKE_RELEASE = {
     "assets": {
         "FinanceTracker-Windows-Setup.exe": {"url": "https://example.com/win.exe", "size_mb": 9.4},
         "FinanceTracker-macOS-AppleSilicon.dmg": {"url": "https://example.com/arm.dmg", "size_mb": 11.2},
+        "FinanceTracker-Android.apk": {"url": "https://example.com/app.apk", "size_mb": 14.8},
     },
 }
 
@@ -34,15 +35,29 @@ class WebsiteTests(TestCase):
     @mock.patch.object(views, "latest_release", return_value=None)
     def test_download_without_release_says_coming_soon(self, _):
         html = self.client.get("/download/").content.decode()
-        self.assertEqual(html.count("Coming soon"), 3)
+        self.assertEqual(html.count("Coming soon"), 4)  # Windows, 2 Macs, Android
 
     @mock.patch.object(views, "latest_release", return_value=FAKE_RELEASE)
     def test_download_links_point_to_release_files(self, _):
         html = self.client.get("/download/").content.decode()
         self.assertIn("https://example.com/win.exe", html)
         self.assertIn("https://example.com/arm.dmg", html)
+        self.assertIn("https://example.com/app.apk", html)
+        self.assertIn("Download for Android", html)
         self.assertIn("Version 1.0.0", html)
         self.assertEqual(html.count("Coming soon"), 1)  # Intel build missing in this fake release
+
+    def test_demo_opens_on_every_screen_size(self):
+        html = self.client.get("/demo/").content.decode()
+        self.assertIn('<iframe', html)
+        self.assertIn('src="/static/website/demo/index.html?lang=en"', html)
+        self.assertNotIn("bigger screen", html)
+
+    def test_demo_includes_phone_layout(self):
+        from pathlib import Path
+        demo = Path(views.__file__).resolve().parent / "static" / "website" / "demo"
+        self.assertTrue((demo / "mobile.js").exists())
+        self.assertIn("mobile.css", (demo / "index.html").read_text(encoding="utf-8"))
 
     def test_old_app_pages_are_gone(self):
         for url in ("/dashboard/", "/vault/", "/settings/", "/login/", "/register/", "/recycle-bin/"):

@@ -8,18 +8,18 @@
     <div class="wrap hero-grid">
         <div class="hero-copy">
             <h1>{% translate "Know where every yuan, dirham and euro goes." %}</h1>
-            <p class="lead">{% translate "Finance Tracker is a free desktop app for people whose money lives in more than one currency. Log an expense in two seconds, keep track of what friends owe you, and stay inside your budget, even without internet." %}</p>
+            <p class="lead">{% translate "Finance Tracker is a free app for computers and Android phones, for people whose money lives in more than one currency. Log an expense in two seconds, keep track of what friends owe you, and stay inside your budget, even without internet." %}</p>
             <div class="cta-row">
                 <a class="btn btn-primary" href="{% url 'demo' %}">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l12 8-12 8V4z"/></svg>
                     {% translate "Try it in your browser" %}
                 </a>
                 <a class="btn btn-ghost" href="{% url 'download' %}" data-os-cta
-                   data-label-windows="{% translate 'Download for Windows' %}" data-label-mac="{% translate 'Download for Mac' %}">
+                   data-label-windows="{% translate 'Download for Windows' %}" data-label-mac="{% translate 'Download for Mac' %}" data-label-android="{% translate 'Download for Android' %}">
                     <span data-os-label>{% translate "Download free" %}</span>
                 </a>
             </div>
-            <p class="fine">{% translate "Free for Windows and Mac. The browser demo needs no sign-up." %}</p>
+            <p class="fine">{% translate "Free for Windows, Mac and Android. The browser demo needs no sign-up." %}</p>
         </div>
 
         <figure class="globe-wrap">
@@ -256,12 +256,12 @@
                 <p>{% translate "14: CNY, USD, EUR, MAD, SGD, GBP, JPY, TRY, AED, SAR, CAD, AUD, CHF and KRW. Rates refresh every day." %}</p>
             </details>
             <details>
-                <summary>{% translate "Why does Windows or macOS warn me when I install it?" %}</summary>
-                <p>{% translate "Because it's a new, independent app that isn't registered with Microsoft or Apple yet. The Download page shows the two clicks needed to open it." %}</p>
+                <summary>{% translate "Why does my computer or phone warn me when I install it?" %}</summary>
+                <p>{% translate "Because it's a new, independent app that isn't registered with Microsoft, Apple or Google Play yet. The Download page shows the few taps or clicks needed to open it." %}</p>
             </details>
             <details>
                 <summary>{% translate "Is there a phone app?" %}</summary>
-                <p>{% translate "Android and iPhone versions are planned. They will use the same account, so everything you log on your computer will be on your phone too." %}</p>
+                <p>{% translate "Yes, for Android. It uses the same account as the computer app, so everything you log on one shows up on the other. An iPhone version is planned." %}</p>
             </details>
             <details>
                 <summary>{% translate "Can I take my data with me?" %}</summary>

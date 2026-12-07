@@ -52,7 +52,8 @@
     function detectPlatform() {
         const ua = navigator.userAgent || "";
         const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
-        if (/Android|iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(ua) && !window.matchMedia("(pointer: fine)").matches)) {
+        if (/Android/i.test(ua)) return "android";
+        if (/iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(ua) && !window.matchMedia("(pointer: fine)").matches)) {
             return "mobile";
         }
         if (/Win/i.test(platform) || /Windows/i.test(ua)) return "windows";
@@ -64,7 +65,8 @@
     const cta = $("[data-os-cta]");
     const ctaLabel = $("[data-os-label]");
     if (cta && ctaLabel && platform && platform !== "mobile") {
-        ctaLabel.textContent = platform === "windows" ? cta.dataset.labelWindows : cta.dataset.labelMac;
+        ctaLabel.textContent = platform === "windows" ? cta.dataset.labelWindows
+            : platform === "android" ? cta.dataset.labelAndroid : cta.dataset.labelMac;
         cta.setAttribute("href", cta.getAttribute("href") + "#" + platform);
     }
     const recommended = platform && $(`[data-platform="${platform}"]`);

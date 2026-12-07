@@ -2,7 +2,7 @@
 <html lang="{{ LANGUAGE_CODE|default:'en' }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>{% translate "Live demo — Finance Tracker" %}</title>
     <meta name="description" content="{% translate 'Try Finance Tracker in your browser with example data. No sign-up.' %}">
     <link rel="icon" type="image/png" href="{% static 'website/img/favicon.png' %}">
@@ -21,26 +21,7 @@
         </div>
     </header>
 
-    <div class="demo-small-screen" data-demo-small>
-        <h1>{% translate "The demo needs a bigger screen" %}</h1>
-        <p>{% translate "Finance Tracker is a desktop app, so the demo is made for computers and tablets in landscape. You can still open it here, it will just be small." %}</p>
-        <div class="cta-row">
-            <button class="btn btn-primary" type="button" data-demo-open>{% translate "Open it anyway" %}</button>
-            <a class="btn btn-ghost" href="{% url 'home' %}">{% translate "Back to site" %}</a>
-        </div>
-    </div>
-
     <iframe class="demo-frame" data-demo-frame title="{% translate 'Finance Tracker app, live demo' %}"
-            data-src="{% static 'website/demo/index.html' %}?lang={{ app_lang }}"></iframe>
-
-    <script>
-        (function () {
-            var frame = document.querySelector("[data-demo-frame]");
-            var small = document.querySelector("[data-demo-small]");
-            function open() { frame.src = frame.dataset.src; document.body.classList.add("demo-open"); }
-            if (window.innerWidth >= 900) open();
-            document.querySelector("[data-demo-open]").addEventListener("click", open);
-        })();
-    </script>
+            src="{% static 'website/demo/index.html' %}?lang={{ app_lang }}"></iframe>
 </body>
 </html>
