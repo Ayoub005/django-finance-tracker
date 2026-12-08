@@ -63,11 +63,27 @@ class WebsiteTests(TestCase):
         for url in ("/dashboard/", "/vault/", "/settings/", "/login/", "/register/", "/recycle-bin/"):
             self.assertEqual(self.client.get(url).status_code, 404, url)
 
-    def test_github_failure_does_not_break_the_page(self):
+    def test_github_failure_still_shows_download_buttons(self):
         import requests
         with mock.patch.object(views.requests, "get", side_effect=requests.ConnectionError):
+            release = views.latest_release()
+            html = self.client.get("/download/").content.decode()
+        self.assertTrue(release["fallback"])
+        self.assertIn("releases/latest/download/FinanceTracker-Android.apk", html)
+        self.assertIn("releases/latest/download/FinanceTracker-Windows-Setup.exe", html)
+        self.assertNotIn("Coming soon", html)
+        self.assertNotIn("Version .", html)
+
+    def test_github_rate_limit_still_shows_download_buttons(self):
+        with mock.patch.object(views.requests, "get", return_value=mock.Mock(status_code=403)):
+            release = views.latest_release()
+        self.assertIn("FinanceTracker-macOS-Intel.dmg", release["assets"])
+
+    def test_no_release_yet_says_coming_soon(self):
+        with mock.patch.object(views.requests, "get", return_value=mock.Mock(status_code=404)):
             self.assertIsNone(views.latest_release())
-            self.assertEqual(self.client.get("/download/").status_code, 200)
+            html = self.client.get("/download/").content.decode()
+        self.assertEqual(html.count("Coming soon"), 4)
 
     def test_release_is_parsed_from_github(self):
         payload = {
