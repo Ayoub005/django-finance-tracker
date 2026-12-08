@@ -4,13 +4,14 @@ This repository is the **server** behind the Finance Tracker apps, and the **pub
 website** that introduces them.
 
 - **Website** (`website/`), in English, French, Chinese, Arabic and Darija:
-  - **Home**: interactive globe, scroll story of the app, live currency converter, FAQ
-  - **Live demo** (`/demo/`): the real desktop app running in the browser with example data
-  - **Engineering**: architecture, sync engine, data model, security, testing
-  - **About** and **Download** (links to the newest installers published by the
+  - **Home**: the app on a laptop and phone, currency ticker, feature tiles, a 95-second
+    tour video with subtitles in all 5 languages, globe + live currency converter, FAQ
+  - **Live demo** (`/demo/`): the real app running in the browser with example data
+  - **About** (short story, roadmap, your data, contact) and **Download** (links to the newest installers published by the
     [desktop app repo](https://github.com/Ayoub005/django-finance-tracker-exe)'s GitHub Releases)
-- **API** (`expenses/`): accounts, sign-up with email codes, and sync for the desktop app
-  (and the future Android and iPhone apps).
+- **API** (`expenses/`): accounts, sign-up with email codes, and sync for the desktop and
+  Android apps (and the future iPhone app).
+- **Contact**: WhatsApp, Instagram and email in every page footer, plus a WhatsApp button.
 - **Admin** (`/admin-control/`): for the site owner.
 
 ## Run locally
@@ -78,3 +79,9 @@ website/    public pages, styles, screenshots, fonts (self-hosted), live demo
 locale/     translations (source JSON + generated .po/.mo)
 scripts/    extract/build translations, update the live demo
 ```
+
+## Tour video
+
+`website/static/website/video/` holds `tour.mp4` (1920×1080, 30 fps, no voice) and one
+subtitle file per language (`tour.en.vtt`, `tour.fr.vtt`, `tour.zh.vtt`, `tour.ar.vtt`,
+`tour.ary.vtt`). The home page switches on the subtitles of the visitor's language.

@@ -5,48 +5,62 @@
 {% block description %}{% translate "Why Finance Tracker exists, who built it, what's coming next and how your data is handled." %}{% endblock %}
 
 {% block content %}
-<section class="page-hero">
-    <div class="wrap narrow">
-        <h1>{% translate "About Finance Tracker" %}</h1>
-        <p class="lead">{% translate "A personal project that grew into a full app: one place for spending in several currencies and for the money that moves between friends." %}</p>
+<section class="about-hero">
+    <div class="hx-bg" aria-hidden="true"><span class="hx-aurora a1"></span><span class="hx-grid"></span></div>
+    <div class="wrap about-hero-grid">
+        <div class="reveal">
+            <h1>{% translate "About Finance Tracker" %}</h1>
+            <p class="lead">{% translate "Living abroad, your money is never in one currency. Finance Tracker keeps all of it, and the money between friends, in one place." %}</p>
+        </div>
+        <div class="maker reveal">
+            <span class="maker-avatar" aria-hidden="true">A</span>
+            <p>{% translate "I'm Ayoub, a computer science student, and I built Finance Tracker to solve that for myself and the people around me. It started as a small website and is now an app for Windows, Mac and Android, with its own server keeping every device in sync." %}</p>
+        </div>
     </div>
 </section>
 
-<section class="prose-section">
-    <div class="wrap narrow prose">
-        <h2>{% translate "Why it exists" %}</h2>
-        <p>{% translate "Living abroad means your money is never in one place. Rent is paid in one currency, family sends money in another, and the flight home is priced in a third. Most budgeting apps assume a single bank and a single currency, and none of them remember that you paid for a friend's train ticket last week." %}</p>
-        <p>{% translate "I'm Ayoub, a computer science student, and I built Finance Tracker to solve that for myself and the people around me. It started as a small website and is now an app for Windows, Mac and Android, with its own server keeping every device in sync." %}</p>
-        <p><a href="{% url 'engineering' %}">{% translate "Read how it's built" %}</a></p>
-    </div>
-</section>
-
-<section class="prose-section">
-    <div class="wrap narrow prose">
-        <h2>{% translate "What's next" %}</h2>
-        <ul class="roadmap">
-            <li>{% blocktranslate trimmed %}<strong>An iPhone app</strong> using the same account, so every phone and computer always match.{% endblocktranslate %}</li>
-            <li>{% blocktranslate trimmed %}<strong>An AI assistant</strong> that answers questions such as “how much did I spend on food in October?” and spots unusual spending.{% endblocktranslate %}</li>
-            <li>{% blocktranslate trimmed %}<strong>Reminders</strong> before a Trust Vault agreement is due.{% endblocktranslate %}</li>
+<section class="about-section">
+    <div class="wrap">
+        <h2 class="reveal">{% translate "What's next" %}</h2>
+        <ul class="next-cards">
+            <li class="reveal">{% blocktranslate trimmed %}<strong>An iPhone app</strong> using the same account, so every phone and computer always match.{% endblocktranslate %}</li>
+            <li class="reveal">{% blocktranslate trimmed %}<strong>An AI assistant</strong> that answers questions such as “how much did I spend on food in October?” and spots unusual spending.{% endblocktranslate %}</li>
+            <li class="reveal">{% blocktranslate trimmed %}<strong>Reminders</strong> before a Trust Vault agreement is due.{% endblocktranslate %}</li>
         </ul>
     </div>
 </section>
 
-<section class="prose-section" id="privacy">
-    <div class="wrap narrow prose">
-        <h2>{% translate "Your data" %}</h2>
-        <ul>
-            <li>{% translate "Your expenses and agreements are stored on your own computer and on the Finance Tracker server, linked to your account. They are never sold or shared." %}</li>
-            <li>{% translate "No bank login is ever asked for. You enter what you spend yourself." %}</li>
-            <li>{% translate "Passwords are stored as salted hashes, and new accounts and password resets are confirmed with a code sent to your email." %}</li>
-            <li>{% translate "Signing out of the desktop app removes the local copy from that computer." %}</li>
-            <li>{% translate "The live demo runs only in your browser. Nothing you type there is sent anywhere." %}</li>
+<section class="about-section" id="privacy">
+    <div class="wrap">
+        <h2 class="reveal">{% translate "Your data" %}</h2>
+        <ul class="data-points">
+            <li class="reveal">{% translate "Your expenses and agreements are stored on your own computer and on the Finance Tracker server, linked to your account. They are never sold or shared." %}</li>
+            <li class="reveal">{% translate "No bank login is ever asked for. You enter what you spend yourself." %}</li>
+            <li class="reveal">{% translate "Passwords are stored as salted hashes, and new accounts and password resets are confirmed with a code sent to your email." %}</li>
+            <li class="reveal">{% translate "The live demo runs only in your browser. Nothing you type there is sent anywhere." %}</li>
         </ul>
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="wrap">
+        {% translate "Hi Ayoub, I have a question about Finance Tracker." as wa_text %}
+        <div class="contact-card reveal">
+            <div>
+                <h2>{% translate "Say hello" %}</h2>
+                <p>{% translate "Questions, ideas or a bug? I read every message." %}</p>
+            </div>
+            <div class="cta-row">
+                <a class="btn btn-primary btn-wa" href="https://wa.me/8619805425523?text={{ wa_text|urlencode }}" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="btn btn-ghost" href="https://www.instagram.com/ayb_n_05/" target="_blank" rel="noopener">Instagram</a>
+                <a class="btn btn-ghost" href="mailto:financetracker.security.auth@gmail.com">{% translate "Email" %}</a>
+            </div>
+        </div>
     </div>
 </section>
 
 <section class="download-band" aria-labelledby="about-download-title">
-    <div class="wrap download-band-inner">
+    <div class="wrap download-band-inner reveal">
         <div>
             <h2 id="about-download-title">{% translate "Try it yourself" %}</h2>
             <p>{% translate "Free for Windows, Mac and Android." %}</p>

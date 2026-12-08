@@ -123,37 +123,48 @@
         };
     })();
 
-    // ---------- Scroll story: the app window follows the text ----------
-    const story = $("[data-story]");
-    if (story && "IntersectionObserver" in window) {
-        const windowEl = $(".story-window", story);
-        const frames = $$("[data-frame]", story);
-        const steps = $$("[data-step]", story);
-        let current = null;
-
-        const activate = (step) => {
-            if (step === current) return;
-            current = step;
-            steps.forEach((s) => s.classList.toggle("is-active", s === step));
-            const name = step.dataset.step;
-            const [scale, ox, oy] = (step.dataset.focus || "1 50 50").split(" ").map(Number);
-            frames.forEach((f) => {
-                const on = f.dataset.frame === name;
-                f.classList.toggle("is-active", on);
-                f.style.transformOrigin = `${ox}% ${oy}%`;
-                f.style.transform = on ? `scale(${scale})` : "scale(1.04)";
+    // ---------- Command bar typing demo: plays (and replays) while visible ----------
+    if (demo && "IntersectionObserver" in window) {
+        let loop = null;
+        new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                clearInterval(loop);
+                if (e.isIntersecting) { commandDemo.play(); loop = setInterval(() => commandDemo.play(), 6500); }
+                else commandDemo.stop();
             });
-            const showCommand = name === "palette";
-            windowEl.classList.toggle("show-command", showCommand);
-            if (showCommand) commandDemo.play(); else commandDemo.stop();
-        };
-
-        const io = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => { if (entry.isIntersecting) activate(entry.target); });
-        }, { rootMargin: "-45% 0px -45% 0px" });
-        steps.forEach((s) => io.observe(s));
-        activate(steps[0]);
+        }, { threshold: 0.4 }).observe(demo);
     }
+
+    // ---------- Reveal on scroll ----------
+    const revealables = $$(".reveal");
+    if ("IntersectionObserver" in window && !reduceMotion) {
+        const seen = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (!e.isIntersecting) return;
+                e.target.classList.add("is-in");
+                seen.unobserve(e.target);
+            });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+        // small stagger for siblings that appear together
+        revealables.forEach((el) => {
+            const sibs = Array.from(el.parentElement.children).filter((c) => c.classList.contains("reveal"));
+            el.style.setProperty("--d", `${Math.min(sibs.indexOf(el), 6) * 0.07}s`);
+            seen.observe(el);
+        });
+    } else {
+        revealables.forEach((el) => el.classList.add("is-in"));
+    }
+
+    // ---------- Scroll progress + WhatsApp button appears after the first screen ----------
+    const progress = $("[data-progress]");
+    const wa = $("[data-wa-float]");
+    const onScroll = () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        if (progress) progress.style.setProperty("--p", max > 0 ? (scrollY / max).toFixed(4) : 0);
+        if (wa) wa.classList.toggle("is-shown", scrollY > innerHeight * 0.6);
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
 
     // ---------- Currency converter with live rates ----------
     const converter = $("[data-converter]");
@@ -184,12 +195,13 @@
                 resultsEl.appendChild(li);
             });
         };
+        const publish = () => document.dispatchEvent(new CustomEvent("ft:rates", { detail: rates }));
         amountEl.addEventListener("input", render);
         fromEl.addEventListener("change", render);
         render();
 
         const cached = (() => { try { return JSON.parse(sessionStorage.getItem("ft_rates") || "null"); } catch { return null; } })();
-        if (cached) { rates = { ...rates, ...cached }; render(); }
+        if (cached) { rates = { ...rates, ...cached }; render(); publish(); }
         else {
             const ctrl = new AbortController();
             setTimeout(() => ctrl.abort(), 5000);
@@ -200,6 +212,7 @@
                         CODES.forEach((c) => { if (data.rates[c]) rates[c] = data.rates[c]; });
                         try { sessionStorage.setItem("ft_rates", JSON.stringify(rates)); } catch { /* ignore */ }
                         render();
+                        publish();
                     }
                 })
                 .catch(() => { noteEl.textContent = noteEl.dataset.offline; });

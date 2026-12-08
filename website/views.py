@@ -4,9 +4,9 @@ import logging
 import requests
 from django.conf import settings
 from django.core.cache import cache
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import get_language, gettext_lazy as _
 
 logger = logging.getLogger(__name__)
 
@@ -113,15 +113,35 @@ def _downloads():
 CURRENCIES = ["CNY", "USD", "EUR", "MAD", "SGD", "GBP", "JPY", "TRY", "AED", "SAR", "CAD", "AUD", "CHF", "KRW"]
 
 
+# Subtitles of the tour video: (site language, file suffix, name shown in the player).
+VIDEO_TRACKS = [
+    ("en", "en", "English"),
+    ("fr", "fr", "Français"),
+    ("zh-hans", "zh", "中文"),
+    ("ar", "ar", "العربية"),
+    ("ary", "ary", "الدارجة"),
+]
+
+
+def _video_tracks(language):
+    """Subtitle tracks for the tour video; the visitor's language is switched on."""
+    return [
+        {"code": code, "name": name, "src": f"website/video/tour.{suffix}.vtt", "default": code == language}
+        for code, suffix, name in VIDEO_TRACKS
+    ]
+
+
 def home(request):
     release, platforms = _downloads()
     return render(request, "website/home.html", {
         "release": release, "platforms": platforms, "currencies": CURRENCIES, "page": "home",
+        "video_tracks": _video_tracks(get_language()),
     })
 
 
 def engineering(request):
-    return render(request, "website/engineering.html", {"page": "engineering"})
+    # The Engineering page was removed; old links land on the home page.
+    return redirect("home", permanent=True)
 
 
 def about(request):

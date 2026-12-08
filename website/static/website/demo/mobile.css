@@ -206,3 +206,8 @@ html.mobile-ui #top-filters-container { width: 100% !important; margin-top: 0 !i
    "clip" hides sideways overflow the same way without creating a scroll box. */
 html.mobile-ui, html.mobile-ui body,
 html.phone-os, html.phone-os body { overflow-x: visible; overflow-x: clip !important; }
+
+/* Stat cards: keep the currency sign on the same line as the amount,
+   and let the third card use the full width instead of sitting alone. */
+html.mobile-ui #metric-cards-grid p.text-3xl { font-size: clamp(1.25rem, 5.6vw, 1.6rem) !important; white-space: nowrap; }
+html.mobile-ui #metric-cards-grid > :nth-child(3) { grid-column: 1 / -1; }
