@@ -200,3 +200,9 @@ html.phone-os #win-min-btn, html.phone-os #win-max-btn, html.phone-os #win-close
 html.mobile-ui main [id^="tab-"] > div.md\:flex-row:first-of-type,
 html.mobile-ui main [id^="tab-"] > div:first-child.md\:flex-row { flex-direction: column !important; align-items: stretch !important; }
 html.mobile-ui #top-filters-container { width: 100% !important; margin-top: 0 !important; }
+
+/* Touch scrolling: the base style sets overflow-x: hidden on both <html> and <body>,
+   which turns <body> into its own scroll box and stops finger scrolling on phones.
+   "clip" hides sideways overflow the same way without creating a scroll box. */
+html.mobile-ui, html.mobile-ui body,
+html.phone-os, html.phone-os body { overflow-x: visible; overflow-x: clip !important; }
