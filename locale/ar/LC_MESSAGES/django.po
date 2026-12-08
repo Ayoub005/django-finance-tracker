@@ -17,25 +17,11 @@ msgstr ""
 "لماذا وُجد Finance Tracker، ومن صنعه، وما القادم، وكيف تُعامَل بياناتك."
 
 msgid ""
-"A personal project that grew into a full app: one place for spending in "
-"several currencies and for the money that moves between friends."
+"Living abroad, your money is never in one currency. Finance Tracker keeps "
+"all of it, and the money between friends, in one place."
 msgstr ""
-"مشروع شخصي تحوّل إلى تطبيق متكامل: مكان واحد لمصاريفك بعدة عملات وللأموال "
-"التي تتنقل بين الأصدقاء."
-
-msgid "Why it exists"
-msgstr "لماذا وُجد"
-
-msgid ""
-"Living abroad means your money is never in one place. Rent is paid in one "
-"currency, family sends money in another, and the flight home is priced in a "
-"third. Most budgeting apps assume a single bank and a single currency, and "
-"none of them remember that you paid for a friend's train ticket last week."
-msgstr ""
-"العيش في الخارج يعني أن أموالك ليست في مكان واحد أبدًا. تدفع الإيجار بعملة، "
-"وترسل لك العائلة المال بعملة أخرى، وتذكرة العودة مسعّرة بعملة ثالثة. معظم "
-"تطبيقات الميزانية تفترض بنكًا واحدًا وعملة واحدة، ولا يتذكر أيٌّ منها أنك "
-"دفعت ثمن تذكرة قطار صديقك الأسبوع الماضي."
+"حين تعيش في الخارج، لا تكون أموالك بعملة واحدة أبدًا. يجمع Finance Tracker "
+"كل شيء، ومعه الأموال بين الأصدقاء، في مكان واحد."
 
 msgid ""
 "I'm Ayoub, a computer science student, and I built Finance Tracker to solve "
@@ -46,9 +32,6 @@ msgstr ""
 "أنا أيوب، طالب في علوم الحاسوب، وقد صنعت Finance Tracker لأحلّ هذه المشكلة "
 "لنفسي وللمحيطين بي. بدأ موقعًا صغيرًا، وأصبح اليوم تطبيقًا على Windows وMac "
 "وAndroid، مع خادم خاص يُبقي جميع الأجهزة متزامنة."
-
-msgid "Read how it's built"
-msgstr "اقرأ كيف بُني"
 
 msgid "What's next"
 msgstr "ما القادم"
@@ -92,13 +75,21 @@ msgstr ""
 "وإعادة تعيين كلمة المرور برمز يُرسل إلى بريدك الإلكتروني."
 
 msgid ""
-"Signing out of the desktop app removes the local copy from that computer."
-msgstr "تسجيل الخروج من تطبيق سطح المكتب يحذف النسخة المحلية من ذلك الحاسوب."
-
-msgid ""
 "The live demo runs only in your browser. Nothing you type there is sent "
 "anywhere."
 msgstr "يعمل العرض المباشر داخل متصفحك فقط. لا يُرسَل أي شيء تكتبه فيه."
+
+msgid "Hi Ayoub, I have a question about Finance Tracker."
+msgstr "مرحبًا أيوب، لدي سؤال عن Finance Tracker."
+
+msgid "Say hello"
+msgstr "تواصل معي"
+
+msgid "Questions, ideas or a bug? I read every message."
+msgstr "سؤال أو فكرة أو خلل؟ أقرأ كل رسالة."
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
 
 msgid "Try it yourself"
 msgstr "جرّبه بنفسك"
@@ -142,11 +133,11 @@ msgstr "القائمة"
 msgid "Features"
 msgstr "المزايا"
 
+msgid "Watch the video"
+msgstr "شاهد الفيديو"
+
 msgid "Live demo"
 msgstr "عرض مباشر"
-
-msgid "Engineering"
-msgstr "الهندسة"
 
 msgid "About"
 msgstr "حول"
@@ -166,11 +157,14 @@ msgstr "المنتج"
 msgid "Questions"
 msgstr "أسئلة"
 
-msgid "Project"
-msgstr "المشروع"
+msgid "Contact"
+msgstr "تواصل"
 
 msgid "Built by Ayoub."
 msgstr "من صنع أيوب."
+
+msgid "Questions? Chat on WhatsApp"
+msgstr "لديك سؤال؟ راسلني على WhatsApp"
 
 msgid "Live demo — Finance Tracker"
 msgstr "عرض مباشر — Finance Tracker"
@@ -343,317 +337,8 @@ msgstr ""
 "يستخدم تطبيق Android الحساب نفسه الذي يستخدمه تطبيق الحاسوب، فكل ما تسجّله "
 "في أحدهما يظهر في الآخر. نسخة iPhone قيد التخطيط."
 
-msgid "Engineering — how Finance Tracker is built"
-msgstr "الهندسة — كيف بُني Finance Tracker"
-
-msgid ""
-"Architecture, offline-first sync engine, data model, security and testing of"
-" Finance Tracker: a Tauri desktop app and a Django REST server."
-msgstr ""
-"البنية، ومحرك المزامنة الذي يعمل دون اتصال أولًا، ونموذج البيانات، والأمان "
-"والاختبارات في Finance Tracker: تطبيق سطح مكتب بـ Tauri وخادم Django REST."
-
-msgid "How Finance Tracker is built"
-msgstr "كيف بُني Finance Tracker"
-
-msgid ""
-"Two codebases that behave as one product: an offline-first desktop app and a"
-" REST server that keeps every device in sync."
-msgstr ""
-"قاعدتا شيفرة تعملان كمنتج واحد: تطبيق سطح مكتب يعمل دون اتصال أولًا، وخادم "
-"REST يُبقي كل الأجهزة متزامنة."
-
-msgid "lines in the desktop app"
-msgstr "سطر في تطبيق سطح المكتب"
-
-msgid "automated tests"
-msgstr "اختبارًا آليًا"
-
-msgid "phrases translated into each of 5 languages"
-msgstr "عبارة مترجمة إلى كل لغة من اللغات الخمس"
-
-msgid "REST endpoints"
-msgstr "نقطة اتصال REST"
-
-msgid "Architecture"
-msgstr "البنية"
-
-msgid ""
-"The desktop app never needs the server to work. The server is the meeting "
-"point that keeps computers in agreement."
-msgstr ""
-"لا يحتاج تطبيق سطح المكتب إلى الخادم ليعمل. الخادم هو نقطة الالتقاء التي "
-"تُبقي الحواسيب متوافقة."
-
-msgid "Desktop app"
-msgstr "تطبيق سطح المكتب"
-
-msgid "Windows and macOS"
-msgstr "Windows وmacOS"
-
-msgid "native shell"
-msgstr "غلاف أصلي"
-
-msgid "HTML, Tailwind and JavaScript interface"
-msgstr "واجهة بـ HTML وTailwind وJavaScript"
-
-msgid "local database"
-msgstr "قاعدة بيانات محلية"
-
-msgid ""
-"The same interface code, with an in-memory database and a simulated server, "
-"running on this website."
-msgstr ""
-"شيفرة الواجهة نفسها، مع قاعدة بيانات في الذاكرة وخادم محاكى، تعمل على هذا "
-"الموقع."
-
-msgid "Token auth"
-msgstr "مصادقة بالرمز"
-
-msgid "Server"
-msgstr "الخادم"
-
-msgid "Hosted on Render"
-msgstr "مستضاف على Render"
-
-msgid "Accounts, sync API, this website"
-msgstr "الحسابات، وواجهة المزامنة، وهذا الموقع"
-
-msgid "Receipt photos"
-msgstr "صور الإيصالات"
-
-msgid "Email codes"
-msgstr "رموز البريد الإلكتروني"
-
-msgid "Daily rates"
-msgstr "أسعار يومية"
-
-msgid "The offline-first sync engine"
-msgstr "محرك المزامنة الذي يعمل دون اتصال أولًا"
-
-msgid ""
-"Every change is written to SQLite first and tagged with a sync state. The "
-"interface never waits for the network."
-msgstr ""
-"يُكتب كل تغيير في SQLite أولًا ويُوسم بحالة مزامنة. لا تنتظر الواجهة الشبكة "
-"أبدًا."
-
-msgid ""
-"Sync states: a row starts as pending and returns to synced once the server "
-"confirms it"
-msgstr ""
-"حالات المزامنة: يبدأ السطر معلّقًا ويعود إلى «متزامن» حين يؤكده الخادم"
-
-msgid "matches the server"
-msgstr "مطابق للخادم"
-
-msgid "added offline"
-msgstr "أُضيف دون اتصال"
-
-msgid "moved to recycle bin"
-msgstr "نُقل إلى سلة المحذوفات"
-
-msgid "brought back"
-msgstr "استُعيد"
-
-msgid "deleted forever"
-msgstr "حُذف نهائيًا"
-
-msgid "Push"
-msgstr "الإرسال"
-
-msgid ""
-"Pending rows are sent in order: POST for new rows, PATCH for recycle-bin "
-"moves, DELETE for permanent deletes. Each success marks the row synced."
-msgstr ""
-"تُرسل الأسطر المعلّقة بالترتيب: POST للجديدة، وPATCH للنقل من سلة المحذوفات "
-"وإليها، وDELETE للحذف النهائي. كل نجاح يجعل السطر متزامنًا."
-
-msgid "Settings"
-msgstr "الإعدادات"
-
-msgid ""
-"Categories, currencies, budget and recurring bills travel as one JSON "
-"document, merged on the server."
-msgstr ""
-"تنتقل الفئات والعملات والميزانية والفواتير المتكررة في مستند JSON واحد يُدمج"
-" على الخادم."
-
-msgid "Pull"
-msgstr "الجلب"
-
-msgid ""
-"The full list is downloaded with <code>?include_deleted=1</code>, so deletes"
-" and restores made elsewhere arrive too."
-msgstr ""
-"تُنزَّل القائمة كاملة مع <code>?include_deleted=1</code>، فتصل أيضًا عمليات "
-"الحذف والاستعادة التي تمّت في مكان آخر."
-
-msgid "Reconcile"
-msgstr "المطابقة"
-
-msgid ""
-"Server rows overwrite local rows only when the local row has no unsent "
-"change. Rows deleted on the server are removed locally."
-msgstr ""
-"لا تستبدل أسطر الخادم الأسطر المحلية إلا إذا لم يكن للسطر المحلي تغيير غير "
-"مُرسل. والأسطر المحذوفة على الخادم تُزال محليًا."
-
-msgid ""
-"Sync runs every 15 seconds, when the window gets focus and when the "
-"connection comes back. Rows created offline keep a temporary id; once "
-"uploaded they are matched by their server id, so a delete made with the old "
-"id still reaches the server."
-msgstr ""
-"تعمل المزامنة كل 15 ثانية، وعند عودة التركيز إلى النافذة، وعند عودة الاتصال."
-" تحتفظ الأسطر المُنشأة دون اتصال بمعرّف مؤقت؛ وبعد رفعها تُطابَق بمعرّف "
-"الخادم، فيصل الحذف المنفَّذ بالمعرّف القديم إلى الخادم أيضًا."
-
-msgid "Data model"
-msgstr "نموذج البيانات"
-
-msgid ""
-"Amounts keep their original currency and a converted value in yuan, so "
-"totals can be shown in any currency without losing what was actually paid."
-msgstr ""
-"تحتفظ المبالغ بعملتها الأصلية وبقيمة محوّلة إلى اليوان، فتظهر المجاميع بأي "
-"عملة دون فقدان ما دُفع فعلًا."
-
-msgid "Security"
-msgstr "الأمان"
-
-msgid "A money app is only useful if people trust it."
-msgstr "تطبيق المال لا ينفع إلا إذا وثق به الناس."
-
-msgid "Token authentication; tokens are revoked when a password changes"
-msgstr "مصادقة بالرموز؛ وتُلغى الرموز عند تغيير كلمة المرور"
-
-msgid ""
-"Every API query is scoped to its owner, including links between ledgers and "
-"contacts"
-msgstr ""
-"كل استعلام في الواجهة البرمجية مقصور على صاحبه، بما في ذلك الروابط بين "
-"الاتفاقات وجهات الاتصال"
-
-msgid ""
-"Email codes expire after 10 minutes and lock after 5 wrong tries; sign-up "
-"and reset are rate-limited"
-msgstr ""
-"تنتهي رموز البريد بعد 10 دقائق وتُقفل بعد 5 محاولات خاطئة؛ والتسجيل وإعادة "
-"التعيين محدودا المعدّل"
-
-msgid "Django's password validators on every password change"
-msgstr "مدقّقات كلمات المرور في Django عند كل تغيير لكلمة المرور"
-
-msgid ""
-"All user text is escaped before it is shown, in the app and on the website"
-msgstr "يُهرَّب كل نص يكتبه المستخدم قبل عرضه، في التطبيق وعلى الموقع"
-
-msgid "Secrets live in environment variables, never in the code"
-msgstr "تعيش الأسرار في متغيرات البيئة، ولا تُكتب في الشيفرة أبدًا"
-
-msgid ""
-"Fonts and libraries ship with the app; nothing is loaded from third-party "
-"sites"
-msgstr "تأتي الخطوط والمكتبات مع التطبيق؛ لا يُحمَّل شيء من مواقع خارجية"
-
-msgid "Testing and delivery"
-msgstr "الاختبار والتسليم"
-
-msgid "Write"
-msgstr "الكتابة"
-
-msgid "Change the desktop app or the server on a branch."
-msgstr "تعديل تطبيق سطح المكتب أو الخادم على فرع مستقل."
-
-msgid "Test"
-msgstr "الاختبار"
-
-msgid ""
-"29 Django tests cover the API, permissions, website and translations; 13 "
-"database tests run the sync rules against real SQLite."
-msgstr ""
-"29 اختبارًا في Django تغطي الواجهة البرمجية والصلاحيات والموقع والترجمات؛ "
-"و13 اختبارًا لقاعدة البيانات تُشغّل قواعد المزامنة على SQLite حقيقية."
-
-msgid "Build"
-msgstr "البناء"
-
-msgid ""
-"GitHub Actions builds the Windows installer and both Mac versions on every "
-"push to main."
-msgstr "يبني GitHub Actions مثبّت Windows ونسختي Mac عند كل دفع إلى main."
-
-msgid "Release"
-msgstr "الإصدار"
-
-msgid ""
-"One click publishes a GitHub Release; this website's Download page picks it "
-"up automatically."
-msgstr ""
-"نقرة واحدة تنشر إصدارًا على GitHub؛ وتلتقطه صفحة التنزيل في هذا الموقع "
-"تلقائيًا."
-
-msgid "Deploy"
-msgstr "النشر"
-
-msgid ""
-"Merging into main redeploys the server on Render, migrating the database on "
-"the way."
-msgstr ""
-"الدمج في main يعيد نشر الخادم على Render، مع ترحيل قاعدة البيانات في الطريق."
-
-msgid "Decisions worth explaining"
-msgstr "قرارات تستحق الشرح"
-
-msgid "Why a desktop app and not only a website?"
-msgstr "لماذا تطبيق لسطح المكتب وليس موقعًا فقط؟"
-
-msgid ""
-"Spending happens in places with bad connections. A local database makes "
-"logging instant and offline, and the server only has to reconcile."
-msgstr ""
-"كثيرًا ما يحدث الإنفاق في أماكن ضعيفة الاتصال. قاعدة البيانات المحلية تجعل "
-"التسجيل فوريًا ويعمل دون اتصال، ولا يبقى على الخادم إلا المطابقة."
-
-msgid "Why Tauri instead of Electron?"
-msgstr "لماذا Tauri وليس Electron؟"
-
-msgid ""
-"Tauri uses the system's own web view and a small Rust core, so the installer"
-" is a fraction of an Electron app's size and uses far less memory."
-msgstr ""
-"يستخدم Tauri محرك الويب الخاص بالنظام ونواة صغيرة بلغة Rust، فيكون حجم "
-"المثبّت جزءًا صغيرًا من حجم تطبيق Electron ويستهلك ذاكرة أقل بكثير."
-
-msgid "Why soft deletes?"
-msgstr "لماذا الحذف المرن؟"
-
-msgid ""
-"A recycle bin needs deleted rows to survive, and sync needs them to be "
-"visible, so devices can learn about a delete instead of guessing."
-msgstr ""
-"تحتاج سلة المحذوفات إلى بقاء الأسطر المحذوفة، وتحتاج المزامنة إلى رؤيتها، كي"
-" تعرف الأجهزة بالحذف بدل أن تخمّنه."
-
-msgid "Why self-host fonts and libraries?"
-msgstr "لماذا استضافة الخطوط والمكتبات ذاتيًا؟"
-
-msgid ""
-"Many users are in mainland China, where common CDNs are blocked. Shipping "
-"everything keeps the app and site identical everywhere."
-msgstr ""
-"كثير من المستخدمين في البر الرئيسي الصيني، حيث تُحجب شبكات CDN الشائعة. شحن "
-"كل شيء مع التطبيق يُبقي التطبيق والموقع متطابقين في كل مكان."
-
-msgid "See it running"
-msgstr "شاهده وهو يعمل"
-
-msgid "The live demo runs the real interface code in your browser."
-msgstr "يشغّل العرض المباشر شيفرة الواجهة الحقيقية في متصفحك."
-
-msgid "Source on GitHub"
-msgstr "الشيفرة المصدرية على GitHub"
+msgid "New: the Android app is here"
+msgstr "جديد: تطبيق Android متوفر الآن"
 
 msgid "Know where every yuan, dirham and euro goes."
 msgstr "اعرف أين يذهب كل يوان ودرهم ويورو."
@@ -668,9 +353,6 @@ msgstr ""
 "من عملة. سجّل مصروفًا في ثانيتين، وتابع ما يدين لك به أصدقاؤك، والتزم "
 "بميزانيتك، حتى دون إنترنت."
 
-msgid "Try it in your browser"
-msgstr "جرّبه في متصفحك"
-
 msgid "Download for Windows"
 msgstr "نزّل لـ Windows"
 
@@ -683,28 +365,14 @@ msgstr "نزّل لـ Android"
 msgid "Download free"
 msgstr "نزّل مجانًا"
 
-msgid "Free for Windows, Mac and Android. The browser demo needs no sign-up."
-msgstr "مجاني على Windows وMac وAndroid. العرض في المتصفح لا يحتاج إلى تسجيل."
+msgid "Windows, Mac and Android"
+msgstr "Windows وMac وAndroid"
 
-msgid ""
-"A spinning globe with payments flying between Qingdao, Casablanca, Paris, "
-"Dubai, Singapore and other cities, each shown in its own currency"
-msgstr ""
-"كرة أرضية تدور، تتنقل فيها المدفوعات بين تشينغداو والدار البيضاء وباريس ودبي"
-" وسنغافورة ومدن أخرى، كلٌّ بعملته"
+msgid "No ads"
+msgstr "بلا إعلانات"
 
-msgid "Drag the globe to spin it"
-msgstr "اسحب الكرة الأرضية لتدويرها"
-
-msgid "Use it in your language"
-msgstr "استخدمه بلغتك"
-
-msgid "Everything in one window"
-msgstr "كل شيء في نافذة واحدة"
-
-msgid ""
-"Scroll through the app. These are real screens, filled with example data."
-msgstr "مرّر عبر التطبيق. هذه شاشات حقيقية مملوءة ببيانات تجريبية."
+msgid "Works offline"
+msgstr "يعمل دون اتصال"
 
 msgid "Food & Dining"
 msgstr "الطعام والمطاعم"
@@ -712,9 +380,35 @@ msgstr "الطعام والمطاعم"
 msgid "WeChat Pay, today"
 msgstr "WeChat Pay، اليوم"
 
-msgid ""
-"Dashboard with monthly totals, change versus last month and the budget bar"
-msgstr "لوحة التحكم مع مجاميع الشهر والمقارنة بالشهر الماضي وشريط الميزانية"
+msgid "Synced to your phone"
+msgstr "تمت المزامنة مع هاتفك"
+
+msgid "Flight ticket home, due 20 Dec"
+msgstr "تذكرة العودة إلى الوطن، تُستحق في 20 ديسمبر"
+
+msgid "Example exchange rates"
+msgstr "أمثلة على أسعار الصرف"
+
+msgid "Finance Tracker in numbers"
+msgstr "Finance Tracker بالأرقام"
+
+msgid "currencies"
+msgstr "عملة"
+
+msgid "languages"
+msgstr "لغات"
+
+msgid "platforms"
+msgstr "منصات"
+
+msgid "ads, ever"
+msgstr "إعلانات، أبدًا"
+
+msgid "Everything in one window"
+msgstr "كل شيء في نافذة واحدة"
+
+msgid "Real screens from the app, filled with example data."
+msgstr "شاشات حقيقية من التطبيق، مملوءة ببيانات تجريبية."
 
 msgid "Your month at a glance"
 msgstr "شهرك في لمحة"
@@ -726,8 +420,9 @@ msgstr ""
 "إجمالي الإنفاق والمتوسط اليومي والفئة الأعلى، كلٌّ مقارنًا بالشهر الماضي. "
 "ويخبرك شريط الميزانية بكم يمكنك أن تنفق بعد في اليوم."
 
-msgid "Command bar with the text new 45 food wechat"
-msgstr "شريط الأوامر وفيه النص new 45 food wechat"
+msgid ""
+"Dashboard with monthly totals, change versus last month and the budget bar"
+msgstr "لوحة التحكم مع مجاميع الشهر والمقارنة بالشهر الماضي وشريط الميزانية"
 
 msgid "Log it before you forget"
 msgstr "سجّله قبل أن تنسى"
@@ -739,9 +434,6 @@ msgstr ""
 "اضغط <kbd>Ctrl</kbd> + <kbd>K</kbd> واكتب <code>new 45 food wechat</code>. "
 "يُحفظ المصروف قبل أن تغادر المتجر."
 
-msgid "Trust Vault with money owed to you, money you owe and the net balance"
-msgstr "خزنة الديون مع ما يدين لك به الآخرون وما تدين به والرصيد الصافي"
-
 msgid "Remember who owes whom"
 msgstr "تذكّر من يدين لمن"
 
@@ -752,9 +444,23 @@ msgstr ""
 "تحفظ خزنة الديون كل قرض بين الأصدقاء، مع تواريخ الاستحقاق والسداد الجزئي "
 "وتنبيه عند التأخر."
 
-msgid ""
-"List of transactions with categories, notes, amounts and payment methods"
-msgstr "قائمة المعاملات مع الفئات والملاحظات والمبالغ وطرق الدفع"
+msgid "Example Trust Vault entries"
+msgstr "أمثلة من خزنة الديون"
+
+msgid "Shared apartment deposit"
+msgstr "تأمين الشقة المشتركة"
+
+msgid "Concert ticket"
+msgstr "تذكرة حفل"
+
+msgid "Net, in your favour"
+msgstr "الصافي لصالحك"
+
+msgid "In your pocket too"
+msgstr "في جيبك أيضًا"
+
+msgid "Trust Vault with money owed to you, money you owe and the net balance"
+msgstr "خزنة الديون مع ما يدين لك به الآخرون وما تدين به والرصيد الصافي"
 
 msgid "Every payment, searchable"
 msgstr "كل دفعة، يمكن العثور عليها"
@@ -766,8 +472,9 @@ msgstr ""
 "الفئة والملاحظة والمشروع وطريقة الدفع لكل دفعة: WeChat Pay أو Alipay أو "
 "بطاقة أو نقدًا. وأرفق صورة الإيصال أيضًا."
 
-msgid "Export Studio with PDF, Excel, CSV and JSON options"
-msgstr "استوديو التصدير مع خيارات PDF وExcel وCSV وJSON"
+msgid ""
+"List of transactions with categories, notes, amounts and payment methods"
+msgstr "قائمة المعاملات مع الفئات والملاحظات والمبالغ وطرق الدفع"
 
 msgid "Reports you can hand in"
 msgstr "تقارير يمكنك تقديمها"
@@ -779,21 +486,8 @@ msgstr ""
 "اختر أي تواريخ واحصل على كشف PDF أنيق، أو مصنّف Excel، أو ملف CSV، أو نسخة "
 "احتياطية JSON تستعيدها لاحقًا."
 
-msgid "Settings with language, currency, budget, stealth mode and categories"
-msgstr "الإعدادات مع اللغة والعملة والميزانية ووضع الخصوصية والفئات"
-
-msgid "Make it yours"
-msgstr "اجعله على مقاسك"
-
-msgid ""
-"Your own categories and colours, 14 currencies, a monthly budget, bills that"
-" log themselves and a PIN lock."
-msgstr ""
-"فئاتك وألوانك الخاصة، و14 عملة، وميزانية شهرية، وفواتير تُسجَّل وحدها، وقفل "
-"برمز PIN."
-
-msgid "The dashboard in Arabic, laid out right to left"
-msgstr "لوحة التحكم بالعربية، من اليمين إلى اليسار"
+msgid "Export Studio with PDF, Excel, CSV and JSON options"
+msgstr "استوديو التصدير مع خيارات PDF وExcel وCSV وJSON"
 
 msgid "Right to left, done right"
 msgstr "من اليمين إلى اليسار، كما يجب"
@@ -805,116 +499,8 @@ msgstr ""
 "انتقل إلى العربية أو الدارجة وتنقلب الواجهة كلها، من القوائم إلى الرسوم "
 "البيانية."
 
-msgid "Live, in your browser"
-msgstr "مباشرة، في متصفحك"
-
-msgid "Don't take our word for it"
-msgstr "لا تكتفِ بكلامنا"
-
-msgid ""
-"Open the real app right here, filled with a semester of example spending. "
-"Add expenses, lend money to Yasmine, export a PDF. Nothing to install, no "
-"account."
-msgstr ""
-"افتح التطبيق الحقيقي هنا، مملوءًا بفصل دراسي كامل من المصاريف التجريبية. أضف"
-" مصاريف، وأقرض ياسمين مالًا، وصدّر ملف PDF. لا شيء لتثبيته، ولا حساب."
-
-msgid "Made for life between currencies"
-msgstr "مصمَّم لحياة بين عدة عملات"
-
-msgid ""
-"Pay rent in yuan, get money from home in dirhams, buy a flight in euros. "
-"Each expense keeps its own currency, and the whole app can show totals in "
-"whichever one you choose."
-msgstr ""
-"ادفع الإيجار باليوان، واستلم المال من الأهل بالدرهم، واشترِ تذكرة طيران "
-"باليورو. يحتفظ كل مصروف بعملته، ويمكن للتطبيق كله عرض المجاميع بالعملة التي "
-"تختارها."
-
-msgid "Currency converter"
-msgstr "محوّل العملات"
-
-msgid "Amount"
-msgstr "المبلغ"
-
-msgid "Currency"
-msgstr "العملة"
-
-msgid "Live rates, updated today."
-msgstr "أسعار مباشرة، محدَّثة اليوم."
-
-msgid "Example rates. Live rates could not be loaded."
-msgstr "أسعار تجريبية. تعذّر تحميل الأسعار المباشرة."
-
-msgid "Example Trust Vault entries"
-msgstr "أمثلة من خزنة الديون"
-
-msgid "Trust Vault"
-msgstr "خزنة الديون"
-
-msgid "Flight ticket home, due 20 Dec"
-msgstr "تذكرة العودة إلى الوطن، تُستحق في 20 ديسمبر"
-
-msgid "Shared apartment deposit"
-msgstr "تأمين الشقة المشتركة"
-
-msgid "Concert ticket"
-msgstr "تذكرة حفل"
-
-msgid "Net, in your favour"
-msgstr "الصافي لصالحك"
-
-msgid "How it works"
-msgstr "كيف يعمل"
-
-msgid ""
-"Your data is saved on your computer first and kept in sync with your account"
-" in the background."
-msgstr "تُحفظ بياناتك على حاسوبك أولًا، ثم تُزامَن مع حسابك في الخلفية."
-
-msgid "Install and sign up"
-msgstr "ثبّت وسجّل"
-
-msgid ""
-"Download the app, create an account and confirm it with the 6-digit code we "
-"email you."
-msgstr ""
-"نزّل التطبيق، وأنشئ حسابًا، وأكّده بالرمز المكوّن من 6 أرقام الذي نرسله إلى "
-"بريدك."
-
-msgid "Log anything, anywhere"
-msgstr "سجّل أي شيء، في أي مكان"
-
-msgid ""
-"No connection on the train? Keep logging. Everything is saved on your "
-"computer straight away."
-msgstr "لا اتصال في القطار؟ واصل التسجيل. يُحفظ كل شيء على حاسوبك فورًا."
-
-msgid "It syncs by itself"
-msgstr "يتزامن وحده"
-
-msgid ""
-"Back online, your changes upload quietly in the background. A badge shows "
-"when everything is up to date."
-msgstr ""
-"عند عودة الاتصال، تُرفع تغييراتك بهدوء في الخلفية. وتُظهر شارة متى أصبح كل "
-"شيء محدَّثًا."
-
-msgid "Pick up on any computer"
-msgstr "تابع على أي حاسوب"
-
-msgid ""
-"Sign in on another Windows PC or Mac and your expenses, agreements and "
-"settings are already there."
-msgstr ""
-"سجّل الدخول على حاسوب Windows أو Mac آخر، وستجد مصاريفك واتفاقاتك وإعداداتك "
-"هناك."
-
-msgid "The dashboard in the light theme"
-msgstr "لوحة التحكم بالمظهر الفاتح"
-
-msgid "The small things that add up"
-msgstr "تفاصيل صغيرة تصنع الفرق"
+msgid "The dashboard in Arabic, laid out right to left"
+msgstr "لوحة التحكم بالعربية، من اليمين إلى اليسار"
 
 msgid "Budget with a safe daily amount"
 msgstr "ميزانية بمبلغ يومي آمن"
@@ -955,6 +541,108 @@ msgstr "فاتح وداكن"
 
 msgid "Two themes that follow you between computers."
 msgstr "مظهران يرافقانك من حاسوب إلى آخر."
+
+msgid "Learn it in two minutes"
+msgstr "تعلّمه في دقيقتين"
+
+msgid "A short tour of every feature, with subtitles in your language."
+msgstr "جولة قصيرة في كل الميزات، مع ترجمة بلغتك."
+
+msgid "Made for life between currencies"
+msgstr "مصمَّم لحياة بين عدة عملات"
+
+msgid ""
+"Pay rent in yuan, get money from home in dirhams, buy a flight in euros. "
+"Each expense keeps its own currency, and the whole app can show totals in "
+"whichever one you choose."
+msgstr ""
+"ادفع الإيجار باليوان، واستلم المال من الأهل بالدرهم، واشترِ تذكرة طيران "
+"باليورو. يحتفظ كل مصروف بعملته، ويمكن للتطبيق كله عرض المجاميع بالعملة التي "
+"تختارها."
+
+msgid "Currency converter"
+msgstr "محوّل العملات"
+
+msgid "Amount"
+msgstr "المبلغ"
+
+msgid "Currency"
+msgstr "العملة"
+
+msgid "Live rates, updated today."
+msgstr "أسعار مباشرة، محدَّثة اليوم."
+
+msgid "Example rates. Live rates could not be loaded."
+msgstr "أسعار تجريبية. تعذّر تحميل الأسعار المباشرة."
+
+msgid ""
+"A spinning globe with payments flying between Qingdao, Casablanca, Paris, "
+"Dubai, Singapore and other cities, each shown in its own currency"
+msgstr ""
+"كرة أرضية تدور، تتنقل فيها المدفوعات بين تشينغداو والدار البيضاء وباريس ودبي"
+" وسنغافورة ومدن أخرى، كلٌّ بعملته"
+
+msgid "Live, in your browser"
+msgstr "مباشرة، في متصفحك"
+
+msgid "Don't take our word for it"
+msgstr "لا تكتفِ بكلامنا"
+
+msgid ""
+"Open the real app right here, filled with a semester of example spending. "
+"Add expenses, lend money to Yasmine, export a PDF. Nothing to install, no "
+"account."
+msgstr ""
+"افتح التطبيق الحقيقي هنا، مملوءًا بفصل دراسي كامل من المصاريف التجريبية. أضف"
+" مصاريف، وأقرض ياسمين مالًا، وصدّر ملف PDF. لا شيء لتثبيته، ولا حساب."
+
+msgid "How it works"
+msgstr "كيف يعمل"
+
+msgid ""
+"Your data is saved on your device first and kept in sync with your account "
+"in the background."
+msgstr "تُحفظ بياناتك أولًا على جهازك، وتبقى متزامنة مع حسابك في الخلفية."
+
+msgid "Install and sign up"
+msgstr "ثبّت وسجّل"
+
+msgid ""
+"Download the app, create an account and confirm it with the 6-digit code we "
+"email you."
+msgstr ""
+"نزّل التطبيق، وأنشئ حسابًا، وأكّده بالرمز المكوّن من 6 أرقام الذي نرسله إلى "
+"بريدك."
+
+msgid "Log anything, anywhere"
+msgstr "سجّل أي شيء، في أي مكان"
+
+msgid ""
+"No connection on the train? Keep logging. Everything is saved on your device"
+" straight away."
+msgstr "لا يوجد اتصال في القطار؟ واصل التسجيل. يُحفظ كل شيء على جهازك فورًا."
+
+msgid "It syncs by itself"
+msgstr "يتزامن وحده"
+
+msgid ""
+"Back online, your changes upload quietly in the background. A badge shows "
+"when everything is up to date."
+msgstr ""
+"عند عودة الاتصال، تُرفع تغييراتك بهدوء في الخلفية. وتُظهر شارة متى أصبح كل "
+"شيء محدَّثًا."
+
+msgid "Pick up on any device"
+msgstr "تابع من أي جهاز"
+
+msgid ""
+"Sign in on your phone or another computer and your expenses, agreements and "
+"settings are already there."
+msgstr ""
+"سجّل الدخول على هاتفك أو حاسوب آخر، وستجد مصاريفك واتفاقاتك وإعداداتك هناك."
+
+msgid "Something else? Ask me directly."
+msgstr "شيء آخر؟ اسألني مباشرة."
 
 msgid "Is it really free?"
 msgstr "هل هو مجاني فعلًا؟"

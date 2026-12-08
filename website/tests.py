@@ -110,7 +110,7 @@ class LanguageAndPagesTests(TestCase):
 
     def test_every_page_in_every_language(self):
         for prefix in ("", "/fr", "/zh-hans", "/ar", "/ary"):
-            for page in ("/", "/about/", "/download/", "/engineering/", "/demo/"):
+            for page in ("/", "/about/", "/download/", "/demo/"):
                 url = f"{prefix}{page}"
                 self.assertEqual(self.client.get(url).status_code, 200, url)
 
@@ -126,9 +126,35 @@ class LanguageAndPagesTests(TestCase):
             self.assertContains(self.client.get(prefix), f'dir="{direction}"', msg_prefix=prefix)
 
     def test_language_switcher_links_to_the_same_page(self):
-        html = self.client.get("/engineering/").content.decode()
-        for url in ('href="/fr/engineering/"', 'href="/zh-hans/engineering/"', 'href="/ar/engineering/"', 'href="/ary/engineering/"'):
+        html = self.client.get("/about/").content.decode()
+        for url in ('href="/fr/about/"', 'href="/zh-hans/about/"', 'href="/ar/about/"', 'href="/ary/about/"'):
             self.assertIn(url, html)
+
+    def test_footer_has_contacts_on_every_page(self):
+        for page in ("/", "/about/", "/download/"):
+            html = self.client.get(page).content.decode()
+            self.assertIn("https://wa.me/8619805425523", html, page)
+            self.assertIn("https://www.instagram.com/ayb_n_05/", html, page)
+            self.assertIn("mailto:financetracker.security.auth@gmail.com", html, page)
+
+    def test_whatsapp_message_is_in_the_visitors_language(self):
+        html = self.client.get("/fr/").content.decode()
+        self.assertIn("text=Bonjour%20Ayoub", html)
+
+    def test_tour_video_has_subtitles_in_the_visitors_language(self):
+        html = self.client.get("/ar/").content.decode()
+        self.assertIn("website/video/tour.mp4", html)
+        for code in ("en", "fr", "zh", "ar", "ary"):
+            self.assertIn(f"website/video/tour.{code}.vtt", html)
+        self.assertRegex(html, r'tour\.ar\.vtt" srclang="ar" label="[^"]+" default')
+        self.assertNotRegex(html, r'tour\.en\.vtt" srclang="en" label="[^"]+" default')
+
+    def test_no_engineering_link_left(self):
+        for page in ("/", "/about/", "/download/"):
+            self.assertNotContains(self.client.get(page), "/engineering/")
+
+    def test_old_engineering_link_goes_home(self):
+        self.assertRedirects(self.client.get("/engineering/"), "/", status_code=301)
 
     def test_demo_opens_the_app_in_the_visitors_language(self):
         self.assertContains(self.client.get("/ary/demo/"), "?lang=dar")

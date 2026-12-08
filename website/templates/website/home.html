@@ -3,144 +3,202 @@
 
 {% block content %}
 
-<!-- ============ HERO: the globe ============ -->
-<section class="hero" data-glow>
-    <div class="wrap hero-grid">
-        <div class="hero-copy">
-            <h1>{% translate "Know where every yuan, dirham and euro goes." %}</h1>
+<!-- ============ HERO: the app itself, on a laptop and a phone ============ -->
+<section class="hx" data-hero>
+    <div class="hx-bg" aria-hidden="true"><span class="hx-aurora a1"></span><span class="hx-aurora a2"></span><span class="hx-grid"></span></div>
+    <div class="wrap hx-grid-layout">
+        <div class="hx-copy">
+            <a class="hx-pill" href="{% url 'download' %}#android"><span class="live-dot" aria-hidden="true"></span>{% translate "New: the Android app is here" %}</a>
+            <h1 class="hx-title">{% translate "Know where every yuan, dirham and euro goes." %}</h1>
             <p class="lead">{% translate "Finance Tracker is a free app for computers and Android phones, for people whose money lives in more than one currency. Log an expense in two seconds, keep track of what friends owe you, and stay inside your budget, even without internet." %}</p>
             <div class="cta-row">
-                <a class="btn btn-primary" href="{% url 'demo' %}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l12 8-12 8V4z"/></svg>
-                    {% translate "Try it in your browser" %}
-                </a>
-                <a class="btn btn-ghost" href="{% url 'download' %}" data-os-cta
+                <a class="btn btn-primary btn-lg" href="{% url 'download' %}" data-os-cta
                    data-label-windows="{% translate 'Download for Windows' %}" data-label-mac="{% translate 'Download for Mac' %}" data-label-android="{% translate 'Download for Android' %}">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
                     <span data-os-label>{% translate "Download free" %}</span>
                 </a>
+                <a class="btn btn-ghost btn-lg" href="#video">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg>
+                    {% translate "Watch the video" %}
+                </a>
             </div>
-            <p class="fine">{% translate "Free for Windows, Mac and Android. The browser demo needs no sign-up." %}</p>
+            <ul class="hx-checks">
+                <li>{% translate "Windows, Mac and Android" %}</li>
+                <li>{% translate "No ads" %}</li>
+                <li>{% translate "Works offline" %}</li>
+            </ul>
         </div>
 
-        <figure class="globe-wrap">
-            <canvas class="globe" data-globe role="img"
-                    aria-label="{% translate 'A spinning globe with payments flying between Qingdao, Casablanca, Paris, Dubai, Singapore and other cities, each shown in its own currency' %}"></canvas>
-            <figcaption class="globe-hint">{% translate "Drag the globe to spin it" %}</figcaption>
-        </figure>
+        <div class="hx-stage" data-stage aria-hidden="true">
+            <div class="laptop" data-tilt>
+                <div class="laptop-screen">
+                    <img class="laptop-shot is-active" src="{% static 'website/img/dashboard.webp' %}" alt="" width="1600" height="1000">
+                    <img class="laptop-shot" src="{% static 'website/img/vault.webp' %}" alt="" width="1600" height="1000" loading="lazy">
+                    <img class="laptop-shot" src="{% static 'website/img/transactions.webp' %}" alt="" width="1600" height="1000" loading="lazy">
+                    <img class="laptop-shot" src="{% static 'website/img/arabic.webp' %}" alt="" width="1600" height="1000" loading="lazy">
+                </div>
+                <div class="laptop-base"></div>
+            </div>
+            <div class="phone">
+                <div class="phone-screen">
+                    <img class="phone-bar" src="{% static 'website/img/phone-bar-top.webp' %}" alt="" width="780" height="112">
+                    <div class="phone-port"><img class="phone-scroll" src="{% static 'website/img/phone-scroll.webp' %}" alt="" width="780" height="3600"></div>
+                    <img class="phone-bar" src="{% static 'website/img/phone-bar-tabs.webp' %}" alt="" width="780" height="128">
+                </div>
+            </div>
+
+            <div class="chip chip-expense">
+                <span class="chip-icon food"></span>
+                <span><strong dir="ltr">+¥45.00</strong> {% translate "Food & Dining" %}<small>{% translate "WeChat Pay, today" %}</small></span>
+            </div>
+            <div class="chip chip-sync">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                {% translate "Synced to your phone" %}
+            </div>
+            <div class="chip chip-owed">
+                <span class="chip-avatar">Y</span>
+                <span>Yasmine <strong class="pos" dir="ltr">+¥600.00</strong><small>{% translate "Flight ticket home, due 20 Dec" %}</small></span>
+            </div>
+            <div class="chip chip-fx" dir="ltr"><span>€86.00</span><span class="fx-arrow">→</span><strong>¥672.40</strong></div>
+        </div>
     </div>
 </section>
 
-<!-- ============ LANGUAGES ============ -->
-<section class="languages" aria-labelledby="languages-title">
-    <div class="wrap languages-row">
-        <h2 id="languages-title">{% translate "Use it in your language" %}</h2>
-        <ul class="language-list">
-            {% for l in site_languages %}
-            <li><a href="{{ l.url }}" lang="{{ l.code }}" {% if l.code == 'ar' or l.code == 'ary' %}dir="rtl"{% endif %} {% if l.active %}aria-current="true"{% endif %}>{{ l.name }}</a></li>
-            {% endfor %}
+<!-- ============ CURRENCY TICKER ============ -->
+<div class="ticker" aria-label="{% translate 'Example exchange rates' %}" data-ticker>
+    <div class="ticker-track" dir="ltr" data-ticker-track></div>
+</div>
+
+<!-- ============ NUMBERS ============ -->
+<section class="numbers" aria-label="{% translate 'Finance Tracker in numbers' %}">
+    <div class="wrap numbers-grid">
+        <div class="num"><strong data-count="14">14</strong><span>{% translate "currencies" %}</span></div>
+        <div class="num"><strong data-count="5">5</strong><span>{% translate "languages" %}</span></div>
+        <div class="num"><strong data-count="3">3</strong><span>{% translate "platforms" %}</span></div>
+        <div class="num"><strong>0</strong><span>{% translate "ads, ever" %}</span></div>
+    </div>
+</section>
+
+<!-- ============ FEATURES (bento) ============ -->
+<section class="bento-section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <h2 id="features-title">{% translate "Everything in one window" %}</h2>
+            <p>{% translate "Real screens from the app, filled with example data." %}</p>
+        </div>
+
+        <div class="bento">
+            <article class="tile tile-wide reveal" data-spot>
+                <div class="tile-copy">
+                    <h3>{% translate "Your month at a glance" %}</h3>
+                    <p>{% translate "Total spent, daily average and top category, each compared with last month. A budget bar tells you how much you can still spend per day." %}</p>
+                </div>
+                <div class="tile-shot"><img src="{% static 'website/img/dashboard.webp' %}" alt="{% translate 'Dashboard with monthly totals, change versus last month and the budget bar' %}" width="1600" height="1000" loading="lazy"></div>
+            </article>
+
+            <article class="tile tile-command reveal" data-spot>
+                <div class="tile-copy">
+                    <h3>{% translate "Log it before you forget" %}</h3>
+                    <p>{% blocktranslate trimmed %}Press <kbd>Ctrl</kbd> + <kbd>K</kbd> and type <code>new 45 food wechat</code>. The expense is saved before you leave the shop.{% endblocktranslate %}</p>
+                </div>
+                <div class="keycaps" aria-hidden="true" dir="ltr"><span>Ctrl</span><span class="plus">+</span><span>K</span></div>
+                <div class="command-demo is-shown" data-command-demo>
+                    <div class="command-bar">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                        <span class="command-text" dir="ltr" data-command-text></span><span class="caret"></span>
+                        <kbd dir="ltr">Ctrl K</kbd>
+                    </div>
+                    <div class="command-result" data-command-result>
+                        <span class="dot dot-food"></span>
+                        <span class="result-main"><strong dir="ltr">¥45.00</strong> {% translate "Food & Dining" %}</span>
+                        <span class="result-meta">{% translate "WeChat Pay, today" %}</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="tile tile-vault reveal" data-spot>
+                <div class="tile-copy">
+                    <h3>{% translate "Remember who owes whom" %}</h3>
+                    <p>{% translate "The Trust Vault keeps every loan between friends, with due dates, partial repayments and a warning when something is overdue." %}</p>
+                </div>
+                <div class="ledger" aria-label="{% translate 'Example Trust Vault entries' %}">
+                    <div class="ledger-row owed"><span class="who">Yasmine</span><span class="what">{% translate "Flight ticket home, due 20 Dec" %}</span><span class="amount" dir="ltr">+¥600.00</span></div>
+                    <div class="ledger-row owe"><span class="who">Li Wei</span><span class="what">{% translate "Shared apartment deposit" %}</span><span class="amount" dir="ltr">−¥320.00</span></div>
+                    <div class="ledger-row owed"><span class="who">Omar</span><span class="what">{% translate "Concert ticket" %}</span><span class="amount" dir="ltr">+¥85.00</span></div>
+                    <div class="ledger-total"><span>{% translate "Net, in your favour" %}</span><span class="amount" dir="ltr">¥365.00</span></div>
+                </div>
+            </article>
+
+            <article class="tile tile-phone reveal" data-spot>
+                <div class="tile-copy">
+                    <h3>{% translate "In your pocket too" %}</h3>
+                    <p>{% translate "The Android app uses the same account as the computer app, so everything you log on one shows up on the other. An iPhone version is planned." %}</p>
+                </div>
+                <div class="mini-phones">
+                    <img src="{% static 'website/img/phone-vault.webp' %}" alt="{% translate 'Trust Vault with money owed to you, money you owe and the net balance' %}" width="780" height="1688" loading="lazy">
+                    <img src="{% static 'website/img/phone-add.webp' %}" alt="" width="780" height="1688" loading="lazy">
+                </div>
+            </article>
+
+            <article class="tile tile-shot-tile reveal" data-spot>
+                <div class="tile-copy">
+                    <h3>{% translate "Every payment, searchable" %}</h3>
+                    <p>{% translate "Category, note, project and method for each payment: WeChat Pay, Alipay, card or cash. Attach the receipt photo too." %}</p>
+                </div>
+                <div class="tile-shot"><img src="{% static 'website/img/transactions.webp' %}" alt="{% translate 'List of transactions with categories, notes, amounts and payment methods' %}" width="1600" height="1000" loading="lazy"></div>
+            </article>
+
+            <article class="tile tile-shot-tile reveal" data-spot>
+                <div class="tile-copy">
+                    <h3>{% translate "Reports you can hand in" %}</h3>
+                    <p>{% translate "Pick any dates and get a styled PDF statement, an Excel workbook, a CSV file, or a JSON backup you can restore later." %}</p>
+                </div>
+                <div class="tile-shot"><img src="{% static 'website/img/export.webp' %}" alt="{% translate 'Export Studio with PDF, Excel, CSV and JSON options' %}" width="1600" height="1000" loading="lazy"></div>
+            </article>
+
+            <article class="tile tile-shot-tile reveal" data-spot>
+                <div class="tile-copy">
+                    <h3>{% translate "Right to left, done right" %}</h3>
+                    <p>{% translate "Switch to Arabic or Darija and the whole app flips, from the menus to the charts." %}</p>
+                </div>
+                <div class="tile-shot"><img src="{% static 'website/img/arabic.webp' %}" alt="{% translate 'The dashboard in Arabic, laid out right to left' %}" width="1600" height="1000" loading="lazy"></div>
+            </article>
+        </div>
+
+        <ul class="perks">
+            <li class="reveal"><span class="perk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.2" fill="currentColor"/></svg></span><div><strong>{% translate "Budget with a safe daily amount" %}</strong><p>{% translate "Set a monthly limit and see how much you can still spend each day." %}</p></div></li>
+            <li class="reveal"><span class="perk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg></span><div><strong>{% translate "Recurring bills" %}</strong><p>{% translate "Rent, phone or gym, logged automatically on the day they're due." %}</p></div></li>
+            <li class="reveal"><span class="perk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/></svg></span><div><strong>{% translate "Stealth mode" %}</strong><p>{% translate "Ctrl + Shift + H blurs every amount when someone looks over your shoulder." %}</p></div></li>
+            <li class="reveal"><span class="perk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><strong>{% translate "PIN lock" %}</strong><p>{% translate "A 4-digit code keeps the app closed. Three wrong tries and it waits 30 seconds." %}</p></div></li>
+            <li class="reveal"><span class="perk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/><path d="M10 14l2-2 2 2M12 12v5"/></svg></span><div><strong>{% translate "Recycle bin" %}</strong><p>{% translate "Deleted something by mistake? Restore it with one click." %}</p></div></li>
+            <li class="reveal"><span class="perk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span><div><strong>{% translate "Light and dark" %}</strong><p>{% translate "Two themes that follow you between computers." %}</p></div></li>
         </ul>
     </div>
 </section>
 
-<!-- ============ SCROLL STORY ============ -->
-<section class="story" id="features" aria-labelledby="story-title">
+<!-- ============ VIDEO ============ -->
+<section class="video-section" id="video" aria-labelledby="video-title">
     <div class="wrap">
-        <div class="section-head">
-            <h2 id="story-title">{% translate "Everything in one window" %}</h2>
-            <p>{% translate "Scroll through the app. These are real screens, filled with example data." %}</p>
+        <div class="section-head section-head-center reveal">
+            <h2 id="video-title">{% translate "Learn it in two minutes" %}</h2>
+            <p>{% translate "A short tour of every feature, with subtitles in your language." %}</p>
         </div>
-
-        <div class="story-grid" data-story>
-            <div class="story-visual" aria-hidden="true">
-                <div class="app-window story-window">
-                    <div class="story-frames">
-                        <img class="story-frame is-active" data-frame="dashboard" src="{% static 'website/img/dashboard.webp' %}" alt="" width="1600" height="1000" loading="lazy">
-                        <img class="story-frame" data-frame="palette" src="{% static 'website/img/palette.webp' %}" alt="" width="1600" height="1000" loading="lazy">
-                        <img class="story-frame" data-frame="vault" src="{% static 'website/img/vault.webp' %}" alt="" width="1600" height="1000" loading="lazy">
-                        <img class="story-frame" data-frame="transactions" src="{% static 'website/img/transactions.webp' %}" alt="" width="1600" height="1000" loading="lazy">
-                        <img class="story-frame" data-frame="export" src="{% static 'website/img/export.webp' %}" alt="" width="1600" height="1000" loading="lazy">
-                        <img class="story-frame" data-frame="settings" src="{% static 'website/img/settings.webp' %}" alt="" width="1600" height="1000" loading="lazy">
-                        <img class="story-frame" data-frame="arabic" src="{% static 'website/img/arabic.webp' %}" alt="" width="1600" height="1000" loading="lazy">
-                    </div>
-                    <div class="command-demo" data-command-demo>
-                        <div class="command-bar">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-                            <span class="command-text" dir="ltr" data-command-text></span><span class="caret"></span>
-                            <kbd dir="ltr">Ctrl K</kbd>
-                        </div>
-                        <div class="command-result" data-command-result>
-                            <span class="dot dot-food"></span>
-                            <span class="result-main"><strong dir="ltr">¥45.00</strong> {% translate "Food & Dining" %}</span>
-                            <span class="result-meta">{% translate "WeChat Pay, today" %}</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <ol class="story-steps">
-                <li class="story-step" data-step="dashboard" data-focus="1.18 30 18">
-                    <img class="story-step-image" src="{% static 'website/img/dashboard.webp' %}" alt="{% translate 'Dashboard with monthly totals, change versus last month and the budget bar' %}" width="1600" height="1000" loading="lazy">
-                    <h3>{% translate "Your month at a glance" %}</h3>
-                    <p>{% translate "Total spent, daily average and top category, each compared with last month. A budget bar tells you how much you can still spend per day." %}</p>
-                </li>
-                <li class="story-step" data-step="palette" data-focus="1 50 50">
-                    <img class="story-step-image" src="{% static 'website/img/palette.webp' %}" alt="{% translate 'Command bar with the text new 45 food wechat' %}" width="1600" height="1000" loading="lazy">
-                    <h3>{% translate "Log it before you forget" %}</h3>
-                    <p>{% blocktranslate trimmed %}Press <kbd>Ctrl</kbd> + <kbd>K</kbd> and type <code>new 45 food wechat</code>. The expense is saved before you leave the shop.{% endblocktranslate %}</p>
-                </li>
-                <li class="story-step" data-step="vault" data-focus="1.12 60 24">
-                    <img class="story-step-image" src="{% static 'website/img/vault.webp' %}" alt="{% translate 'Trust Vault with money owed to you, money you owe and the net balance' %}" width="1600" height="1000" loading="lazy">
-                    <h3>{% translate "Remember who owes whom" %}</h3>
-                    <p>{% translate "The Trust Vault keeps every loan between friends, with due dates, partial repayments and a warning when something is overdue." %}</p>
-                </li>
-                <li class="story-step" data-step="transactions" data-focus="1.1 55 40">
-                    <img class="story-step-image" src="{% static 'website/img/transactions.webp' %}" alt="{% translate 'List of transactions with categories, notes, amounts and payment methods' %}" width="1600" height="1000" loading="lazy">
-                    <h3>{% translate "Every payment, searchable" %}</h3>
-                    <p>{% translate "Category, note, project and method for each payment: WeChat Pay, Alipay, card or cash. Attach the receipt photo too." %}</p>
-                </li>
-                <li class="story-step" data-step="export" data-focus="1.35 55 52">
-                    <img class="story-step-image" src="{% static 'website/img/export.webp' %}" alt="{% translate 'Export Studio with PDF, Excel, CSV and JSON options' %}" width="1600" height="1000" loading="lazy">
-                    <h3>{% translate "Reports you can hand in" %}</h3>
-                    <p>{% translate "Pick any dates and get a styled PDF statement, an Excel workbook, a CSV file, or a JSON backup you can restore later." %}</p>
-                </li>
-                <li class="story-step" data-step="settings" data-focus="1.08 40 45">
-                    <img class="story-step-image" src="{% static 'website/img/settings.webp' %}" alt="{% translate 'Settings with language, currency, budget, stealth mode and categories' %}" width="1600" height="1000" loading="lazy">
-                    <h3>{% translate "Make it yours" %}</h3>
-                    <p>{% translate "Your own categories and colours, 14 currencies, a monthly budget, bills that log themselves and a PIN lock." %}</p>
-                </li>
-                <li class="story-step" data-step="arabic" data-focus="1 50 50">
-                    <img class="story-step-image" src="{% static 'website/img/arabic.webp' %}" alt="{% translate 'The dashboard in Arabic, laid out right to left' %}" width="1600" height="1000" loading="lazy">
-                    <h3>{% translate "Right to left, done right" %}</h3>
-                    <p>{% translate "Switch to Arabic or Darija and the whole app flips, from the menus to the charts." %}</p>
-                </li>
-            </ol>
+        <div class="video-frame reveal">
+            <video controls playsinline preload="none" poster="{% static 'website/video/tour-poster.webp' %}" data-tour-video>
+                <source src="{% static 'website/video/tour.mp4' %}" type="video/mp4">
+                {% for t in video_tracks %}<track kind="subtitles" src="{% static t.src %}" srclang="{{ t.code }}" label="{{ t.name }}" {% if t.default %}default{% endif %}>
+                {% endfor %}
+            </video>
         </div>
     </div>
 </section>
 
-<!-- ============ LIVE DEMO ============ -->
-<section class="demo-band" aria-labelledby="demo-title">
-    <div class="wrap demo-band-grid">
-        <div class="demo-band-copy">
-            <p class="live-pill"><span class="live-dot" aria-hidden="true"></span>{% translate "Live, in your browser" %}</p>
-            <h2 id="demo-title">{% translate "Don't take our word for it" %}</h2>
-            <p>{% translate "Open the real app right here, filled with a semester of example spending. Add expenses, lend money to Yasmine, export a PDF. Nothing to install, no account." %}</p>
-            <a class="btn btn-primary" href="{% url 'demo' %}">{% translate "Open the live demo" %}</a>
-        </div>
-        <a class="demo-preview" href="{% url 'demo' %}" aria-label="{% translate 'Open the live demo' %}">
-            <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span dir="ltr">financetracker / demo</span></span>
-            <img src="{% static 'website/img/dashboard-light.webp' %}" alt="" width="1600" height="1000" loading="lazy">
-            <span class="demo-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg></span>
-        </a>
-    </div>
-</section>
-
-<!-- ============ CURRENCIES + TRUST VAULT ============ -->
-<section class="spotlight" aria-labelledby="spotlight-title">
-    <div class="wrap spotlight-grid">
-        <div class="spotlight-copy">
-            <h2 id="spotlight-title">{% translate "Made for life between currencies" %}</h2>
-            <p>{% translate "Pay rent in yuan, get money from home in dirhams, buy a flight in euros. Each expense keeps its own currency, and the whole app can show totals in whichever one you choose." %}</p>
+<!-- ============ CURRENCIES: globe + converter ============ -->
+<section class="world" aria-labelledby="world-title">
+    <div class="wrap world-grid">
+        <div class="world-copy reveal">
+            <h2 id="world-title">{% translate "Made for life between currencies" %}</h2>
+            <p class="lead">{% translate "Pay rent in yuan, get money from home in dirhams, buy a flight in euros. Each expense keeps its own currency, and the whole app can show totals in whichever one you choose." %}</p>
 
             <form class="converter" data-converter onsubmit="return false" aria-label="{% translate 'Currency converter' %}">
                 <div class="converter-input">
@@ -156,88 +214,66 @@
             </form>
         </div>
 
-        <div class="ledger" aria-label="{% translate 'Example Trust Vault entries' %}">
-            <p class="ledger-title">{% translate "Trust Vault" %}</p>
-            <div class="ledger-row owed">
-                <span class="who">Yasmine</span>
-                <span class="what">{% translate "Flight ticket home, due 20 Dec" %}</span>
-                <span class="amount" dir="ltr">+¥600.00</span>
-            </div>
-            <div class="ledger-row owe">
-                <span class="who">Li Wei</span>
-                <span class="what">{% translate "Shared apartment deposit" %}</span>
-                <span class="amount" dir="ltr">−¥320.00</span>
-            </div>
-            <div class="ledger-row owed">
-                <span class="who">Omar</span>
-                <span class="what">{% translate "Concert ticket" %}</span>
-                <span class="amount" dir="ltr">+¥85.00</span>
-            </div>
-            <div class="ledger-total">
-                <span>{% translate "Net, in your favour" %}</span>
-                <span class="amount" dir="ltr">¥365.00</span>
-            </div>
+        <figure class="globe-wrap">
+            <canvas class="globe" data-globe role="img"
+                    aria-label="{% translate 'A spinning globe with payments flying between Qingdao, Casablanca, Paris, Dubai, Singapore and other cities, each shown in its own currency' %}"></canvas>
+        </figure>
+    </div>
+</section>
+
+<!-- ============ LIVE DEMO ============ -->
+<section class="demo-band" aria-labelledby="demo-title">
+    <div class="wrap demo-band-grid">
+        <div class="demo-band-copy reveal">
+            <p class="live-pill"><span class="live-dot" aria-hidden="true"></span>{% translate "Live, in your browser" %}</p>
+            <h2 id="demo-title">{% translate "Don't take our word for it" %}</h2>
+            <p>{% translate "Open the real app right here, filled with a semester of example spending. Add expenses, lend money to Yasmine, export a PDF. Nothing to install, no account." %}</p>
+            <a class="btn btn-primary" href="{% url 'demo' %}">{% translate "Open the live demo" %}</a>
         </div>
+        <a class="demo-preview reveal" href="{% url 'demo' %}" aria-label="{% translate 'Open the live demo' %}">
+            <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span dir="ltr">financetracker / demo</span></span>
+            <img src="{% static 'website/img/dashboard-light.webp' %}" alt="" width="1600" height="1000" loading="lazy">
+            <span class="demo-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg></span>
+        </a>
     </div>
 </section>
 
 <!-- ============ HOW IT WORKS (a real sequence) ============ -->
 <section class="steps" id="how-it-works" aria-labelledby="steps-title">
     <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
             <h2 id="steps-title">{% translate "How it works" %}</h2>
-            <p>{% translate "Your data is saved on your computer first and kept in sync with your account in the background." %}</p>
+            <p>{% translate "Your data is saved on your device first and kept in sync with your account in the background." %}</p>
         </div>
-        <ol class="step-list">
-            <li>
+        <ol class="step-list" data-steps>
+            <li class="reveal">
                 <h3>{% translate "Install and sign up" %}</h3>
                 <p>{% translate "Download the app, create an account and confirm it with the 6-digit code we email you." %}</p>
             </li>
-            <li>
+            <li class="reveal">
                 <h3>{% translate "Log anything, anywhere" %}</h3>
-                <p>{% translate "No connection on the train? Keep logging. Everything is saved on your computer straight away." %}</p>
+                <p>{% translate "No connection on the train? Keep logging. Everything is saved on your device straight away." %}</p>
             </li>
-            <li>
+            <li class="reveal">
                 <h3>{% translate "It syncs by itself" %}</h3>
                 <p>{% translate "Back online, your changes upload quietly in the background. A badge shows when everything is up to date." %}</p>
             </li>
-            <li>
-                <h3>{% translate "Pick up on any computer" %}</h3>
-                <p>{% translate "Sign in on another Windows PC or Mac and your expenses, agreements and settings are already there." %}</p>
+            <li class="reveal">
+                <h3>{% translate "Pick up on any device" %}</h3>
+                <p>{% translate "Sign in on your phone or another computer and your expenses, agreements and settings are already there." %}</p>
             </li>
         </ol>
     </div>
 </section>
 
-<!-- ============ THE SMALLER THINGS ============ -->
-<section class="details" aria-labelledby="details-title">
-    <div class="wrap details-grid">
-        <div class="details-visual">
-            <div class="app-window app-window-light">
-                <img src="{% static 'website/img/dashboard-light.webp' %}" alt="{% translate 'The dashboard in the light theme' %}" width="1600" height="1000" loading="lazy">
-            </div>
-            <div class="app-window app-window-rtl">
-                <img src="{% static 'website/img/arabic.webp' %}" alt="{% translate 'The dashboard in Arabic, laid out right to left' %}" width="1600" height="1000" loading="lazy">
-            </div>
-        </div>
-        <div>
-            <h2 id="details-title">{% translate "The small things that add up" %}</h2>
-            <dl class="detail-list">
-                <div><dt>{% translate "Budget with a safe daily amount" %}</dt><dd>{% translate "Set a monthly limit and see how much you can still spend each day." %}</dd></div>
-                <div><dt>{% translate "Recurring bills" %}</dt><dd>{% translate "Rent, phone or gym, logged automatically on the day they're due." %}</dd></div>
-                <div><dt>{% translate "Stealth mode" %}</dt><dd>{% translate "Ctrl + Shift + H blurs every amount when someone looks over your shoulder." %}</dd></div>
-                <div><dt>{% translate "PIN lock" %}</dt><dd>{% translate "A 4-digit code keeps the app closed. Three wrong tries and it waits 30 seconds." %}</dd></div>
-                <div><dt>{% translate "Recycle bin" %}</dt><dd>{% translate "Deleted something by mistake? Restore it with one click." %}</dd></div>
-                <div><dt>{% translate "Light and dark" %}</dt><dd>{% translate "Two themes that follow you between computers." %}</dd></div>
-            </dl>
-        </div>
-    </div>
-</section>
-
 <!-- ============ FAQ ============ -->
 <section class="faq" id="faq" aria-labelledby="faq-title">
-    <div class="wrap narrow">
-        <h2 id="faq-title">{% translate "Questions" %}</h2>
+    <div class="wrap faq-grid">
+        <div class="reveal">
+            <h2 id="faq-title">{% translate "Questions" %}</h2>
+            <p class="faq-contact">{% translate "Something else? Ask me directly." %}</p>
+            <a class="btn btn-ghost" href="#contact">{% translate "Contact" %}</a>
+        </div>
         <div class="faq-list">
             <details>
                 <summary>{% translate "Is it really free?" %}</summary>
@@ -273,7 +309,7 @@
 
 <!-- ============ DOWNLOAD ============ -->
 <section class="download-band" aria-labelledby="download-band-title">
-    <div class="wrap download-band-inner">
+    <div class="wrap download-band-inner reveal">
         <div>
             <h2 id="download-band-title">{% translate "Start tracking today" %}</h2>
             <p>{% translate "Free, with no ads and no bank connection needed." %}</p>
@@ -281,6 +317,7 @@
         <div class="cta-row">
             <a class="btn btn-primary" href="{% url 'download' %}#windows">{% translate "Download for Windows" %}</a>
             <a class="btn btn-ghost" href="{% url 'download' %}#mac-arm">{% translate "Download for Mac" %}</a>
+            <a class="btn btn-ghost" href="{% url 'download' %}#android">{% translate "Download for Android" %}</a>
         </div>
     </div>
 </section>
@@ -288,6 +325,7 @@
 {% endblock %}
 
 {% block scripts %}
+<script src="{% static 'website/js/home.js' %}" defer></script>
 <script src="{% static 'website/js/globe-land.js' %}" defer></script>
 <script src="{% static 'website/js/globe.js' %}" defer></script>
 {% endblock %}
