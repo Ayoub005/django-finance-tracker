@@ -9,7 +9,8 @@
     <div class="wrap narrow">
         <h1>{% translate "Download Finance Tracker" %}</h1>
         <p class="lead">
-            {% if release %}{% blocktranslate trimmed with version=release.version %}Version {{ version }}. Free, for Windows, Mac and Android.{% endblocktranslate %}
+            {% if release.version %}{% blocktranslate trimmed with version=release.version %}Version {{ version }}. Free, for Windows, Mac and Android.{% endblocktranslate %}
+            {% elif release %}{% translate "Free for Windows, Mac and Android." %}
             {% else %}{% translate "The first public version is being prepared. Check back soon, or try the live demo now." %}{% endif %}
         </p>
     </div>
